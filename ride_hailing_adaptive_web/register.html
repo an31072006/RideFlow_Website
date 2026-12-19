@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RideFlow — Đăng ký tài khoản</title>
+  <link rel="stylesheet" href="styles.css?v=3.10">
+  <script>
+    (function(){
+      var ver = localStorage.getItem("rideflow_interface_version") || "v1";
+      document.documentElement.setAttribute("data-version", ver);
+    })();
+  </script>
+</head>
+<body class="auth-page">
+  <div class="auth-shell">
+    <div class="auth-brand">
+      <div class="brand-mark">R</div>
+      <div>
+        <h1>RideFlow</h1>
+        <p>Tạo tài khoản để bắt đầu trải nghiệm RideFlow.</p>
+      </div>
+    </div>
+
+    <!-- Dropdown chuyển đổi Người tham gia (P01 - P40) & Phiên bản (V1 / V2) -->
+    <div style="display:flex; justify-content:center; gap:8px; margin-bottom:16px; flex-wrap:wrap;">
+      <div class="participant-switcher-pill" title="Mã người tham gia nghiệm thể (P01 - P40)">
+        <span class="participant-dot"></span>
+        <span class="participant-label">Nghiệm thể:</span>
+        <select class="participant-select" id="authParticipantSelect" onchange="changeParticipantId(this.value)" aria-label="Chọn mã người tham gia">
+          <!-- Render động P01 đến P40 -->
+        </select>
+      </div>
+
+      <button type="button" class="btn btn-ghost btn-sm" onclick="resetParticipantCounter()" title="Đặt lại bộ đếm về P01" style="padding:4px 10px; font-size:12px; font-weight:600; color:#dc2626; border:1px solid #fecaca; background:#fff; border-radius:999px; cursor:pointer; height:32px; display:inline-flex; align-items:center; gap:4px;">
+        ↺ Đặt lại P01
+      </button>
+
+      <div class="version-switcher-pill" title="Chuyển đổi phiên bản nghiên cứu">
+        <span class="version-switcher-dot" id="authVersionDot"></span>
+        <span class="version-switcher-label">Phiên bản:</span>
+        <select class="version-switcher-select" id="authVersionSelect" onchange="setInterfaceVersion(this.value)" aria-label="Chọn phiên bản giao diện">
+          <option value="v1">V1 — Chuẩn (Standard)</option>
+          <option value="v2">V2 — Tương thích (Adaptive)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="auth-card">
+      <!-- V2-only: Tabs -->
+      <div class="auth-tabs v2-only">
+        <a href="index.html" class="auth-tab">Đăng nhập</a>
+        <a href="register.html" class="auth-tab active">Đăng ký</a>
+      </div>
+
+      <div class="auth-heading">
+        <span class="eyebrow">Tài khoản mới</span>
+        <h2>Đăng ký tài khoản</h2>
+        <p>Thông tin của bạn được lưu trữ trên trình duyệt này.</p>
+      </div>
+
+      <div id="registerMessage" class="message hidden"></div>
+
+      <form id="registerForm" class="form-grid" autocomplete="off">
+        <label>Họ và tên
+          <input id="registerName" type="text" placeholder="Họ và tên của bạn" required>
+        </label>
+        <label>Email
+          <input id="registerEmail" type="email" placeholder="you@example.com" autocomplete="off" required>
+        </label>
+        <label>Mật khẩu
+          <input id="registerPassword" type="password" minlength="6" placeholder="Tối thiểu 6 ký tự" autocomplete="new-password" required>
+        </label>
+        <button class="btn btn-primary btn-full" type="submit">Đăng ký tài khoản</button>
+      </form>
+
+      <!-- V1-only: Link đăng nhập -->
+      <p class="auth-switch v1-only">Đã có tài khoản? <a href="index.html">Đăng nhập</a></p>
+      <!-- V2-only: Link đăng nhập mũi tên -->
+      <p class="auth-switch v2-only">Đã có tài khoản? <a href="index.html">Đăng nhập ngay &rarr;</a></p>
+    </div>
+  </div>
+  <script src="app.js?v=3.10"></script>
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", registerUser);
+
+    // Luôn để trống các trường để người dùng tự điền thủ công
+    function clearRegisterFields(){
+      var n = document.getElementById("registerName");
+      var e = document.getElementById("registerEmail");
+      var p = document.getElementById("registerPassword");
+      if(n && document.activeElement !== n) n.value = "";
+      if(e && document.activeElement !== e) e.value = "";
+      if(p && document.activeElement !== p) p.value = "";
+    }
+    window.addEventListener("DOMContentLoaded", clearRegisterFields);
+    window.addEventListener("load", function(){
+      clearRegisterFields();
+      setTimeout(clearRegisterFields, 50);
+      setTimeout(clearRegisterFields, 200);
+    });
+    (function(){
+      var pid = initParticipantAutoAssign();
+      var cfg = getExperimentConfig();
+      var ver = getInterfaceVersion();
+      
+      document.documentElement.setAttribute("data-version", ver);
+      document.body.setAttribute("data-version", ver);
+      
+      var verSel = document.getElementById("authVersionSelect");
+      var dot = document.getElementById("authVersionDot");
+      if(verSel) verSel.value = ver;
+      if(dot) dot.className = "version-switcher-dot " + (ver === "v2" ? "dot-adaptive" : "dot-standard");
+      
+      var pSel = document.getElementById("authParticipantSelect");
+      if(pSel && typeof generateParticipantOptions === "function"){
+        pSel.innerHTML = generateParticipantOptions(cfg.participantId || pid || "P01");
+        pSel.value = cfg.participantId || pid || "P01";
+      }
+    })();
+  </script>
+</body>
+</html>

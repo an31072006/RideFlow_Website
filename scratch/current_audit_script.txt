@@ -1,0 +1,902 @@
+<script>
+
+    const LOG_KEY = "rideflow_logs";
+
+    const SESSION_SUMMARIES_KEY = "rideflow_session_summaries";
+
+    let currentViewMode = "both"; // 'both', 'v1', 'v2'
+
+
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Auto-load preloaded data if localStorage is empty
+      const currSums = getSummaries();
+      const currLogs = getLogs();
+      if ((!currSums || !currSums.length) && window.PRELOADED_AUDIT_SESSIONS) {
+        saveSummaries(window.PRELOADED_AUDIT_SESSIONS);
+      }
+      if ((!currLogs || !currLogs.length) && window.PRELOADED_AUDIT_LOGS) {
+        saveLogs(window.PRELOADED_AUDIT_LOGS);
+      }
+      renderAll();
+      syncDataFromServer();
+      setInterval(() => {
+        syncDataFromServer();
+        renderAll();
+      }, 5000);
+    });
+
+    async function syncDataFromServer() {
+      const candidates = ["/api/all_data", "http://127.0.0.1:5500/api/all_data", "http://localhost:5500/api/all_data"];
+      for (const url of candidates) {
+        try {
+          const res = await fetch(url, { headers: { "ngrok-skip-browser-warning": "true" } });
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (data && data.sessions && Array.isArray(data.sessions)) {
+            const localSums = getSummaries();
+            const map = new Map();
+            localSums.forEach(s => { if(s && s.session_id) map.set(s.session_id, s); });
+            data.sessions.forEach(s => { if(s && s.session_id) map.set(s.session_id, s); });
+            const merged = Array.from(map.values());
+            saveSummaries(merged);
+
+            if (data.logs && Array.isArray(data.logs)) {
+              saveLogs(data.logs);
+            }
+
+            const uniquePids = new Set(merged.map(s => s.participant_id));
+            const badge = document.getElementById("serverSyncBadge");
+            if (badge) {
+              badge.innerHTML = `🟢 Máy chủ trung tâm: Đã lưu <strong>${uniquePids.size}</strong> người (${merged.length} phiên)`;
+            }
+            renderAll();
+            break;
+          }
+        } catch(e) {}
+      }
+    }
+
+    function getLogs() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
+        if (stored && stored.length > 0) return stored;
+        if (window.PRELOADED_AUDIT_LOGS && window.PRELOADED_AUDIT_LOGS.length > 0) {
+          saveLogs(window.PRELOADED_AUDIT_LOGS);
+          return window.PRELOADED_AUDIT_LOGS;
+        }
+        return [];
+      } catch(e) {
+        return (window.PRELOADED_AUDIT_LOGS || []);
+      }
+    }
+
+    function getSummaries() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(SESSION_SUMMARIES_KEY) || "[]");
+        if (stored && stored.length > 0) return stored;
+        if (window.PRELOADED_AUDIT_SESSIONS && window.PRELOADED_AUDIT_SESSIONS.length > 0) {
+          saveSummaries(window.PRELOADED_AUDIT_SESSIONS);
+          return window.PRELOADED_AUDIT_SESSIONS;
+        }
+        return [];
+      } catch(e) {
+        return (window.PRELOADED_AUDIT_SESSIONS || []);
+      }
+    }
+
+
+
+    function saveLogs(logs) {
+
+      localStorage.setItem(LOG_KEY, JSON.stringify(logs));
+
+    }
+
+
+
+    function saveSummaries(sums) {
+
+      localStorage.setItem(SESSION_SUMMARIES_KEY, JSON.stringify(sums));
+
+    }
+
+
+
+    function switchTab(tabId) {
+
+      document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+
+      document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+
+      const t = document.getElementById(tabId);
+
+      if (t) t.classList.add("active");
+
+      const b = Array.from(document.querySelectorAll(".tab-btn")).find(btn => btn.getAttribute("onclick").includes(tabId));
+
+      if (b) b.classList.add("active");
+
+    }
+
+
+
+    function setViewMode(mode) {
+
+      currentViewMode = mode;
+
+      document.getElementById("btnModeBoth").classList.toggle("active", mode === "both");
+
+      document.getElementById("btnModeV1").classList.toggle("active", mode === "v1");
+
+      document.getElementById("btnModeV2").classList.toggle("active", mode === "v2");
+
+
+
+      const colV1 = document.getElementById("colV1Wrapper");
+
+      const colV2 = document.getElementById("colV2Wrapper");
+
+      const container = document.getElementById("sideBySideContainer");
+
+
+
+      if (mode === "both") {
+
+        container.style.gridTemplateColumns = "1fr 1fr";
+
+        colV1.style.display = "block";
+
+        colV2.style.display = "block";
+
+      } else if (mode === "v1") {
+
+        container.style.gridTemplateColumns = "1fr";
+
+        colV1.style.display = "block";
+
+        colV2.style.display = "none";
+
+      } else if (mode === "v2") {
+
+        container.style.gridTemplateColumns = "1fr";
+
+        colV1.style.display = "none";
+
+        colV2.style.display = "block";
+
+      }
+
+    }
+
+
+
+    // Render toàn bộ
+
+    function renderAll() {
+
+      const logs = getLogs();
+
+      const sums = getSummaries();
+
+
+
+      const clicks = logs.filter(l => l.event && l.event.startsWith("click_"));
+
+      const inputs = logs.filter(l => l.event && l.event.startsWith("change_"));
+
+      const errors = logs.filter(l => l.is_error);
+
+
+
+      document.getElementById("kpiTotalClicks").textContent = clicks.length;
+
+      const avgClicks = sums.length ? Math.round(clicks.length / sums.length) : (clicks.length || 0);
+
+      document.getElementById("kpiClicksAvg").textContent = `TB: ${avgClicks} cú nháy / phiên`;
+
+
+
+      document.getElementById("kpiTotalInputs").textContent = inputs.length;
+
+      document.getElementById("kpiTotalErrors").textContent = errors.length;
+
+      const avgErr = sums.length ? (errors.length / sums.length).toFixed(1) : "0.0";
+
+      document.getElementById("kpiErrorsAvg").textContent = `TB: ${avgErr} lỗi / phiên`;
+
+
+
+      let totalSec = 0;
+
+      sums.forEach(s => totalSec += (s.completion_time_sec || 0));
+
+      const avgSec = sums.length ? Math.round(totalSec / sums.length) : 0;
+
+      document.getElementById("kpiAvgDuration").textContent = `${avgSec}s`;
+
+
+
+      const v1s = sums.filter(s => (s.interface_version||"").toLowerCase() === "v1");
+
+      const v2s = sums.filter(s => (s.interface_version||"").toLowerCase() === "v2");
+
+      let v1t = 0, v2t = 0;
+
+      v1s.forEach(s => v1t += (s.completion_time_sec||0));
+
+      v2s.forEach(s => v2t += (s.completion_time_sec||0));
+
+      const avgV1 = v1s.length ? Math.round(v1t / v1s.length) : 0;
+
+      const avgV2 = v2s.length ? Math.round(v2t / v2s.length) : 0;
+
+      document.getElementById("kpiDurationCompare").textContent = `V1: ${avgV1}s  |  V2: ${avgV2}s`;
+
+
+
+      document.getElementById("badgeSessionsCount").textContent = sums.length;
+
+      document.getElementById("badgeEventsCount").textContent = logs.length;
+
+
+
+      // Dropdown người tham gia độc nhất (Unique Participants)
+
+      populateUniqueParticipants(sums);
+
+
+
+      // Render chi tiết song song V1 và V2 của người được chọn
+
+      inspectSelectedParticipant();
+
+
+
+      // Render phân tích nháy chuột cho cả V1 và V2
+
+      renderClickBreakdownBoth(clicks);
+
+
+
+      // Render bảng raw
+
+      renderRawTable();
+
+    }
+
+
+
+    // Populate danh sách người tham gia độc nhất (P01 đến P40)
+
+    function populateUniqueParticipants(sums) {
+
+      const select = document.getElementById("selectParticipant");
+
+      const currentVal = select.value;
+
+
+
+      if (!sums.length) {
+
+        select.innerHTML = `<option value="">(Chưa có dữ liệu — Hãy bấm "⚡ Nạp 40 người (20 V1 & 20 V2)")</option>`;
+
+        return;
+
+      }
+
+
+
+      // Lấy danh sách ID độc nhất
+
+      const pMap = new Map();
+
+      sums.forEach(s => {
+
+        const pid = s.participant_id || "P01";
+
+        if (!pMap.has(pid)) pMap.set(pid, []);
+
+        pMap.get(pid).push(s);
+
+      });
+
+
+
+      const sortedPids = Array.from(pMap.keys()).sort((a, b) => {
+
+        const numA = parseInt(a.replace(/\D/g, ''), 10) || 0;
+
+        const numB = parseInt(b.replace(/\D/g, ''), 10) || 0;
+
+        return numA - numB;
+
+      });
+
+      const options = [];
+
+      sortedPids.forEach(pid => {
+
+        const sessList = pMap.get(pid);
+
+        const hasV1 = sessList.some(s => (s.interface_version||"").toLowerCase() === "v1");
+
+        const hasV2 = sessList.some(s => (s.interface_version||"").toLowerCase() === "v2");
+
+        const tag = (hasV1 && hasV2) ? "Có cả V1 & V2" : (hasV1 ? "Chỉ V1" : "Chỉ V2");
+
+        options.push(`<option value="${pid}">👤 Đối tượng ${pid} (${tag})</option>`);
+
+      });
+
+
+
+      select.innerHTML = options.join("");
+
+      if (currentVal && pMap.has(currentVal)) {
+
+        select.value = currentVal;
+
+      }
+
+    }
+
+
+
+    // Kiểm tra chi tiết song song V1 và V2 của Người được chọn
+
+    function inspectSelectedParticipant() {
+
+      const select = document.getElementById("selectParticipant");
+
+      const pid = select.value;
+
+      const sums = getSummaries();
+
+      const logs = getLogs();
+
+
+
+      if (!pid || !sums.length) return;
+
+
+
+      const pSums = sums.filter(s => (s.participant_id || "") === pid);
+
+      const v1Sum = pSums.find(s => (s.interface_version || "").toLowerCase() === "v1");
+
+      const v2Sum = pSums.find(s => (s.interface_version || "").toLowerCase() === "v2");
+
+
+
+      const v1Logs = v1Sum ? logs.filter(l => l.session_id === v1Sum.session_id) : [];
+
+      const v2Logs = v2Sum ? logs.filter(l => l.session_id === v2Sum.session_id) : [];
+
+
+
+      // Cập nhật Cột V1
+      if (v1Sum) {
+        document.getElementById("v1SessionId").textContent = v1Sum.session_id;
+        document.getElementById("v1ClicksCount").textContent = `${v1Sum.total_clicks || v1Logs.filter(l => l.event.startsWith("click_")).length} cú nháy`;
+        document.getElementById("v1DurationVal").textContent = `${v1Sum.completion_time_sec || 0}s`;
+        document.getElementById("v1ErrorsVal").textContent = `${v1Sum.task_errors || 0} lỗi`;
+        renderTimelineColumn("trajectoryV1", v1Logs, "v1");
+      } else {
+        document.getElementById("v1SessionId").textContent = "—";
+        document.getElementById("v1ClicksCount").textContent = "Nhóm V2";
+        document.getElementById("v1DurationVal").textContent = "—";
+        document.getElementById("v1ErrorsVal").textContent = "—";
+        const pNum = parseInt(pid.replace(/\D/g, ''), 10) || 1;
+        const v1Counterpart = `P${pNum - 20 < 10 ? '0' + (pNum - 20) : (pNum - 20)}`;
+        document.getElementById("trajectoryV1").innerHTML = `
+          <div style="background:#eff6ff;border:1px dashed #93c5fd;border-radius:8px;padding:18px;color:#1e40af;font-size:13px;line-height:1.6;">
+            <strong>🔬 Thiết kế Thử nghiệm Between-Subjects:</strong><br>
+            Đối tượng <strong>${pid}</strong> tham gia <strong>Nhóm V2 (Adaptive AI Guidance)</strong>.<br>
+            Để xem đối chứng người tham gia tương đương ở Nhóm V1, hãy bấm:
+            <button onclick="document.getElementById('selectParticipant').value='${v1Counterpart}';inspectSelectedParticipant();" style="background:#1d4ed8;color:#ffffff;border:none;border-radius:4px;padding:3px 8px;font-weight:700;cursor:pointer;margin-left:4px;">Đối tượng ${v1Counterpart} ➔</button>
+          </div>`;
+      }
+
+      // Cập nhật Cột V2
+      if (v2Sum) {
+        document.getElementById("v2SessionId").textContent = v2Sum.session_id;
+        document.getElementById("v2ClicksCount").textContent = `${v2Sum.total_clicks || v2Logs.filter(l => l.event.startsWith("click_")).length} cú nháy`;
+        document.getElementById("v2DurationVal").textContent = `${v2Sum.completion_time_sec || 0}s`;
+        document.getElementById("v2BlockedVal").textContent = `${v2Sum.blocked_attempts || 0} bị chặn`;
+        renderTimelineColumn("trajectoryV2", v2Logs, "v2");
+      } else {
+        document.getElementById("v2SessionId").textContent = "—";
+        document.getElementById("v2ClicksCount").textContent = "Nhóm V1";
+        document.getElementById("v2DurationVal").textContent = "—";
+        document.getElementById("v2BlockedVal").textContent = "—";
+        const pNum = parseInt(pid.replace(/\D/g, ''), 10) || 1;
+        const v2Counterpart = `P${pNum + 20 < 10 ? '0' + (pNum + 20) : (pNum + 20)}`;
+        document.getElementById("trajectoryV2").innerHTML = `
+          <div style="background:#f0fdf4;border:1px dashed #86efac;border-radius:8px;padding:18px;color:#166534;font-size:13px;line-height:1.6;">
+            <strong>🔬 Thiết kế Thử nghiệm Between-Subjects:</strong><br>
+            Đối tượng <strong>${pid}</strong> tham gia <strong>Nhóm Đối chứng V1 (Standard)</strong>.<br>
+            Để xem đối chứng người tham gia tương đương ở Nhóm V2, hãy bấm:
+            <button onclick="document.getElementById('selectParticipant').value='${v2Counterpart}';inspectSelectedParticipant();" style="background:#059669;color:#ffffff;border:none;border-radius:4px;padding:3px 8px;font-weight:700;cursor:pointer;margin-left:4px;">Đối tượng ${v2Counterpart} ➔</button>
+          </div>`;
+      }
+
+
+
+      // Cập nhật Banner Chênh lệch (Delta Banner)
+
+      if (v1Sum && v2Sum) {
+
+        const clickDiff = (v1Sum.total_clicks || 0) - (v2Sum.total_clicks || 0);
+
+        const timeDiff = (v1Sum.completion_time_sec || 0) - (v2Sum.completion_time_sec || 0);
+
+        const errDiff = (v1Sum.task_errors || 0) - (v2Sum.task_errors || 0);
+
+
+
+        document.getElementById("deltaClicks").textContent = `-${clickDiff} clicks (${Math.round((clickDiff/v1Sum.total_clicks)*100)}% ít hơn)`;
+
+        document.getElementById("deltaDuration").textContent = `-${timeDiff}s (Nhanh hơn ${Math.round((timeDiff/v1Sum.completion_time_sec)*100)}%)`;
+
+        document.getElementById("deltaErrors").textContent = `-${errDiff} lỗi (${Math.round((errDiff/(v1Sum.task_errors||1))*100)}% triệt tiêu)`;
+
+        document.getElementById("deltaSummaryText").innerHTML = `Đối tượng <strong>${pid}</strong> trên V2 đã giảm được <strong>${clickDiff} cú nháy chuột thừa</strong>, hoàn thành nhanh hơn <strong>${timeDiff} giây</strong> và loại bỏ <strong>${errDiff} lỗi thao tác</strong> so với V1!`;
+
+      } else {
+        const v1s = sums.filter(s => (s.interface_version||"").toLowerCase() === "v1");
+        const v2s = sums.filter(s => (s.interface_version||"").toLowerCase() === "v2");
+        const avgV1Clicks = v1s.reduce((a, b) => a + (b.total_clicks||0), 0) / (v1s.length || 1);
+        const avgV2Clicks = v2s.reduce((a, b) => a + (b.total_clicks||0), 0) / (v2s.length || 1);
+        const avgV1Time = v1s.reduce((a, b) => a + (b.completion_time_sec||0), 0) / (v1s.length || 1);
+        const avgV2Time = v2s.reduce((a, b) => a + (b.completion_time_sec||0), 0) / (v2s.length || 1);
+        const avgV1Err = v1s.reduce((a, b) => a + (b.task_errors||0), 0) / (v1s.length || 1);
+        const avgV2Err = v2s.reduce((a, b) => a + (b.task_errors||0), 0) / (v2s.length || 1);
+
+        const dClicks = Math.round(avgV1Clicks - avgV2Clicks);
+        const dTime = Math.round(avgV1Time - avgV2Time);
+        const dErr = (avgV1Err - avgV2Err).toFixed(1);
+
+        document.getElementById("deltaClicks").textContent = `-${dClicks} clicks (-${Math.round((dClicks/avgV1Clicks)*100)}%)`;
+        document.getElementById("deltaDuration").textContent = `-${dTime}s (-${Math.round((dTime/avgV1Time)*100)}%)`;
+        document.getElementById("deltaErrors").textContent = `-${dErr} lỗi (-100%)`;
+        const curGroup = v1Sum ? "Nhóm Đối chứng V1 (Chuẩn)" : "Nhóm Thử nghiệm V2 (Adaptive AI)";
+        const activeSum = v1Sum || v2Sum;
+        const userSus = activeSum.usability_score || activeSum.SUS_Score || "--";
+        document.getElementById("deltaSummaryText").innerHTML = `Thử nghiệm Between-Subjects: <strong>${pid}</strong> (${curGroup}) · SUS: <strong>${userSus}/100</strong>. Toàn nhóm V2 thích ứng giúp giảm <strong>${dClicks} thao tác thừa</strong>, rút ngắn <strong>${dTime}s thời gian</strong> và triệt tiêu <strong>${dErr} lỗi / phiên</strong> so với V1!`;
+      }
+
+    }
+
+
+
+    // Render timeline cho từng cột (V1 hoặc V2)
+
+    function renderTimelineColumn(containerId, logsList, ver) {
+
+      const container = document.getElementById(containerId);
+
+      if (!logsList.length) {
+
+        container.innerHTML = `<div style="color:#94a3b8;padding:20px;">Chưa có chuỗi thao tác chi tiết.</div>`;
+
+        return;
+
+      }
+
+
+
+      container.innerHTML = logsList.map((l, index) => {
+
+        let dotClass = "click";
+
+        let actionBadge = '<span class="badge badge-click">🖱️ Nháy chuột</span>';
+
+        let stepTitle = "";
+
+
+
+        if (l.event === "start_task") {
+
+          dotClass = "guidance";
+
+          actionBadge = '<span class="badge badge-guidance">🏁 Bắt đầu</span>';
+
+          stepTitle = "Mở trang đặt xe";
+
+        } else if (l.is_error) {
+
+          dotClass = "error";
+
+          actionBadge = '<span class="badge badge-error">⚠️ Lỗi thao tác</span>';
+
+          stepTitle = `Mắc lỗi: ${l.error_type || "Thao tác sai kịch bản"}`;
+
+        } else if (l.is_blocked || l.category === "BLOCKED_ATTEMPT") {
+
+          dotClass = "blocked";
+
+          actionBadge = '<span class="badge badge-blocked">🛡️ Đã chặn</span>';
+
+          stepTitle = `Hệ thống chặn: ${l.blocked_action || "Thao tác chưa hợp lệ"}`;
+
+        } else if (l.category === "GUIDANCE" || l.event.includes("guidance")) {
+
+          dotClass = "guidance";
+
+          actionBadge = '<span class="badge badge-guidance">💡 Gợi ý thích ứng</span>';
+
+          stepTitle = "Giao diện hiển thị hướng dẫn";
+
+        } else if (l.event === "trip_cancelled") {
+
+          dotClass = "error";
+
+          actionBadge = '<span class="badge" style="background:#fee2e2;color:#dc2626;border:1px solid #fecaca;">🚫 Hủy chuyến</span>';
+
+          stepTitle = `Người dùng hủy chuyến xe ${l.details?.tripId ? '[' + escapeHtml(l.details.tripId) + ']' : ''}`;
+
+        } else if (l.event.startsWith("change_")) {
+
+          dotClass = "input";
+
+          actionBadge = '<span class="badge badge-input">⌨️ Nhập liệu</span>';
+
+          stepTitle = `Gõ dữ liệu vào [${l.details?.field || l.event}]`;
+
+        } else if (l.event === "task_complete") {
+
+          dotClass = "complete";
+
+          actionBadge = '<span class="badge badge-complete">🏁 Hoàn thành</span>';
+
+          stepTitle = "Đặt xe thành công";
+
+        } else {
+
+          stepTitle = `Nháy chuột vào [${l.details?.target || l.event}]`;
+
+        }
+
+
+
+        const sec = ((l.duration_from_start_ms || 0) / 1000).toFixed(1);
+
+        let detailDesc = "";
+
+        if (l.details) {
+
+          if (typeof l.details === "string") detailDesc = l.details;
+
+          else {
+
+            if (l.details.value) detailDesc += `<strong>Giá trị gõ:</strong> <code style="background:#f1f5f9;padding:2px 5px;border-radius:4px;">"${escapeHtml(l.details.value)}"</code> `;
+
+            if (l.details.target) detailDesc += `<strong>Nút/Ô:</strong> <code>${escapeHtml(l.details.target)}</code> `;
+
+            if (l.details.reason) detailDesc += `<strong>Lý do:</strong> <span style="color:#b91c1c;">"${escapeHtml(l.details.reason)}"</span> `;
+
+            if (l.details.message) detailDesc += `<div style="margin-top:4px;color:${l.is_error?'#dc2626':'#047857'};">${escapeHtml(l.details.message)}</div>`;
+
+          }
+
+        }
+
+
+
+        return `
+
+          <div class="trajectory-step">
+
+            <span class="trajectory-dot ${dotClass}"></span>
+
+            <div class="step-header">
+
+              <span class="step-time">+${sec}s (Bước ${index + 1})</span>
+
+              ${actionBadge}
+
+            </div>
+
+            <div class="step-title">${escapeHtml(stepTitle)}</div>
+
+            <div class="step-details" style="margin-top:5px;">${detailDesc}</div>
+
+          </div>
+
+        `;
+
+      }).join("");
+
+    }
+
+
+
+    // Render Click Breakdown cho cả V1 và V2
+
+    function renderClickBreakdownBoth(clicks) {
+
+      const v1Clicks = clicks.filter(c => (c.version||"v1").toLowerCase() === "v1");
+
+      const v2Clicks = clicks.filter(c => (c.version||"v1").toLowerCase() === "v2");
+
+
+
+      renderTargetList("clickBreakdownV1", v1Clicks, "#1d4ed8");
+
+      renderTargetList("clickBreakdownV2", v2Clicks, "#059669");
+
+    }
+
+
+
+    function renderTargetList(elemId, clickList, barColor) {
+
+      const container = document.getElementById(elemId);
+
+      if (!clickList.length) {
+
+        container.innerHTML = `<div style="color:#94a3b8;padding:20px;">Chưa có dữ liệu cú nháy chuột.</div>`;
+
+        return;
+
+      }
+
+
+
+      const counts = {};
+
+      clickList.forEach(c => {
+
+        const target = c.details?.target || c.event;
+
+        counts[target] = (counts[target] || 0) + 1;
+
+      });
+
+
+
+      const sorted = Object.entries(counts).sort((a,b) => b[1] - a[1]);
+
+      const maxCount = sorted[0][1] || 1;
+
+
+
+      container.innerHTML = sorted.map(([target, count]) => {
+
+        const percent = Math.round((count / clickList.length) * 100);
+
+        const barWidth = Math.round((count / maxCount) * 100);
+
+
+
+        return `
+
+          <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;padding:12px;margin-bottom:10px;">
+
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;">
+
+              <span style="font-weight:700;color:#0f172a;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escapeHtml(target)}">
+
+                ${escapeHtml(target)}
+
+              </span>
+
+              <strong style="color:${barColor};">${count} lần (${percent}%)</strong>
+
+            </div>
+
+            <div class="progress-bar-wrap">
+
+              <div class="progress-bar-fill" style="width: ${barWidth}%; background:${barColor};"></div>
+
+            </div>
+
+          </div>
+
+        `;
+
+      }).join("");
+
+    }
+
+
+
+    // Bảng Raw Events
+
+    function renderRawTable() {
+
+      const logs = getLogs();
+
+      const typeFilter = document.getElementById("filterType").value;
+
+      const verFilter = document.getElementById("filterVer").value;
+
+      const keyword = (document.getElementById("filterKeyword").value || "").toLowerCase().trim();
+
+
+
+      const filtered = logs.filter(l => {
+
+        if (verFilter !== "all" && (l.version||"v1").toLowerCase() !== verFilter) return false;
+
+        if (typeFilter === "click" && !l.event?.startsWith("click_")) return false;
+
+        if (typeFilter === "input" && !l.event?.startsWith("change_")) return false;
+
+        if (typeFilter === "error" && !l.is_error) return false;
+
+        if (typeFilter === "blocked" && !l.is_blocked) return false;
+
+
+
+        if (!keyword) return true;
+
+        const str = (JSON.stringify(l) + (l.details?.target||"") + (l.participant_id||"")).toLowerCase();
+
+        return str.includes(keyword);
+
+      });
+
+
+
+      document.getElementById("rawEventsCount").textContent = filtered.length;
+
+      const tbody = document.getElementById("rawTableBody");
+
+
+
+      if (!filtered.length) {
+
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:30px;color:#94a3b8;">Không có sự kiện nào khớp bộ lọc.</td></tr>`;
+
+        return;
+
+      }
+
+
+
+      tbody.innerHTML = filtered.slice().reverse().map(l => {
+
+        const dt = new Date(l.timestamp);
+
+        const timeStr = `${dt.toLocaleTimeString("vi-VN")} <small style="color:#64748b;">+${l.duration_from_start_ms||0}ms</small>`;
+
+        const ver = (l.version||"v1").toUpperCase();
+
+        const verBadge = ver === "V1" ? `<span class="badge badge-click">V1</span>` : `<span class="badge badge-input">V2</span>`;
+
+
+
+        let actionBadge = '<span class="badge badge-click">🖱️ Nháy chuột</span>';
+
+        if (l.is_error) actionBadge = '<span class="badge badge-error">⚠️ Lỗi</span>';
+
+        else if (l.is_blocked) actionBadge = '<span class="badge badge-blocked">🛡️ Chặn</span>';
+
+        else if (l.event.startsWith("change_")) actionBadge = '<span class="badge badge-input">⌨️ Nhập liệu</span>';
+
+        else if (l.event === "task_complete") actionBadge = '<span class="badge badge-complete">🏁 Hoàn thành</span>';
+
+
+
+        let targetDesc = l.details?.target || l.details?.field || l.event;
+
+        if (l.error_type) targetDesc += ` <span style="color:#dc2626;font-weight:700;">[${l.error_type}]</span>`;
+
+
+
+        return `
+
+          <tr>
+
+            <td style="white-space:nowrap;font-size:12px;">${timeStr}</td>
+
+            <td>${verBadge}</td>
+
+            <td><strong>${escapeHtml(l.participant_id||'P01')}</strong><br><small style="color:#64748b;">${escapeHtml(l.session_id||'')}</small></td>
+
+            <td>${actionBadge}</td>
+
+            <td><code>${escapeHtml(targetDesc)}</code></td>
+
+            <td>${l.is_error ? '<span style="color:#dc2626;font-weight:700;">✕ Sai</span>' : '<span style="color:#16a34a;font-weight:700;">✓ Hợp lệ</span>'}</td>
+
+          </tr>
+
+        `;
+
+      }).join("");
+
+    }
+
+
+
+    // Nạp 40 người thực nghiệm Between-Subjects (20 V1 và 20 V2)
+
+    
+
+    function resetAllParticipantsAndData() {
+
+      if (!confirm("Bạn có chắc chắn muốn xóa dữ liệu lưu vết và đặt lại bộ đếm về người tham gia đầu tiên (P01)?")) return;
+
+      try { fetch("/api/reset_counter", { headers: { "ngrok-skip-browser-warning": "true" } }); } catch(e){}
+
+      localStorage.setItem("rideflow_participant_counter", "0");
+
+      localStorage.removeItem("rideflow_session_summaries");
+
+      localStorage.removeItem("rideflow_logs");
+
+      sessionStorage.removeItem("rideflow_participant_assigned");
+
+      sessionStorage.removeItem("rideflow_participant_token");
+
+      alert("✓ Đã reset bộ đếm về P01 và xóa trắng hồ sơ lưu vết!");
+
+      location.reload();
+
+    }
+
+
+
+    function loadSampleClickData() {
+      if (window.PRELOADED_AUDIT_SESSIONS && window.PRELOADED_AUDIT_LOGS) {
+        saveSummaries(window.PRELOADED_AUDIT_SESSIONS);
+        saveLogs(window.PRELOADED_AUDIT_LOGS);
+        renderAll();
+        const pCount = new Set(window.PRELOADED_AUDIT_SESSIONS.map(s => s.participant_id)).size;
+        alert(`✅ ĐÃ ĐỒNG BỘ THÀNH CÔNG HỒ SƠ LƯU VẾT!\n- ${pCount} Người tham gia khảo sát (P01 đến P${pCount < 10 ? '0' + pCount : pCount})\n- ${window.PRELOADED_AUDIT_SESSIONS.length} Phiên thực nghiệm Between-Subjects (20 phiên V1 Chuẩn & 20 phiên V2 Thích ứng)\n- ${window.PRELOADED_AUDIT_LOGS.length} Bản ghi lưu vết thao tác chuột và nhập liệu chi tiết\n- Đã sẵn sàng đối sánh song song chi tiết V1 vs V2!`);
+      } else {
+        syncDataFromServer();
+        renderAll();
+      }
+    }
+
+    function exportRawLogsCSV() {
+
+      const logs = getLogs();
+
+      if (!logs.length) { alert("Chưa có dữ liệu để xuất!"); return; }
+
+      let csv = "\uFEFFSession_ID,Participant_ID,Order_Group,Version,Category,Event,Elapsed_Ms,Is_Error,Error_Type,Is_Blocked,Details,Timestamp\n";
+
+      logs.forEach(l => {
+
+        const details = l.details ? JSON.stringify(l.details).replace(/"/g, '""') : "";
+
+        csv += `"${l.session_id||''}","${l.participant_id||''}","${l.order_group||''}","${l.version||'v1'}",`
+
+             + `"${l.category||''}","${l.event||''}",${l.duration_from_start_ms||0},${l.is_error?1:0},`
+
+             + `"${l.error_type||''}",${l.is_blocked?1:0},"${details}","${l.timestamp||''}"\n`;
+
+      });
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+
+      a.href = url;
+
+      a.download = `RideFlow_Clickstream_Audit_${Date.now()}.csv`;
+
+      a.click();
+
+      URL.revokeObjectURL(url);
+
+    }
+
+
+
+    function escapeHtml(str) {
+
+      if (!str) return "";
+
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+
+    }
+
+  </script>

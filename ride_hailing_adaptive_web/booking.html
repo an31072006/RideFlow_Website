@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>RideFlow — Đặt xe</title>
+  <link rel="stylesheet" href="styles.css?v=3.10">
+  <!-- Leaflet Map CSS with CDNJS Fallback -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+</head>
+<body data-page="booking">
+  <div id="app"></div>
+  <!-- Leaflet Map JS with Dual-CDN Fallback -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    if (typeof window.L === "undefined") {
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"><\/script>');
+    }
+  </script>
+  <script src="app.js?v=3.10"></script>
+  <script>renderApp("booking");</script>
+</body>
+</html>

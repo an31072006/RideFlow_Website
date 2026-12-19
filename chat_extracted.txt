@@ -1,0 +1,171 @@
+*** ROLE: user ***
+cách tính điểm sus
+----------------------------------------
+*** ROLE: user ***
+Original custom instructions no longer available
+----------------------------------------
+*** ROLE: assistant ***
+# Cách tính điểm SUS (System Usability Scale)
+
+**S
+----------------------------------------
+*** ROLE: assistant ***
+# C
+----------------------------------------
+*** ROLE: user ***
+cách tính điểm sus
+
+####
+----------------------------------------
+*** ROLE: assistant ***
+# Cách tính điểm SUS (System Usability Scale)
+
+**SUS** là thang đo đánh giá tính dễ sử dụng của một hệ thống, website hoặc ứng dụng thông qua **10 câu hỏi**, mỗi câu được chấm theo thang Likert từ 1 đến 5.
+
+## 1. Quy tắc tính điểm
+
+| Nhóm câu hỏi | Cách tính |
+|---|---|
+| Câu lẻ: 1, 3, 5, 7, 9 | Điểm trả lời − 1 |
+| Câu chẵn: 2, 4, 6, 8, 10 | 5 − Điểm trả lời |
+
+Sau đó:
+
+\[
+SUS = \left(\sum_{i=1}^{10} S_i\right)\times 2.5
+\]
+
+Trong đó \(S_i\) là điểm đã quy đổi của từng câu.
+
+**Điểm SUS nằm trong khoảng 0–100**, nhưng không phải tỷ lệ phần trăm.
+
+## 2. Ví dụ tính điểm SUS
+
+Giả sử một người tham gia khảo sát trả lời như sau:
+
+{@body const answersInit=[4,2,5,1,4,2,5,2,4,1]}
+{@body const [answers,setAnswers]=DIL.useState(answersInit)}
+{@body const scores=answers.map((v,i)=>i%2===0?v-1:5-v)}
+{@body const total=scores.reduce((a,b)=>a+b,0)*2.5}
+<box border radius="xl" padding={3} gap={3}>
+  <row align="center" justify="between">
+    **Bảng tính SUS tương tác**
+    <badge color="secondary">10 câu hỏi</badge>
+  </row>
+  <text color="secondary" size="xs">Thay đổi điểm trả lời để xem kết quả SUS được tính tự động.</text>
+  <table>
+    <table-row>
+      <table-cell width="25%">
+        **Câu**
+      </table-cell>
+      <table-cell>
+        **Điểm trả lời**
+      </table-cell>
+      <table-cell align="end">
+        **Điểm quy đổi**
+      </table-cell>
+    </table-row>
+    {#each answers as a,i}
+      <table-row>
+        <table-cell>
+          {i+1} ({i%2===0?"Lẻ":"Chẵn"})
+        </table-cell>
+        <table-cell>
+          <row align="center" gap={2}>
+            <box flex="1">
+              <slider min={1} max={5} step={1} value={a} onChange={v=>setAnswers(old=>old.map((x,j)=>j===i?v:x))}/>
+            </box>
+            <text weight="medium" tabularNums>{a}</text>
+          </row>
+        </table-cell>
+        <table-cell align="end">
+          <text tabularNums>{scores[i]}</text>
+        </table-cell>
+      </table-row>
+    {/each}
+  </table>
+  <box background="surface-secondary" padding={3} radius="lg" gap={2}>
+    <row justify="between" align="center">
+      <text color="secondary">Tổng điểm quy đổi</text>
+      **{scores.reduce((a,b)=>a+b,0)} / 40**
+    </row>
+    <row justify="between" align="center">
+      **Điểm SUS**
+      <title size="2xl" color="default" tabularNums>{total.toFixed(1)} / 100</title>
+    </row>
+    <box background="surface-tertiary" height="8px" radius="full" clip>
+      <box background="rgba(16,145,108,0.85)" width={`${total}%`} height="100%" radius="full"/>
+    </box>
+    <text color="secondary" size="sm">Nhận định tham khảo: {total>=80.3?"Mức rất tốt":total>=68?"Trên mức trung bình tham chiếu":total>=51?"Dưới mức trung bình tham chiếu":"Khả năng sử dụng cần được cải thiện"}</text>
+  </box>
+  <row justify="end">
+    <button variant="outline" color="secondary" size="md" onClick={()=>setAnswers(answersInit)}>Khôi phục ví dụ</button>
+  </row>
+</box>
+
+## 3. Cách diễn giải điểm SUS
+
+Một số ngưỡng tham khảo thường được sử dụng:
+
+| Điểm SUS | Diễn giải |
+|---|---|
+| Dưới 51 | Khả năng sử dụng kém |
+| 51 – dưới 68 | Dưới mức trung bình |
+| 68 – dưới 80,3 | Trên mức trung bình |
+| Từ 80,3 trở lên | Khả năng sử dụng rất tốt |
+
+Lưu ý: Các ngưỡng này mang tính tham khảo, không phải tiêu chuẩn phân loại bắt buộc. Điểm 68 thường được sử dụng làm mốc trung bình trong các nghiên cứu SUS.
+
+## 4. Tính điểm SUS cho nhiều người khảo sát
+
+Giả sử có 5 người tham gia:
+
+| Người khảo sát | Điểm SUS |
+|---|---:|
+| Người 1 | 75 |
+| Người 2 | 82,5 |
+| Người 3 | 67,5 |
+| Người 4 | 90 |
+| Người 5 | 70 |
+| **Trung bình** | **77** |
+
+Công thức:
+
+\[
+\overline{SUS}=\frac{\sum_{j=1}^{n}SUS_j}{n}
+\]
+
+**Quan trọng:** Phải tính điểm SUS riêng cho từng người, sau đó lấy trung bình. Không nên chỉ báo cáo điểm trung bình nếu dùng SUS trong nghiên cứu khoa học; nên bổ sung độ lệch chuẩn, số người tham gia và phân bố điểm.
+
+## 5. Công thức Excel
+
+Giả sử 10 câu trả lời nằm trong các ô `B2:K2`, mỗi hàng là một người khảo sát.
+
+Công thức tính SUS cho người ở hàng 2:
+
+```excel
+=(B2-1+5-C2+D2-1+5-E2+F2-1+5-G2+H2-1+5-I2+J2-1+5-K2)*2.5
+```
+
+Nếu điểm SUS của tất cả người tham gia nằm ở cột `L`, từ hàng 2 đến hàng 101:
+
+```excel
+=AVERAGE(L2:L101)
+```
+
+Độ lệch chuẩn mẫu:
+
+```excel
+=STDEV.S(L2:L101)
+```
+
+Một lưu ý về phương pháp: SUS đo **khả năng sử dụng được cảm nhận (perceived usability)**, không trực tiếp đo tốc độ hoàn thành tác vụ, tỷ lệ lỗi hay hiệu quả thực tế. Nếu dùng SUS để đánh giá một hệ thống phần mềm trong luận văn, nên kết hợp với các chỉ số thực nghiệm như tỷ lệ hoàn thành tác vụ và thời gian thực hiện.
+
+---
+
+If you want, I can:
+
+- Show a step-by-step example calculating SUS score from sample answers
+- Explain how to interpret SUS scores with examples of usability levels
+- Describe how to calculate average and standard deviation of SUS scores for multiple participants
+----------------------------------------

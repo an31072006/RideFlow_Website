@@ -1,0 +1,285 @@
+[2026-11-11 23:03:37] Watchdog started. Supervising RideFlow server & Ngrok tunnel...
+[2026-11-11 23:03:39] Local server health check failed (1/2)
+[2026-11-11 23:03:40] Started server.py (PID 17780) on port 5500
+[2026-11-11 23:04:34] Watchdog started. Supervising RideFlow server & Ngrok tunnel...
+[2026-11-12 12:40:48] Ngrok local status offline (1/2)
+[2026-11-12 12:40:58] Ngrok local status offline (2/2)
+[2026-11-12 12:40:59] Started ngrok.exe (PID 21620) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 10:33:22] Ngrok local status offline (1/2)
+[2026-11-13 10:35:24] Public URL health check failed (1/3)
+[2026-11-13 10:36:04] Public URL health check failed (2/3)
+[2026-11-13 10:36:45] Public URL health check failed (3/3)
+[2026-11-13 10:36:45] Public URL unreachable despite local running -> restarting ngrok...
+[2026-11-13 10:36:46] Started ngrok.exe (PID 32120) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 10:37:30] Public URL health check failed (1/3)
+[2026-11-13 10:41:31] Public URL health check failed (1/3)
+[2026-11-13 10:42:12] Public URL health check failed (2/3)
+[2026-11-13 10:44:12] Public URL health check failed (1/3)
+[2026-11-13 10:44:53] Public URL health check failed (2/3)
+[2026-11-13 10:46:54] Public URL health check failed (1/3)
+[2026-11-13 10:47:34] Public URL health check failed (2/3)
+[2026-11-13 10:48:14] Public URL health check failed (3/3)
+[2026-11-13 10:48:14] Public URL unreachable despite local running -> restarting ngrok...
+[2026-11-13 10:48:15] Started ngrok.exe (PID 33408) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 10:48:59] Public URL health check failed (1/3)
+[2026-11-13 10:49:40] Public URL health check failed (2/3)
+[2026-11-13 10:50:20] Public URL health check failed (3/3)
+[2026-11-13 10:50:20] Public URL unreachable despite local running -> restarting ngrok...
+[2026-11-13 10:50:21] Started ngrok.exe (PID 29164) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 11:08:35] Public URL health check failed (1/3)
+[2026-11-13 11:09:15] Public URL health check failed (2/3)
+[2026-11-13 11:26:03] Ngrok local status offline (1/2)
+[2026-11-13 11:47:05] Ngrok local status offline (2/2)
+[2026-11-13 11:47:07] Started ngrok.exe (PID 24224) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 11:47:21] Ngrok local status offline (1/2)
+[2026-11-13 11:49:02] Public URL health check failed (1/3)
+[2026-11-13 11:49:42] Public URL health check failed (2/3)
+[2026-11-13 11:57:06] Public URL health check failed (1/3)
+[2026-11-13 11:57:46] Public URL health check failed (2/3)
+[2026-11-13 11:58:26] Public URL health check failed (3/3)
+[2026-11-13 11:58:26] Public URL unreachable despite local running -> restarting ngrok...
+[2026-11-13 11:58:27] Started ngrok.exe (PID 31880) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 11:59:11] Public URL health check failed (1/3)
+[2026-11-13 11:59:51] Public URL health check failed (2/3)
+[2026-11-13 12:00:32] Public URL health check failed (3/3)
+[2026-11-13 12:00:32] Public URL unreachable despite local running -> restarting ngrok...
+[2026-11-13 12:00:33] Started ngrok.exe (PID 9164) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 12:02:37] Public URL health check failed (1/3)
+[2026-11-13 12:03:18] Public URL health check failed (2/3)
+[2026-11-13 12:06:39] Public URL health check failed (1/3)
+[2026-11-13 12:07:20] Public URL health check failed (2/3)
+[2026-11-13 12:10:41] Public URL health check failed (1/3)
+[2026-11-13 12:11:21] Public URL health check failed (2/3)
+[2026-11-13 12:12:02] Public URL health check failed (3/3)
+[2026-11-13 12:12:02] Public URL unreachable despite local running -> restarting ngrok...
+[2026-11-13 12:12:03] Started ngrok.exe (PID 13348) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 12:12:47] Public URL health check failed (1/3)
+[2026-11-13 12:13:27] Public URL health check failed (2/3)
+[2026-11-13 12:14:07] Public URL health check failed (3/3)
+[2026-11-13 12:14:07] Public URL unreachable despite local running -> restarting ngrok...
+[2026-11-13 12:14:08] Started ngrok.exe (PID 17760) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 12:16:13] Public URL health check failed (1/3)
+[2026-11-13 12:16:53] Public URL health check failed (2/3)
+[2026-11-13 12:18:54] Public URL health check failed (1/3)
+[2026-11-13 12:19:34] Public URL health check failed (2/3)
+[2026-11-13 12:20:16] Public URL health check failed (3/3)
+[2026-11-13 12:20:16] Public URL unreachable despite local running -> restarting ngrok...
+[2026-11-13 12:20:17] Started ngrok.exe (PID 16944) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 12:21:01] Public URL health check failed (1/3)
+[2026-11-13 12:23:02] Public URL health check failed (1/3)
+[2026-11-13 12:23:42] Public URL health check failed (2/3)
+[2026-11-13 12:28:25] Public URL health check failed (1/3)
+[2026-11-13 12:29:05] Public URL health check failed (2/3)
+[2026-11-13 12:29:45] Public URL health check failed (3/3)
+[2026-11-13 12:29:45] Public URL unreachable despite local running -> restarting ngrok...
+[2026-11-13 12:29:46] Started ngrok.exe (PID 33532) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 12:30:30] Public URL health check failed (1/3)
+[2026-11-13 12:31:10] Public URL health check failed (2/3)
+[2026-11-13 12:31:51] Public URL health check failed (3/3)
+[2026-11-13 12:31:51] Public URL unreachable despite local running -> restarting ngrok...
+[2026-11-13 12:31:52] Started ngrok.exe (PID 14436) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 12:32:36] Public URL health check failed (1/3)
+[2026-11-13 12:33:17] Public URL health check failed (2/3)
+[2026-11-13 12:36:38] Public URL health check failed (1/3)
+[2026-11-13 12:37:19] Public URL health check failed (2/3)
+[2026-11-13 12:39:19] Public URL health check failed (1/3)
+[2026-11-13 12:40:00] Public URL health check failed (2/3)
+[2026-11-13 12:42:01] Public URL health check failed (1/3)
+[2026-11-13 12:42:41] Public URL health check failed (2/3)
+[2026-11-13 12:47:23] Public URL health check failed (1/3)
+[2026-11-13 12:48:03] Public URL health check failed (2/3)
+[2026-11-13 12:50:05] Public URL health check failed (1/3)
+[2026-11-13 12:50:45] Public URL health check failed (2/3)
+[2026-11-13 12:51:25] Public URL health check failed (3/3)
+[2026-11-13 12:51:25] Public URL unreachable despite local running -> restarting ngrok...
+[2026-11-13 12:51:26] Started ngrok.exe (PID 34732) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 12:52:10] Public URL health check failed (1/3)
+[2026-11-13 12:56:53] Public URL health check failed (1/3)
+[2026-11-13 12:57:33] Public URL health check failed (2/3)
+[2026-11-13 13:00:55] Public URL health check failed (1/3)
+[2026-11-13 13:01:35] Public URL health check failed (2/3)
+[2026-11-13 13:04:57] Public URL health check failed (1/3)
+[2026-11-13 13:05:37] Public URL health check failed (2/3)
+[2026-11-13 13:13:02] Public URL health check failed (1/3)
+[2026-11-13 13:13:42] Public URL health check failed (2/3)
+[2026-11-13 13:15:43] Public URL health check failed (1/3)
+[2026-11-13 13:16:23] Public URL health check failed (2/3)
+[2026-11-13 13:19:35] Ngrok local status offline (1/2)
+[2026-11-13 13:19:45] Ngrok local status offline (2/2)
+[2026-11-13 13:19:46] Started ngrok.exe (PID 6968) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 13:22:32] Public URL health check failed (1/3)
+[2026-11-13 13:23:12] Public URL health check failed (2/3)
+[2026-11-13 13:25:15] Public URL health check failed (1/3)
+[2026-11-13 13:25:56] Public URL health check failed (2/3)
+[2026-11-13 13:30:38] Public URL health check failed (1/3)
+[2026-11-13 13:31:18] Public URL health check failed (2/3)
+[2026-11-13 13:38:44] Public URL health check failed (1/3)
+[2026-11-13 13:39:24] Public URL health check failed (2/3)
+[2026-11-13 13:42:46] Public URL health check failed (1/3)
+[2026-11-13 13:43:26] Public URL health check failed (2/3)
+[2026-11-13 13:44:06] Public URL health check failed (3/3)
+[2026-11-13 13:44:06] Public URL unreachable despite local running -> restarting ngrok...
+[2026-11-13 13:44:07] Started ngrok.exe (PID 35120) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 13:44:51] Public URL health check failed (1/3)
+[2026-11-13 13:48:13] Public URL health check failed (1/3)
+[2026-11-13 13:48:53] Public URL health check failed (2/3)
+[2026-11-13 13:49:33] Public URL health check failed (3/3)
+[2026-11-13 13:49:33] Public URL unreachable despite local running -> restarting ngrok...
+[2026-11-13 13:49:34] Started ngrok.exe (PID 29104) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 13:50:19] Public URL health check failed (1/3)
+[2026-11-13 13:59:03] Public URL health check failed (1/3)
+[2026-11-13 13:59:43] Public URL health check failed (2/3)
+[2026-11-13 14:00:23] Public URL health check failed (3/3)
+[2026-11-13 14:00:23] Public URL unreachable despite local running -> restarting ngrok...
+[2026-11-13 14:00:24] Started ngrok.exe (PID 32064) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 14:01:08] Public URL health check failed (1/3)
+[2026-11-13 14:01:49] Public URL health check failed (2/3)
+[2026-11-13 14:02:29] Public URL health check failed (3/3)
+[2026-11-13 14:02:29] Public URL unreachable despite local running -> restarting ngrok...
+[2026-11-13 14:02:30] Started ngrok.exe (PID 33868) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 14:04:35] Public URL health check failed (1/3)
+[2026-11-13 14:05:15] Public URL health check failed (2/3)
+[2026-11-13 14:11:17] Public URL health check failed (1/3)
+[2026-11-13 14:11:57] Public URL health check failed (2/3)
+[2026-11-13 14:12:38] Public URL health check failed (3/3)
+[2026-11-13 14:12:38] Public URL unreachable despite local running -> restarting ngrok...
+[2026-11-13 14:12:39] Started ngrok.exe (PID 19360) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 14:13:23] Public URL health check failed (1/3)
+[2026-11-13 14:20:46] Public URL health check failed (1/3)
+[2026-11-13 14:21:26] Public URL health check failed (2/3)
+[2026-11-13 14:22:07] Public URL health check failed (3/3)
+[2026-11-13 14:22:07] Public URL unreachable despite local running -> restarting ngrok...
+[2026-11-13 14:22:08] Started ngrok.exe (PID 31172) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 14:22:52] Public URL health check failed (1/3)
+[2026-11-13 14:23:32] Public URL health check failed (2/3)
+[2026-11-13 14:24:12] Public URL health check failed (3/3)
+[2026-11-13 14:24:12] Public URL unreachable despite local running -> restarting ngrok...
+[2026-11-13 14:24:13] Started ngrok.exe (PID 6972) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 14:24:57] Public URL health check failed (1/3)
+[2026-11-13 14:25:37] Public URL health check failed (2/3)
+[2026-11-13 14:31:40] Public URL health check failed (1/3)
+[2026-11-13 14:32:20] Public URL health check failed (2/3)
+[2026-11-13 14:34:21] Public URL health check failed (1/3)
+[2026-11-13 14:35:01] Public URL health check failed (2/3)
+[2026-11-13 14:37:02] Public URL health check failed (1/3)
+[2026-11-13 14:37:42] Public URL health check failed (2/3)
+[2026-11-13 14:42:24] Public URL health check failed (1/3)
+[2026-11-13 14:43:04] Public URL health check failed (2/3)
+[2026-11-13 14:43:45] Public URL health check failed (3/3)
+[2026-11-13 14:43:45] Public URL unreachable despite local running -> restarting ngrok...
+[2026-11-13 14:43:46] Started ngrok.exe (PID 15272) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 14:44:30] Public URL health check failed (1/3)
+[2026-11-13 14:47:51] Public URL health check failed (1/3)
+[2026-11-13 14:48:32] Public URL health check failed (2/3)
+[2026-11-13 14:49:12] Public URL health check failed (3/3)
+[2026-11-13 14:49:12] Public URL unreachable despite local running -> restarting ngrok...
+[2026-11-13 14:49:13] Started ngrok.exe (PID 9688) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 14:49:57] Public URL health check failed (1/3)
+[2026-11-13 14:51:58] Public URL health check failed (1/3)
+[2026-11-13 14:52:38] Public URL health check failed (2/3)
+[2026-11-13 14:54:49] Ngrok local status offline (1/2)
+[2026-11-13 14:56:00] Public URL health check failed (1/3)
+[2026-11-13 14:56:40] Public URL health check failed (2/3)
+[2026-11-13 15:05:24] Public URL health check failed (1/3)
+[2026-11-13 15:06:04] Public URL health check failed (2/3)
+[2026-11-13 15:06:44] Public URL health check failed (3/3)
+[2026-11-13 15:06:44] Public URL unreachable despite local running -> restarting ngrok...
+[2026-11-13 15:06:45] Started ngrok.exe (PID 30120) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 15:07:29] Public URL health check failed (1/3)
+[2026-11-13 15:10:51] Ngrok local status offline (1/2)
+[2026-11-13 15:14:12] Public URL health check failed (1/3)
+[2026-11-13 15:14:52] Public URL health check failed (2/3)
+[2026-11-13 15:18:14] Public URL health check failed (1/3)
+[2026-11-13 15:18:54] Public URL health check failed (2/3)
+[2026-11-13 15:26:17] Public URL health check failed (1/3)
+[2026-11-13 15:26:58] Public URL health check failed (2/3)
+[2026-11-13 15:27:38] Public URL health check failed (3/3)
+[2026-11-13 15:27:38] Public URL unreachable despite local running -> restarting ngrok...
+[2026-11-13 15:27:39] Started ngrok.exe (PID 30268) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 15:28:23] Public URL health check failed (1/3)
+[2026-11-13 15:30:24] Public URL health check failed (1/3)
+[2026-11-13 15:31:04] Public URL health check failed (2/3)
+[2026-11-13 15:33:05] Public URL health check failed (1/3)
+[2026-11-13 15:33:45] Public URL health check failed (2/3)
+[2026-11-13 15:34:26] Public URL health check failed (3/3)
+[2026-11-13 15:34:26] Public URL unreachable despite local running -> restarting ngrok...
+[2026-11-13 15:34:27] Started ngrok.exe (PID 32764) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 15:35:11] Public URL health check failed (1/3)
+[2026-11-13 15:38:33] Public URL health check failed (1/3)
+[2026-11-13 15:39:13] Public URL health check failed (2/3)
+[2026-11-13 15:39:53] Public URL health check failed (3/3)
+[2026-11-13 15:39:53] Public URL unreachable despite local running -> restarting ngrok...
+[2026-11-13 15:39:54] Started ngrok.exe (PID 1928) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 15:40:38] Public URL health check failed (1/3)
+[2026-11-13 15:41:18] Public URL health check failed (2/3)
+[2026-11-13 15:41:59] Public URL health check failed (3/3)
+[2026-11-13 15:41:59] Public URL unreachable despite local running -> restarting ngrok...
+[2026-11-13 15:42:00] Started ngrok.exe (PID 13468) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 15:44:05] Public URL health check failed (1/3)
+[2026-11-13 15:44:45] Public URL health check failed (2/3)
+[2026-11-13 15:57:55] Ngrok local status offline (1/2)
+[2026-11-13 16:48:22] Ngrok local status offline (2/2)
+[2026-11-13 16:48:24] Started ngrok.exe (PID 7712) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 19:13:46] Ngrok local status offline (1/2)
+[2026-11-13 19:13:56] Ngrok local status offline (2/2)
+[2026-11-13 19:13:57] Started ngrok.exe (PID 17632) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-13 19:14:21] Ngrok local status offline (1/2)
+[2026-11-13 19:29:52] Local server health check failed (1/2)
+[2026-11-13 19:30:04] Local server health check failed (2/2)
+[2026-11-13 19:30:06] Started server.py (PID 8512) on port 5500
+[2026-11-13 23:06:17] Public URL health check failed (1/3)
+[2026-11-14 00:06:20] Ngrok local status offline (1/2)
+[2026-11-17 19:39:00] Ngrok local status offline (2/2)
+[2026-11-17 19:39:02] Started ngrok.exe (PID 32344) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-17 19:39:16] Public URL health check failed (1/3)
+[2026-11-17 19:39:53] Public URL health check failed (2/3)
+[2026-11-17 19:44:36] Public URL health check failed (1/3)
+[2026-11-17 19:45:16] Public URL health check failed (2/3)
+[2026-11-17 19:52:12] Watchdog started. Supervising RideFlow server & Ngrok tunnel...
+[2026-11-17 19:53:18] Watchdog started. Supervising RideFlow server & Ngrok tunnel...
+[2026-11-17 19:53:18] Public URL health check failed (1/6)
+[2026-11-17 19:54:41] Watchdog started. Supervising RideFlow server & Ngrok tunnel...
+[2026-11-17 19:57:18] Watchdog started. Supervising RideFlow server & Ngrok tunnel...
+[2026-11-17 19:57:18] Public URL health check failed (1/6)
+[2026-11-17 19:58:44] Watchdog started. Supervising RideFlow server & Ngrok tunnel...
+[2026-11-17 19:59:16] Watchdog started. Supervising RideFlow server & Ngrok tunnel...
+[2026-11-17 19:59:43] Watchdog started. Supervising RideFlow server & Ngrok tunnel...
+[2026-11-18 11:59:51] Ngrok local status offline (1/2)
+[2026-11-18 13:58:54] Local server health check failed (1/2)
+[2026-11-18 16:17:01] Ngrok local status offline (1/2)
+[2026-11-18 16:52:56] Ngrok local status offline (2/2)
+[2026-11-18 16:52:56] No internet connection detected, waiting before restarting ngrok...
+[2026-11-18 20:00:08] Ngrok local status offline (1/2)
+[2026-11-18 20:00:18] Ngrok local status offline (2/2)
+[2026-11-18 20:00:19] Started ngrok.exe (PID 40164) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-18 23:58:42] Ngrok local status offline (1/2)
+[2026-11-19 08:54:46] Ngrok local status offline (1/2)
+[2026-11-19 10:28:47] Ngrok local status offline (1/2)
+[2026-11-19 11:13:46] Ngrok local status offline (2/2)
+[2026-11-19 11:13:46] No internet connection detected, waiting before restarting ngrok...
+[2026-11-19 12:44:23] Ngrok local status offline (1/2)
+[2026-11-19 15:46:54] Ngrok local status offline (1/2)
+[2026-11-19 16:15:34] Ngrok local status offline (2/2)
+[2026-11-19 16:15:34] No internet connection detected, waiting before restarting ngrok...
+[2026-11-19 16:15:44] Ngrok local status offline (3/2)
+[2026-11-19 16:15:45] Started ngrok.exe (PID 5676) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-20 16:46:11] Ngrok local status offline (1/2)
+[2026-11-20 16:46:21] Ngrok local status offline (2/2)
+[2026-11-20 16:46:21] No internet connection detected, waiting before restarting ngrok...
+[2026-11-20 21:43:02] Ngrok local status offline (3/2)
+[2026-11-20 21:43:05] No internet connection detected, waiting before restarting ngrok...
+[2026-11-20 21:43:15] Ngrok local status offline (4/2)
+[2026-11-20 21:43:17] Started ngrok.exe (PID 11088) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-20 22:07:06] Local server health check failed (1/2)
+[2026-11-20 22:07:08] Ngrok local status offline (1/2)
+[2026-11-20 22:07:20] Local server health check failed (2/2)
+[2026-11-20 22:07:22] Started server.py (PID 16356) on port 5500
+[2026-11-20 22:07:26] Ngrok local status offline (2/2)
+[2026-11-20 22:07:27] Started ngrok.exe (PID 34548) -> https://carnivore-gimmick-unusable.ngrok-free.dev
+[2026-11-20 22:45:20] Ngrok local status offline (1/2)
+[2026-11-21 02:03:32] Ngrok local status offline (1/2)
+[2026-11-21 02:38:32] Ngrok local status offline (2/2)
+[2026-11-21 02:38:32] No internet connection detected, waiting before restarting ngrok...
+[2026-11-21 12:22:56] Ngrok local status offline (1/2)
+[2026-11-21 12:23:06] Ngrok local status offline (2/2)
+[2026-11-21 12:23:08] Started ngrok.exe (PID 13380) -> https://carnivore-gimmick-unusable.ngrok-free.dev

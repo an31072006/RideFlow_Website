@@ -1,0 +1,2275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Khảo sát trải nghiệm prototype ứng dụng đặt xe RideFlow — Google Forms</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gf-purple: #673ab7;
+      --gf-purple-dark: #5e35b1;
+      --gf-purple-light: #f0ebf8;
+      --gf-purple-hover: #ede7f6;
+      --gf-bg: #ede7f6;
+      --gf-card-bg: #ffffff;
+      --gf-text-main: #202124;
+      --gf-text-sub: #5f6368;
+      --gf-text-muted: #70757a;
+      --gf-border: #dadce0;
+      --gf-border-focus: #673ab7;
+      --gf-danger: #d93025;
+      --gf-danger-bg: #fce8e6;
+      --gf-success: #1e8e3e;
+      --gf-success-bg: #e6f4ea;
+      --gf-ripple: rgba(103, 58, 183, 0.08);
+      --gf-shadow: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+      --gf-shadow-active: 0 1px 3px 0 rgba(60,64,67,0.3), 0 4px 8px 3px rgba(60,64,67,0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--gf-bg);
+      color: var(--gf-text-main);
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Google Forms Header Nav */
+    .gf-topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--gf-border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .gf-topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .gf-logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Google Forms Purple Clipboard Icon */
+    .gf-forms-icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .gf-doc-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gf-doc-title {
+      font-family: 'Google Sans', 'Roboto', sans-serif;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--gf-text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gf-doc-folder {
+      font-size: 11.5px;
+      color: var(--gf-text-sub);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gf-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .gf-nav-link {
+      color: var(--gf-text-sub);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 13.5px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      transition: background 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gf-nav-link:hover {
+      background: #f1f3f4;
+      color: var(--gf-text-main);
+    }
+
+    .gf-top-btn {
+      background: var(--gf-purple);
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 7px 18px;
+      font-family: 'Google Sans', sans-serif;
+      font-weight: 500;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .gf-top-btn:hover {
+      background: var(--gf-purple-dark);
+    }
+
+    /* Google Forms Sub-Tabs (Questions / Responses / Settings) */
+    .gf-tabs-bar {
+      display: flex;
+      justify-content: center;
+      background: #ffffff;
+      border-bottom: 1px solid var(--gf-border);
+      position: sticky;
+      top: 57px;
+      z-index: 999;
+    }
+
+    .gf-tab-item {
+      padding: 12px 28px;
+      font-family: 'Google Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gf-text-sub);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .gf-tab-item:hover {
+      color: var(--gf-purple);
+      background: rgba(103, 58, 183, 0.04);
+    }
+
+    .gf-tab-item.active {
+      color: var(--gf-purple);
+      border-bottom-color: var(--gf-purple);
+      font-weight: 700;
+    }
+
+    .gf-tab-badge {
+      background: var(--gf-purple-light);
+      color: var(--gf-purple);
+      border-radius: 12px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Main Container */
+    .gf-main-container {
+      max-width: 770px;
+      width: 100%;
+      margin: 16px auto 48px;
+      padding: 0 16px;
+      position: relative;
+    }
+
+    /* Card styling exactly like Google Forms */
+    .gf-card {
+      background: var(--gf-card-bg);
+      border-radius: 8px;
+      border: 1px solid var(--gf-border);
+      margin-bottom: 12px;
+      padding: 24px 24px 20px;
+      position: relative;
+      box-shadow: var(--gf-shadow);
+      transition: all 0.2s ease;
+    }
+
+    /* Focused Card Indicator - The iconic Google Forms Left Stripe */
+    .gf-card:focus-within,
+    .gf-card.is-active {
+      box-shadow: var(--gf-shadow-active);
+      border-color: #c5cae9;
+      border-left: 6px solid var(--gf-purple);
+      padding-left: 19px; /* Compensate for 6px border */
+    }
+
+    /* Header Main Card with Top Accent Banner */
+    .gf-header-card {
+      border-top: 10px solid var(--gf-purple);
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+      padding: 22px 24px 20px;
+    }
+
+    .gf-header-title {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 28px;
+      font-weight: 400;
+      color: var(--gf-text-main);
+      line-height: 1.35;
+      margin-bottom: 12px;
+      word-break: break-word;
+    }
+
+    .gf-header-desc {
+      font-size: 13.5px;
+      color: var(--gf-text-sub);
+      line-height: 1.6;
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+
+    .gf-header-meta-row {
+      border-top: 1px solid var(--gf-border);
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .gf-required-star {
+      color: var(--gf-danger);
+      font-weight: bold;
+    }
+
+    .gf-user-account-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gf-text-sub);
+    }
+
+    /* Section Break Banner in Google Forms */
+    .gf-section-header {
+      background: var(--gf-purple);
+      color: #ffffff;
+      border-radius: 8px 8px 0 0;
+      padding: 14px 24px;
+      margin-top: 24px;
+      margin-bottom: -6px;
+      box-shadow: var(--gf-shadow);
+    }
+
+    .gf-section-title {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .gf-section-sub {
+      font-size: 12.5px;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    /* Question Typography */
+    .gf-q-title {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--gf-text-main);
+      line-height: 1.5;
+      margin-bottom: 6px;
+    }
+
+    .gf-q-help {
+      font-size: 12px;
+      color: var(--gf-text-muted);
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    /* Options: Radio & Checkbox (Google Forms Styled) */
+    .gf-options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .gf-option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #3c4043;
+      padding: 4px 0;
+      user-select: none;
+    }
+
+    .gf-option-item:hover {
+      color: #202124;
+    }
+
+    .gf-option-item input[type="radio"],
+    .gf-option-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--gf-purple);
+      cursor: pointer;
+    }
+
+    /* Underline Input for Short Answer & Other (Google Forms Style) */
+    .gf-underline-input {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--gf-border);
+      padding: 8px 0;
+      font-family: 'Roboto', sans-serif;
+      font-size: 14px;
+      color: var(--gf-text-main);
+      outline: none;
+      background: transparent;
+      transition: border-bottom 0.2s;
+    }
+
+    .gf-underline-input:focus {
+      border-bottom: 2px solid var(--gf-purple);
+    }
+
+    .gf-textarea-input {
+      width: 100%;
+      min-height: 70px;
+      border: none;
+      border-bottom: 1px solid var(--gf-border);
+      padding: 8px 0;
+      font-family: 'Roboto', sans-serif;
+      font-size: 14px;
+      color: var(--gf-text-main);
+      outline: none;
+      background: transparent;
+      resize: vertical;
+      transition: border-bottom 0.2s;
+    }
+
+    .gf-textarea-input:focus {
+      border-bottom: 2px solid var(--gf-purple);
+    }
+
+    /* Google Forms Linear Scale (Thang đo tuyến tính 1 - 5) */
+    .gf-linear-scale {
+      margin-top: 14px;
+      padding-top: 6px;
+    }
+
+    .gf-scale-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      overflow-x: auto;
+      padding: 6px 0 10px;
+      gap: 12px;
+    }
+
+    .gf-scale-anchor-label {
+      font-size: 12px;
+      color: var(--gf-text-sub);
+      max-width: 120px;
+      line-height: 1.3;
+    }
+
+    .gf-scale-anchor-left {
+      text-align: right;
+    }
+
+    .gf-scale-anchor-right {
+      text-align: left;
+    }
+
+    .gf-scale-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      min-width: 44px;
+    }
+
+    .gf-scale-num {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--gf-text-sub);
+    }
+
+    .gf-scale-col input[type="radio"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--gf-purple);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    /* Google Forms Multiple Choice Grid (Lưới trắc nghiệm cho SUS S1-S10) */
+    .gf-grid-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 13.5px;
+    }
+
+    .gf-grid-table th {
+      padding: 10px 8px;
+      font-weight: 500;
+      color: var(--gf-text-sub);
+      text-align: center;
+      border-bottom: 1px solid var(--gf-border);
+    }
+
+    .gf-grid-table td {
+      padding: 12px 8px;
+      border-bottom: 1px solid #f1f3f4;
+      vertical-align: middle;
+    }
+
+    .gf-grid-table tr:nth-child(even) td {
+      background-color: #f8f9fa;
+    }
+
+    .gf-grid-table tr:hover td {
+      background-color: #f1f3f4;
+    }
+
+    .gf-grid-table td.col-center {
+      text-align: center;
+    }
+
+    .gf-grid-table input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--gf-purple);
+      cursor: pointer;
+    }
+
+    /* Google Forms Floating Action Toolbar on the Right */
+    .gf-side-toolbar {
+      position: fixed;
+      right: calc(50% - 385px - 56px);
+      top: 160px;
+      background: #ffffff;
+      border: 1px solid var(--gf-border);
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(60,64,67,0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 6px;
+      z-index: 99;
+    }
+
+    @media (max-width: 900px) {
+      .gf-side-toolbar {
+        position: static;
+        flex-direction: row;
+        justify-content: center;
+        margin-bottom: 16px;
+        width: 100%;
+      }
+    }
+
+    .gf-tool-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--gf-text-sub);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.15s;
+    }
+
+    .gf-tool-btn:hover {
+      background: #f1f3f4;
+      color: var(--gf-purple);
+    }
+
+    /* Live SUS Floating Meter inside Google Forms */
+    .gf-live-sus-card {
+      background: #fdfcff;
+      border: 1px solid #d1c4e9;
+      border-left: 6px solid var(--gf-purple);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--gf-shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .gf-sus-num {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--gf-purple);
+    }
+
+    .gf-sus-grade-chip {
+      background: var(--gf-purple-light);
+      color: var(--gf-purple);
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      margin-left: 8px;
+    }
+
+    /* Google Forms Buttons Bottom */
+    .gf-bottom-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      padding: 8px 4px;
+    }
+
+    .gf-btn-submit {
+      background: var(--gf-purple);
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 24px;
+      font-family: 'Google Sans', sans-serif;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .gf-btn-submit:hover {
+      background: var(--gf-purple-dark);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+    }
+
+    .gf-btn-clear {
+      background: transparent;
+      color: var(--gf-purple);
+      border: none;
+      font-family: 'Google Sans', sans-serif;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 8px 14px;
+      border-radius: 4px;
+    }
+
+    .gf-btn-clear:hover {
+      background: var(--gf-purple-hover);
+    }
+
+    /* Google Forms Footer */
+    .gf-footer {
+      text-align: center;
+      padding: 24px 16px 36px;
+      color: var(--gf-text-muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .gf-footer a {
+      color: var(--gf-text-sub);
+      text-decoration: underline;
+    }
+
+        .gf-chip-btn {
+      background: #ffffff;
+      border: 1px solid #dadce0;
+      border-radius: 16px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      color: #3c4043;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .gf-chip-btn:hover {
+      background: #f1f3f4;
+      border-color: #673ab7;
+      color: #673ab7;
+    }
+
+    /* Toast Notification */
+    .gf-snackbar {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      background: #323232;
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 4px;
+      font-size: 14px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+      display: none;
+      align-items: center;
+      gap: 12px;
+      z-index: 10000;
+    }
+
+    /* Analytics Tab Styles */
+    .gf-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .gf-stat-card {
+      background: #ffffff;
+      border: 1px solid var(--gf-border);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: var(--gf-shadow);
+    }
+
+    .gf-stat-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gf-text-sub);
+      text-transform: uppercase;
+    }
+
+    .gf-stat-val {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--gf-purple);
+      margin: 4px 0;
+    }
+
+    /* Sheets export button */
+    .gf-sheets-btn {
+      background: #ffffff;
+      color: #137333;
+      border: 1px solid #ceead6;
+      border-radius: 4px;
+      padding: 8px 16px;
+      font-family: 'Google Sans', sans-serif;
+      font-weight: 500;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .gf-sheets-btn:hover {
+      background: #e6f4ea;
+    }
+
+    /* Modal */
+    .gf-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 10001;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .gf-modal-card {
+      background: #ffffff;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Google Forms Topbar -->
+  <header class="gf-topbar">
+    <div class="gf-topbar-inner">
+      <div class="gf-logo-area">
+        <!-- Google Forms Style Icon -->
+        <a href="survey.html" class="gf-forms-icon" title="Google Forms - Bảng khảo sát RideFlow">
+          <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="8" fill="#673ab7"/>
+            <path d="M14 12H26M14 17H26M14 22H21" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="1.5" fill="#ffffff"/>
+            <circle cx="12" cy="17" r="1.5" fill="#ffffff"/>
+            <circle cx="12" cy="22" r="1.5" fill="#ffffff"/>
+          </svg>
+        </a>
+        <div class="gf-doc-info">
+          <div class="gf-doc-title">
+            Khảo sát trải nghiệm prototype RideFlow
+            <span style="font-size:11px;font-weight:700;color:var(--gf-purple);background:var(--gf-purple-light);padding:2px 8px;border-radius:12px;">Đã lưu</span>
+          </div>
+          <div class="gf-doc-folder">
+            <span>📁 Nghiên cứu Thực nghiệm CRP</span> • <span>ThayQuang</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gf-topbar-actions">
+        <a href="booking.html" class="gf-nav-link" title="Mở trang đặt xe thử nghiệm">🚕 Đặt xe</a>
+        <a href="research.html" class="gf-nav-link" title="Mở Dashboard nghiên cứu">📊 Bảng nghiên cứu</a>
+        <a href="audit.html" class="gf-nav-link" title="Mở Hồ sơ lưu vết">📁 Hồ sơ lưu vết</a>
+        <a href="help.html" class="gf-nav-link" title="Mở Hướng dẫn & Hỗ trợ">❓ Hỗ trợ</a>
+        <button type="button" class="gf-top-btn" onclick="openShareModal()">
+          <span>Gửi</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Google Forms Tabs (Câu hỏi / Câu trả lời / Cài đặt & Tài liệu) -->
+  <nav class="gf-tabs-bar">
+    <div class="gf-tab-item active" id="tabNavQuestions" onclick="switchGFTab('tabQuestions')">
+      Câu hỏi
+    </div>
+    <div class="gf-tab-item" id="tabNavResponses" onclick="switchGFTab('tabResponses')">
+      Câu trả lời
+      <span class="gf-tab-badge" id="tabResponsesBadge">0</span>
+    </div>
+    <div class="gf-tab-item" id="tabNavProtocol" onclick="switchGFTab('tabProtocol')">
+      Cài đặt & Tài liệu nghiên cứu
+    </div>
+  </nav>
+
+  <!-- Floating Side Toolbar (Giống Google Forms: Điền mẫu nhanh, cuộn tới mục) -->
+  <aside class="gf-side-toolbar" title="Công cụ hỗ trợ khảo sát">
+    <button type="button" class="gf-tool-btn" onclick="quickFillDemo('V1')" title="⚡ Điền mẫu Lần thử 1 (V1 Tiêu chuẩn: lỗi nhầm thứ tự, SUS ~57.5)">
+      <span style="font-size:12px;font-weight:700;color:#1e40af;">V1</span>
+    </button>
+    <button type="button" class="gf-tool-btn" onclick="quickFillDemo('V2')" title="⚡ Điền mẫu Lần thử 2 (V2 Thích ứng: rõ ràng, SUS ~87.5)">
+      <span style="font-size:12px;font-weight:700;color:#059669;">V2</span>
+    </button>
+    <button type="button" class="gf-tool-btn" onclick="scrollToTop()" title="Cuộn lên đầu trang">
+      ↑
+    </button>
+    <button type="button" class="gf-tool-btn" onclick="clearFormConfirm()" title="Xóa toàn bộ câu trả lời">
+      🗑️
+    </button>
+  </aside>
+
+  <!-- MAIN CONTAINER -->
+  <main class="gf-main-container">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: FORM CÂU HỎI (GOOGLE FORMS QUESTIONS VIEW) -->
+    <!-- ========================================================= -->
+    <div id="tabQuestions" class="gf-tab-pane">
+
+      <!-- Form Card 0: Header Card with Top Purple Accent Bar -->
+      <div class="gf-card gf-header-card">
+        <h1 class="gf-header-title">Khảo sát trải nghiệm prototype ứng dụng đặt xe RideFlow</h1>
+        <p class="gf-header-desc">Bảng câu hỏi nghiên cứu thực nghiệm về <strong>ảnh hưởng của giao diện hướng dẫn thích ứng đến lỗi nhiệm vụ</strong> khi người dùng lần đầu sử dụng prototype ứng dụng đặt xe RideFlow.
+
+Quy trình thử nghiệm: <em>Trang chủ → Nhập điểm đón → Nhập điểm đến → Chọn giờ đi → Chọn loại xe → Chọn cách thanh toán → Xem lại chuyến đi → Xác nhận đặt xe</em>.
+Nhiệm vụ kiểm thử: <strong>“Đặt một xe Standard từ Địa điểm A đến Địa điểm B, hẹn giờ 10:00 sáng, kiểm tra giá cước ước tính và hoàn tất đặt xe.”</strong></p>
+
+        <div class="gf-header-meta-row">
+          <div class="gf-user-account-badge">
+            <span style="color:#5f6368;display:inline-flex;align-items:center;gap:6px;font-size:13px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#5f6368"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h2v-2h-2v2zm0-4h2V7h-2v6z"/></svg>
+              Thông tin khảo sát phục vụ nghiên cứu khoa học CRP
+            </span>
+            <input type="hidden" id="cfgParticipantId" value="P01">
+            <input type="hidden" id="cfgOrderGroup" value="GROUP_A">
+          </div>
+          <div>
+            <span class="gf-required-star">* Biểu thị câu hỏi bắt buộc</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Fill Floating Banner -->
+      <div class="gf-card" style="background:#f8f9fa;padding:14px 20px;border-style:dashed;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div style="font-size:13px;color:var(--gf-text-sub);">
+            ⚡ <strong>Thử nghiệm nhanh (Demo):</strong> Bấm nút để tự động điền câu trả lời mẫu cho Hội đồng/Thầy Cô đánh giá.
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="gf-sheets-btn" onclick="quickFillDemo('V1')" style="color:#1d4ed8;border-color:#bfdbfe;">
+              ⚡ Điền mẫu Lần 1 (V1 Chuẩn)
+            </button>
+            <button type="button" class="gf-sheets-btn" onclick="quickFillDemo('V2')" style="color:#059669;border-color:#a7f3d0;">
+              ⚡ Điền mẫu Lần 2 (V2 Thích ứng)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM SUBMISSION -->
+      <form id="googleSurveyForm" onsubmit="handleGoogleFormSubmit(event)">
+
+        <!-- THÔNG TIN ĐỊNH DANH (HỌ TÊN & EMAIL - CHUẨN GOOGLE FORMS) -->
+        <div class="gf-card" id="card_fullname">
+          <div class="gf-q-title">
+            Họ và tên <span class="gf-required-star">*</span>
+          </div>
+          <div class="gf-q-help">
+            Vui lòng nhập họ và tên của bạn
+          </div>
+          <div style="margin-top:10px;">
+            <input type="text" id="user_fullname" name="user_fullname" class="gf-underline-input" placeholder="Câu trả lời của bạn" required>
+          </div>
+        </div>
+
+        <div class="gf-card" id="card_email">
+          <div class="gf-q-title">
+            Email <span class="gf-required-star">*</span>
+          </div>
+          <div class="gf-q-help">
+            Địa chỉ email của bạn để xác nhận phản hồi khảo sát
+          </div>
+          <div style="margin-top:10px;">
+            <input type="email" id="user_email" name="user_email" class="gf-underline-input" placeholder="Email của bạn" required>
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- MỤC 1: PHẦN A. THÔNG TIN NGHIÊN CỨU VÀ ĐỒNG THUẬN -->
+        <!-- ========================================================= -->
+        <div class="gf-section-header">
+          <div class="gf-section-title">Mục 1/6: Phần A. Thông tin nghiên cứu và đồng thuận tham gia</div>
+          <div class="gf-section-sub">Trả lời một lần, trước khi thử nghiệm (Điều kiện: từ đủ 18 tuổi và tự nguyện tham gia)</div>
+        </div>
+
+        <div class="gf-card" id="card_A1">
+          <div class="gf-q-title">
+            A1. Tôi đã đọc và hiểu các thông tin trên (gồm cả điều kiện tham gia từ đủ 18 tuổi) và tự nguyện đồng ý tham gia nghiên cứu này. <span class="gf-required-star">*</span>
+          </div>
+          <div class="gf-q-help">
+            Mục đích đo: Xác nhận đồng thuận và đủ 18 tuổi trước khi thu thập dữ liệu (Nguyên tắc đạo đức nghiên cứu khoa học).
+          </div>
+          <div class="gf-options-list">
+            <label class="gf-option-item">
+              <input type="radio" name="A1" value="agree" required onchange="toggleConsentNotice(false)">
+              <span>Tôi đồng ý tham gia</span>
+            </label>
+            <label class="gf-option-item">
+              <input type="radio" name="A1" value="disagree" onchange="toggleConsentNotice(true)">
+              <span>Tôi không đồng ý tham gia (kết thúc, không thu thập dữ liệu)</span>
+            </label>
+          </div>
+          <div id="consentNotice" style="display:none;margin-top:12px;padding:10px 14px;background:var(--gf-danger-bg);color:var(--gf-danger);border-radius:4px;font-size:13px;">
+            ⚠️ Người tham gia chọn không đồng ý. Quá trình khảo sát sẽ dừng lại tại đây và không ghi nhận thông tin theo quy định bảo mật.
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- MỤC 2: PHẦN B. THÔNG TIN NGƯỜI THAM GIA VÀ SÀNG LỌC -->
+        <!-- ========================================================= -->
+        <div class="gf-section-header">
+          <div class="gf-section-title">Mục 2/6: Phần B. Thông tin người tham gia và sàng lọc</div>
+          <div class="gf-section-sub">Xác định tính phù hợp của đối tượng “lần đầu thao tác” và ghi nhận biến kiểm soát</div>
+        </div>
+
+        <!-- B1 -->
+        <div class="gf-card" id="card_B1">
+          <div class="gf-q-title">
+            B1. Trước buổi thử nghiệm này, bạn đã từng sử dụng, tham gia thiết kế hoặc kiểm thử ứng dụng RideFlow chưa? <span class="gf-required-star">*</span>
+          </div>
+          <div class="gf-q-help">
+            Mục đích đo: Sàng lọc điều kiện “lần đầu thao tác”; chọn mục 2 hoặc 3 thì không đủ điều kiện đối tượng nghiên cứu.
+          </div>
+          <div class="gf-options-list">
+            <label class="gf-option-item">
+              <input type="radio" name="B1" value="never" required onchange="checkB1Screening(this.value)">
+              <span>Chưa từng</span>
+            </label>
+            <label class="gf-option-item">
+              <input type="radio" name="B1" value="tested_before" onchange="checkB1Screening(this.value)">
+              <span>Đã từng dùng thử</span>
+            </label>
+            <label class="gf-option-item">
+              <input type="radio" name="B1" value="developer_designer" onchange="checkB1Screening(this.value)">
+              <span>Đã tham gia thiết kế hoặc phát triển</span>
+            </label>
+          </div>
+          <div id="b1Warning" style="display:none;margin-top:10px;padding:8px 12px;background:#fff8e1;color:#b78103;border-radius:4px;font-size:12.5px;">
+            ⚠️ <em>Cảnh báo sàng lọc:</em> Người tham gia từng dùng thử hoặc thiết kế sẽ bị loại trừ để bảo đảm tính khách quan cho kịch bản lần đầu sử dụng.
+          </div>
+        </div>
+
+        <!-- B2 -->
+        <div class="gf-card" id="card_B2">
+          <div class="gf-q-title">
+            B2. Trong 3 tháng gần đây, bạn dùng ứng dụng đặt xe (như Grab, Be, Xanh SM hoặc tương tự) với tần suất nào? <span class="gf-required-star">*</span>
+          </div>
+          <div class="gf-q-help">
+            Mục đích đo: Mức quen thuộc với loại nhiệm vụ này, dùng làm biến kiểm soát (MT7).
+          </div>
+          <div class="gf-options-list">
+            <label class="gf-option-item">
+              <input type="radio" name="B2" value="1" required>
+              <span>Chưa từng dùng</span>
+            </label>
+            <label class="gf-option-item">
+              <input type="radio" name="B2" value="2">
+              <span>Ít hơn 1 lần mỗi tháng</span>
+            </label>
+            <label class="gf-option-item">
+              <input type="radio" name="B2" value="3">
+              <span>1–3 lần mỗi tháng</span>
+            </label>
+            <label class="gf-option-item">
+              <input type="radio" name="B2" value="4">
+              <span>1–3 lần mỗi tuần</span>
+            </label>
+            <label class="gf-option-item">
+              <input type="radio" name="B2" value="5">
+              <span>Hầu như mỗi ngày</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- B3 -->
+        <div class="gf-card" id="card_B3">
+          <div class="gf-q-title">
+            B3. Bạn tự đánh giá khả năng đọc hiểu các hướng dẫn ngắn bằng tiếng Anh (ví dụ “Select your pickup location”, nghĩa là “Hãy chọn điểm đón”) ở mức nào? <span class="gf-required-star">*</span>
+          </div>
+          <div class="gf-q-help">
+            Mục đích đo: Sàng lọc (mức 1 không đủ điều kiện) và làm biến kiểm soát, vì thông báo trong prototype bằng tiếng Anh.
+          </div>
+          <!-- Google Forms Linear Scale Layout -->
+          <div class="gf-linear-scale">
+            <div class="gf-scale-wrapper">
+              <div class="gf-scale-anchor-label gf-scale-anchor-left">Không đọc hiểu được (Không đủ điều kiện)</div>
+              <label class="gf-scale-col">
+                <span class="gf-scale-num">1</span>
+                <input type="radio" name="B3" value="1" required onchange="checkB3Screening(this.value)">
+              </label>
+              <label class="gf-scale-col">
+                <span class="gf-scale-num">2</span>
+                <input type="radio" name="B3" value="2" onchange="checkB3Screening(this.value)">
+              </label>
+              <label class="gf-scale-col">
+                <span class="gf-scale-num">3</span>
+                <input type="radio" name="B3" value="3" onchange="checkB3Screening(this.value)">
+              </label>
+              <label class="gf-scale-col">
+                <span class="gf-scale-num">4</span>
+                <input type="radio" name="B3" value="4" onchange="checkB3Screening(this.value)">
+              </label>
+              <label class="gf-scale-col">
+                <span class="gf-scale-num">5</span>
+                <input type="radio" name="B3" value="5" onchange="checkB3Screening(this.value)">
+              </label>
+              <div class="gf-scale-anchor-label gf-scale-anchor-right">Hiểu hoàn toàn</div>
+            </div>
+          </div>
+          <div id="b3Warning" style="display:none;margin-top:10px;padding:8px 12px;background:var(--gf-danger-bg);color:var(--gf-danger);border-radius:4px;font-size:12.5px;">
+            ⚠️ Mức 1 không thỏa mãn tiêu chí tham gia do hệ thống hiển thị một số thông báo chỉ dẫn tiếng Anh ngắn.
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- MỤC 3: PHẦN C. KINH NGHIỆM TRƯỚC ĐÓ VÀ VẤN ĐỀ ĐANG GẶP -->
+        <!-- ========================================================= -->
+        <div class="gf-section-header">
+          <div class="gf-section-title">Mục 3/6: Phần C. Kinh nghiệm trước đó và vấn đề đang gặp</div>
+          <div class="gf-section-sub">Trả lời dựa trên kinh nghiệm thực tế của bạn trước buổi thử nghiệm này</div>
+        </div>
+
+        <!-- C1 -->
+        <div class="gf-card" id="card_C1">
+          <div class="gf-q-title">
+            C1. Khi dùng lần đầu một ứng dụng đặt xe (hoặc ứng dụng tương tự), bạn đã từng gặp những vấn đề nào sau đây? <span class="gf-required-star">*</span>
+          </div>
+          <div class="gf-q-help">
+            Chọn tất cả mục phù hợp. Mục đích: Đối chiếu với các loại lỗi ở mục 5.2 (CH2, MT7).
+          </div>
+          <div class="gf-options-list">
+            <label class="gf-option-item">
+              <input type="checkbox" name="C1" value="pickup_missing">
+              <span>Không biết bắt đầu từ đâu</span>
+            </label>
+            <label class="gf-option-item">
+              <input type="checkbox" name="C1" value="next_step_unclear">
+              <span>Không biết bước tiếp theo cần làm</span>
+            </label>
+            <label class="gf-option-item">
+              <input type="checkbox" name="C1" value="dest_before_pickup">
+              <span>Chọn điểm đến trước khi chọn điểm đón (pickup_missing)</span>
+            </label>
+            <label class="gf-option-item">
+              <input type="checkbox" name="C1" value="required_field_skipped">
+              <span>Bỏ sót thông tin bắt buộc (required_field_skipped)</span>
+            </label>
+            <label class="gf-option-item">
+              <input type="checkbox" name="C1" value="wrong_vehicle">
+              <span>Chọn nhầm loại xe (wrong_vehicle)</span>
+            </label>
+            <label class="gf-option-item">
+              <input type="checkbox" name="C1" value="invalid_time">
+              <span>Chọn nhầm hoặc nhập sai giờ (invalid_time)</span>
+            </label>
+            <label class="gf-option-item">
+              <input type="checkbox" name="C1" value="error_msg_unclear">
+              <span>Không hiểu thông báo lỗi hoặc cách sửa lỗi</span>
+            </label>
+            <label class="gf-option-item">
+              <input type="checkbox" name="C1" value="invalid_confirmation">
+              <span>Xác nhận đặt xe khi thông tin chưa đúng (invalid_confirmation)</span>
+            </label>
+            <label class="gf-option-item">
+              <input type="checkbox" name="C1" value="no_problem">
+              <span>Chưa từng gặp vấn đề nào</span>
+            </label>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:6px;">
+              <span style="color:#5f6368;font-size:13.5px;">Mục khác:</span>
+              <input type="text" id="C1_other" class="gf-underline-input" placeholder="Ghi rõ tại đây...">
+            </div>
+          </div>
+        </div>
+
+        <!-- C2 -->
+        <div class="gf-card" id="card_C2">
+          <div class="gf-q-title">
+            C2. Khi bắt đầu dùng một ứng dụng mới, bạn có thường tìm thêm sự trợ giúp (như xem hướng dẫn, tìm cách dùng hoặc hỏi người khác) trước khi hoàn thành thao tác không? <span class="gf-required-star">*</span>
+          </div>
+          <div class="gf-q-help">
+            Mục đích đo: Nhu cầu được hỗ trợ khi dùng ứng dụng lần đầu (MT7).
+          </div>
+          <div class="gf-linear-scale">
+            <div class="gf-scale-wrapper">
+              <div class="gf-scale-anchor-label gf-scale-anchor-left">1 — Không bao giờ</div>
+              <label class="gf-scale-col">
+                <span class="gf-scale-num">1</span>
+                <input type="radio" name="C2" value="1" required>
+              </label>
+              <label class="gf-scale-col">
+                <span class="gf-scale-num">2</span>
+                <input type="radio" name="C2" value="2">
+              </label>
+              <label class="gf-scale-col">
+                <span class="gf-scale-num">3</span>
+                <input type="radio" name="C2" value="3">
+              </label>
+              <label class="gf-scale-col">
+                <span class="gf-scale-num">4</span>
+                <input type="radio" name="C2" value="4">
+              </label>
+              <label class="gf-scale-col">
+                <span class="gf-scale-num">5</span>
+                <input type="radio" name="C2" value="5">
+              </label>
+              <div class="gf-scale-anchor-label gf-scale-anchor-right">5 — Luôn luôn</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- MỤC 4: PHẦN D. ĐÁNH GIÁ SAU KHI THỬ NGHIỆM (THANG SUS 10 CÂU) -->
+        <!-- ========================================================= -->
+        <div class="gf-section-header">
+          <div class="gf-section-title">Mục 4/6: Phần D. Thang đo độ khả dụng SUS (System Usability Scale)</div>
+          <div class="gf-section-sub">Đánh giá về phiên bản bạn vừa dùng (<span id="txtCurrentTrialHeader">Lần thử 1</span>). Thang 5 mức chuẩn Brooke (1996)</div>
+        </div>
+
+        <!-- Phiên bản đang đánh giá -->
+        <div class="gf-card" style="padding:16px 24px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <span style="font-weight:500;font-size:14px;color:#202124;">Phiên bản đánh giá: </span>
+              <strong style="color:var(--gf-purple);" id="txtTrialVersionLabel">Lần thử 1 (V1 — Tiêu chuẩn)</strong>
+            </div>
+            <div style="font-size:12.5px;color:var(--gf-text-muted);">
+              <em>* Lưu ý: Tên tiêu chuẩn / thích ứng được ẩn danh đối với người tham gia thực tế</em>
+            </div>
+          </div>
+        </div>
+
+        <!-- Google Forms Live SUS Score Widget -->
+        <div class="gf-live-sus-card">
+          <div>
+            <div style="font-size:12px;font-weight:500;color:var(--gf-text-sub);text-transform:uppercase;">
+              ĐIỂM KHẢ DỤNG SUS (CHUẨN BROOKE 1996: 0 - 100)
+            </div>
+            <div style="display:flex;align-items:baseline;gap:6px;margin-top:2px;">
+              <span class="gf-sus-num" id="gfLiveScore">0</span>
+              <span style="font-size:15px;color:#70757a;font-weight:500;">/ 100</span>
+              <span class="gf-sus-grade-chip" id="gfLiveGrade">Đang điền</span>
+            </div>
+            <div style="font-size:12px;color:#5f6368;margin-top:2px;" id="gfLiveDesc">
+              Vui lòng trả lời đủ 10 câu S1–S10 để tính điểm SUS chuẩn hóa.
+            </div>
+          </div>
+
+          <div style="text-align:right;">
+            <div style="font-size:12px;color:var(--gf-text-sub);">
+              Dễ dùng (S3): <strong id="gfS3Val" style="color:var(--gf-purple);">--</strong>/5 | Tự tin (S9): <strong id="gfS9Val" style="color:var(--gf-purple);">--</strong>/5
+            </div>
+            <div style="font-size:11.5px;color:#70757a;margin-top:2px;">
+              Mốc tham chiếu trung bình ngành: <strong>68.0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUS QUESTIONS RENDERED AS INDIVIDUAL GOOGLE FORMS CARDS -->
+        <div id="susQuestionsContainer">
+          <!-- Rendered via JS -->
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- MỤC 5: PHẦN E. ĐÁNH GIÁ TỔNG THỂ -->
+        <!-- ========================================================= -->
+        <div class="gf-section-header">
+          <div class="gf-section-title">Mục 5/6: Phần E. Đánh giá tổng thể</div>
+          <div class="gf-section-sub">Đo lường mức độ rõ ràng về bước cần làm tiếp theo và mức hài lòng chung (MT5)</div>
+        </div>
+
+        <!-- E1 -->
+        <div class="gf-card" id="card_E1">
+          <div class="gf-q-title">
+            E1. Trong suốt quá trình làm nhiệm vụ, tôi luôn biết bước tiếp theo mình cần làm. <span class="gf-required-star">*</span>
+          </div>
+          <div class="gf-q-help">
+            Mục đích đo: Mức độ rõ ràng về bước cần làm (MT5); mức thấp cho thấy vấn đề còn tồn tại về chỉ dẫn hoặc gợi ý.
+          </div>
+          <div class="gf-linear-scale">
+            <div class="gf-scale-wrapper">
+              <div class="gf-scale-anchor-label gf-scale-anchor-left">1 — Hoàn toàn không đồng ý</div>
+              <label class="gf-scale-col">
+                <span class="gf-scale-num">1</span>
+                <input type="radio" name="E1" value="1" required>
+              </label>
+              <label class="gf-scale-col">
+                <span class="gf-scale-num">2</span>
+                <input type="radio" name="E1" value="2">
+              </label>
+              <label class="gf-scale-col">
+                <span class="gf-scale-num">3</span>
+                <input type="radio" name="E1" value="3">
+              </label>
+              <label class="gf-scale-col">
+                <span class="gf-scale-num">4</span>
+                <input type="radio" name="E1" value="4">
+              </label>
+              <label class="gf-scale-col">
+                <span class="gf-scale-num">5</span>
+                <input type="radio" name="E1" value="5">
+              </label>
+              <div class="gf-scale-anchor-label gf-scale-anchor-right">5 — Hoàn toàn đồng ý</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- E2 -->
+        <div class="gf-card" id="card_E2">
+          <div class="gf-q-title">
+            E2. Nhìn chung, tôi hài lòng với trải nghiệm đặt xe trên phiên bản vừa dùng. <span class="gf-required-star">*</span>
+          </div>
+          <div class="gf-q-help">
+            Mục đích đo: Mức hài lòng chung (MT5). Dữ liệu cảm nhận, báo cáo riêng và không dùng để suy ra hiệu quả thao tác thực nghiệm.
+          </div>
+          <div class="gf-linear-scale">
+            <div class="gf-scale-wrapper">
+              <div class="gf-scale-anchor-label gf-scale-anchor-left">1 — Hoàn toàn không đồng ý</div>
+              <label class="gf-scale-col">
+                <span class="gf-scale-num">1</span>
+                <input type="radio" name="E2" value="1" required>
+              </label>
+              <label class="gf-scale-col">
+                <span class="gf-scale-num">2</span>
+                <input type="radio" name="E2" value="2">
+              </label>
+              <label class="gf-scale-col">
+                <span class="gf-scale-num">3</span>
+                <input type="radio" name="E2" value="3">
+              </label>
+              <label class="gf-scale-col">
+                <span class="gf-scale-num">4</span>
+                <input type="radio" name="E2" value="4">
+              </label>
+              <label class="gf-scale-col">
+                <span class="gf-scale-num">5</span>
+                <input type="radio" name="E2" value="5">
+              </label>
+              <div class="gf-scale-anchor-label gf-scale-anchor-right">5 — Hoàn toàn đồng ý</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- MỤC 6: PHẦN F. NGƯỜI DÙNG TỰ ĐÁNH GIÁ & CÂU HỎI MỞ -->
+        <!-- ========================================================= -->
+        <div class="gf-section-header">
+          <div class="gf-section-title">Mục 6/6: Phần F. Người dùng tự đánh giá & Nhận xét mở</div>
+          <div class="gf-section-sub">Dành riêng để người dùng tự đánh giá trải nghiệm thực tế theo cảm nhận của mình (MT2, MT6, CH5)</div>
+        </div>
+
+        <!-- F1 -->
+        <div class="gf-card" id="card_F1">
+          <div class="gf-q-title">
+            F1. Hãy mô tả một khó khăn hoặc nhầm lẫn bạn gặp khi làm nhiệm vụ trên phiên bản vừa dùng (nếu có), và theo bạn điều gì đã dẫn đến việc đó. Nếu bạn không gặp khó khăn nào, hãy ghi “Không có”.
+          </div>
+          <div class="gf-q-help">
+            Mục đích đo: Khó khăn và nguyên nhân gây lỗi, đối chiếu với log hệ thống (MT2, MT6, CH5).
+          </div>
+
+          <!-- Thang điểm tự đánh giá mức độ khó khăn -->
+          <div style="margin:14px 0 10px;padding:10px 14px;background:#f8f9fa;border-radius:6px;border:1px solid #e8eaed;">
+            <div style="font-size:13px;font-weight:500;color:#3c4043;margin-bottom:6px;">
+              ⭐ Tự đánh giá mức độ khó khăn bạn gặp phải:
+            </div>
+            <div class="gf-linear-scale" style="margin-top:0;">
+              <div class="gf-scale-wrapper">
+                <div class="gf-scale-anchor-label gf-scale-anchor-left">1 — Hoàn toàn không gặp khó khăn</div>
+                <label class="gf-scale-col">
+                  <span class="gf-scale-num">1</span>
+                  <input type="radio" name="F1_rating" value="1">
+                </label>
+                <label class="gf-scale-col">
+                  <span class="gf-scale-num">2</span>
+                  <input type="radio" name="F1_rating" value="2">
+                </label>
+                <label class="gf-scale-col">
+                  <span class="gf-scale-num">3</span>
+                  <input type="radio" name="F1_rating" value="3">
+                </label>
+                <label class="gf-scale-col">
+                  <span class="gf-scale-num">4</span>
+                  <input type="radio" name="F1_rating" value="4">
+                </label>
+                <label class="gf-scale-col">
+                  <span class="gf-scale-num">5</span>
+                  <input type="radio" name="F1_rating" value="5">
+                </label>
+                <div class="gf-scale-anchor-label gf-scale-anchor-right">5 — Rất nhiều khó khăn, nhầm lẫn</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gợi ý nhanh & nút xóa để người dùng tự đánh giá -->
+          <div style="margin-top:12px;margin-bottom:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <span style="font-size:12px;color:#70757a;">Gợi ý đánh giá nhanh:</span>
+            <button type="button" class="gf-chip-btn" onclick="appendTagToInput('F1', 'Không có khó khăn nào.')">🏷️ Không có khó khăn</button>
+            <button type="button" class="gf-chip-btn" onclick="appendTagToInput('F1', 'Chọn nhầm điểm đến trước điểm đón.')">🏷️ Nhầm thứ tự đón/đến</button>
+            <button type="button" class="gf-chip-btn" onclick="appendTagToInput('F1', 'Không rõ bước tiếp theo cần làm gì.')">🏷️ Chưa rõ bước kế tiếp</button>
+            <button type="button" class="gf-chip-btn" onclick="appendTagToInput('F1', 'Quên chọn hoặc nhập sai giờ hẹn 10:00 sáng.')">🏷️ Nhầm giờ hẹn</button>
+            <button type="button" class="gf-chip-btn" onclick="clearInput('F1')" style="color:#d93025;border-color:#fce8e6;">✕ Xóa chữ để tự viết</button>
+          </div>
+
+          <div style="margin-top:10px;">
+            <textarea id="F1" name="F1" class="gf-textarea-input" placeholder="Câu trả lời của bạn (người dùng tự đánh giá và mô tả tại đây)..."></textarea>
+          </div>
+        </div>
+
+        <!-- F2 -->
+        <div class="gf-card" id="card_F2">
+          <div class="gf-q-title">
+            F2. Ở phiên bản vừa dùng, điều gì giúp bạn hoàn thành nhiệm vụ và điều gì làm việc hoàn thành nhiệm vụ khó hơn? Hãy nêu ví dụ cụ thể nếu có.
+          </div>
+          <div class="gf-q-help">
+            Mục đích đo: Những điểm giúp ích và hạn chế của giao diện (MT6, CH5).
+          </div>
+
+          <!-- Thang điểm tự đánh giá mức độ hỗ trợ của giao diện -->
+          <div style="margin:14px 0 10px;padding:10px 14px;background:#f8f9fa;border-radius:6px;border:1px solid #e8eaed;">
+            <div style="font-size:13px;font-weight:500;color:#3c4043;margin-bottom:6px;">
+              ⭐ Tự đánh giá mức độ giao diện hỗ trợ bạn hoàn thành nhiệm vụ:
+            </div>
+            <div class="gf-linear-scale" style="margin-top:0;">
+              <div class="gf-scale-wrapper">
+                <div class="gf-scale-anchor-label gf-scale-anchor-left">1 — Gây cản trở / Khó hoàn thành</div>
+                <label class="gf-scale-col">
+                  <span class="gf-scale-num">1</span>
+                  <input type="radio" name="F2_rating" value="1">
+                </label>
+                <label class="gf-scale-col">
+                  <span class="gf-scale-num">2</span>
+                  <input type="radio" name="F2_rating" value="2">
+                </label>
+                <label class="gf-scale-col">
+                  <span class="gf-scale-num">3</span>
+                  <input type="radio" name="F2_rating" value="3">
+                </label>
+                <label class="gf-scale-col">
+                  <span class="gf-scale-num">4</span>
+                  <input type="radio" name="F2_rating" value="4">
+                </label>
+                <label class="gf-scale-col">
+                  <span class="gf-scale-num">5</span>
+                  <input type="radio" name="F2_rating" value="5">
+                </label>
+                <div class="gf-scale-anchor-label gf-scale-anchor-right">5 — Hỗ trợ rất tốt / Rất dễ làm</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gợi ý nhanh & nút xóa để người dùng tự đánh giá -->
+          <div style="margin-top:12px;margin-bottom:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <span style="font-size:12px;color:#70757a;">Gợi ý đánh giá nhanh:</span>
+            <button type="button" class="gf-chip-btn" onclick="appendTagToInput('F2', 'Viền xanh làm nổi bật bước kế tiếp rất trực quan.')">🏷️ Viền xanh chỉ bước</button>
+            <button type="button" class="gf-chip-btn" onclick="appendTagToInput('F2', 'Cảnh báo nhắc nhở trước khi bấm xác nhận giúp tránh lỗi.')">🏷️ Cảnh báo trước khi gửi</button>
+            <button type="button" class="gf-chip-btn" onclick="appendTagToInput('F2', 'Giao diện không gợi ý làm tôi lúng túng mất thời gian.')">🏷️ Thiếu gợi ý bước kế tiếp</button>
+            <button type="button" class="gf-chip-btn" onclick="clearInput('F2')" style="color:#d93025;border-color:#fce8e6;">✕ Xóa chữ để tự viết</button>
+          </div>
+
+          <div style="margin-top:10px;">
+            <textarea id="F2" name="F2" class="gf-textarea-input" placeholder="Câu trả lời của bạn (người dùng tự đánh giá và mô tả tại đây)..."></textarea>
+          </div>
+        </div>
+
+        <!-- Bottom Action Bar (Google Forms Style) -->
+        <div class="gf-bottom-bar">
+          <button type="submit" class="gf-btn-submit">
+            Gửi
+          </button>
+          <button type="button" class="gf-btn-clear" onclick="clearFormConfirm()">
+            Xóa hết câu trả lời
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: CÂU TRẢ LỜI (GOOGLE FORMS RESPONSES VIEW) -->
+    <!-- ========================================================= -->
+    <div id="tabResponses" class="gf-tab-pane" style="display:none;">
+
+      <!-- Google Forms Responses Header Banner -->
+      <div class="gf-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-top:6px solid #137333;">
+        <div>
+          <div style="font-family:'Google Sans', sans-serif;font-size:26px;font-weight:400;color:#202124;">
+            <span id="gfRespCountTitle">0</span> câu trả lời
+          </div>
+          <div style="font-size:13px;color:var(--gf-text-sub);margin-top:2px;">
+            Dữ liệu khảo sát được lưu trữ tự động trong trình duyệt và đồng bộ với hệ thống RideFlow.
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <!-- Green Google Sheets export icon button -->
+          <button type="button" class="gf-sheets-btn" onclick="exportToGoogleSheetsCSV()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#0f9d58">
+              <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14H6v-2h6v2zm0-4H6v-2h6v2zm0-4H6V7h6v2zm6 8h-4v-2h4v2zm0-4h-4v-2h4v2zm0-4h-4V7h4v2z"/>
+            </svg>
+            <span>Xuất sang Google Sheets / CSV</span>
+          </button>
+
+          <button type="button" class="gf-sheets-btn" onclick="loadSample20Responses()" style="color:#673ab7;border-color:#d1c4e9;">
+            <span>⚡ Nạp 20 phản hồi mẫu (Nhóm A & B)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Summary Grid -->
+      <div class="gf-stats-grid">
+        <div class="gf-stat-card">
+          <div class="gf-stat-label">Điểm SUS V1 (Tiêu chuẩn)</div>
+          <div class="gf-stat-val" id="respAvgV1" style="color:#1e40af;">--</div>
+          <div style="font-size:12px;color:#5f6368;">Mức độ khả dụng trung bình</div>
+        </div>
+
+        <div class="gf-stat-card">
+          <div class="gf-stat-label">Điểm SUS V2 (Thích ứng)</div>
+          <div class="gf-stat-val" id="respAvgV2" style="color:#059669;">--</div>
+          <div style="font-size:12px;color:#059669;font-weight:500;" id="respSusDiff">--</div>
+        </div>
+
+        <div class="gf-stat-card">
+          <div class="gf-stat-label">Độ rõ ràng bước làm (E1)</div>
+          <div class="gf-stat-val" id="respAvgE1">--/5</div>
+          <div style="font-size:12px;color:#5f6368;" id="respE1Comp">V1: -- | V2: --</div>
+        </div>
+
+        <div class="gf-stat-card">
+          <div class="gf-stat-label">Hài lòng chung (E2)</div>
+          <div class="gf-stat-val" id="respAvgE2">--/5</div>
+          <div style="font-size:12px;color:#5f6368;" id="respE2Comp">V1: -- | V2: --</div>
+        </div>
+      </div>
+
+      <!-- Table Card of Responses -->
+      <div class="gf-card" style="padding:16px 20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h3 style="font-family:'Google Sans', sans-serif;font-size:16px;font-weight:500;color:#202124;margin:0;">
+            Bảng dữ liệu chi tiết từng người tham gia
+          </h3>
+          <button type="button" class="gf-btn-clear" onclick="clearAllSurveyData()" style="color:var(--gf-danger);font-size:12.5px;">
+            Xóa sạch dữ liệu
+          </button>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="gf-grid-table" style="font-size:13px;">
+            <thead>
+              <tr style="background:#f8f9fa;">
+                <th style="text-align:left;">Họ và tên</th>
+                <th style="text-align:left;">Email</th>
+                <th>Phiên bản</th>
+                <th>SUS (0-100)</th>
+                <th>Dễ dùng (S3)</th>
+                <th>Tự tin (S9)</th>
+                <th>Rõ ràng (E1)</th>
+                <th>Hài lòng (E2)</th>
+                <th style="text-align:left;">Khó khăn gặp phải (F1)</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="gfResponsesTbody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: CÀI ĐẶT & TÀI LIỆU NGHIÊN CỨU (PROTOCOL) -->
+    <!-- ========================================================= -->
+    <div id="tabProtocol" class="gf-tab-pane" style="display:none;">
+
+      <div class="gf-card">
+        <h2 style="font-family:'Google Sans',sans-serif;font-size:20px;font-weight:500;color:var(--gf-purple);margin-bottom:12px;">
+          Phần I. Thiết Kế Nghiên Cứu Thực Nghiệm (CRP Research Design)
+        </h2>
+        <div style="font-size:13.5px;color:#3c4043;line-height:1.7;">
+          <p><strong>1. Câu hỏi nghiên cứu chính:</strong> Giao diện hướng dẫn thích ứng ảnh hưởng như thế nào đến số lỗi nhiệm vụ của người dùng trong lần đầu thao tác với prototype ứng dụng đặt xe, so với giao diện tiêu chuẩn?</p>
+          <div style="background:#f8f9fa;border-left:4px solid var(--gf-purple);padding:10px 14px;margin:10px 0;border-radius:0 4px 4px 0;">
+            <strong>Giả thuyết kiểm định (hai phía, trung lập):</strong><br>
+            • <em>H0:</em> Số lỗi nhiệm vụ trung bình của V1 và V2 không khác nhau.<br>
+            • <em>H1:</em> Số lỗi nhiệm vụ trung bình của V1 và V2 có khác nhau.<br>
+            <em>(Nghiên cứu không đặt trước giả định phiên bản nào tốt hơn. Dữ liệu cảm nhận chỉ thu thêm để bổ sung giải thích).</em>
+          </div>
+
+          <p><strong>2. Định nghĩa 6 loại lỗi nhiệm vụ quy định trước:</strong></p>
+          <ul style="padding-left:20px;margin:8px 0 14px;">
+            <li><code>pickup_missing</code>: Chọn điểm đến trước điểm đón</li>
+            <li><code>required_field_skipped</code>: Bỏ qua trường bắt buộc</li>
+            <li><code>wrong_vehicle</code>: Chọn loại xe khác Standard</li>
+            <li><code>invalid_time</code>: Giờ khác 10:00 sáng hoặc không hợp lệ</li>
+            <li><code>invalid_confirmation</code>: Xác nhận đặt xe khi thông tin chưa đúng</li>
+            <li><code>backtrack_correction</code>: Quay lại sửa vì thao tác sai trước đó</li>
+          </ul>
+
+          <p><strong>3. Công thức tính điểm SUS chuẩn John Brooke (1996) ở Phụ lục B:</strong></p>
+          <div style="background:#ede7f6;color:#4527a0;padding:10px 14px;border-radius:4px;margin:8px 0;">
+            • <strong>Câu lẻ (S1, S3, S5, S7, S9):</strong> Điểm đóng góp = Điểm đã chọn − 1<br>
+            • <strong>Câu chẵn (S2, S4, S6, S8, S10):</strong> Điểm đóng góp = 5 − Điểm đã chọn<br>
+            • <strong>Điểm SUS</strong> = (Tổng điểm đóng góp của 10 câu) × 2.5 (Thang điểm 0 – 100).<br>
+            • <em>Mốc chuẩn công nghiệp: 68.0 điểm.</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="gf-card">
+        <h2 style="font-family:'Google Sans',sans-serif;font-size:18px;font-weight:500;color:#202124;margin-bottom:12px;">
+          Phụ Lục A: Đối Chiếu Câu Hỏi Với Mục Tiêu Nghiên Cứu
+        </h2>
+        <table class="gf-grid-table" style="font-size:13px;">
+          <thead>
+            <tr style="background:#f8f9fa;">
+              <th>Mã câu</th>
+              <th>Loại dữ liệu</th>
+              <th>Mục tiêu đo</th>
+              <th>Vai trò đối với nghiên cứu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>A1</td><td>Tự khai</td><td>Đạo đức & Sàng lọc</td><td>Xác nhận đồng thuận & đủ 18 tuổi</td></tr>
+            <tr><td>B1</td><td>Tự khai</td><td>Sàng lọc “Lần đầu”</td><td>Loại trừ người từng dùng/thiết kế RideFlow</td></tr>
+            <tr><td>B2</td><td>Thứ bậc (1–5)</td><td>MT7</td><td>Tần suất dùng ứng dụng (Biến kiểm soát)</td></tr>
+            <tr><td>B3</td><td>Thứ bậc (1–5)</td><td>MT7, Sàng lọc</td><td>Khả năng tiếng Anh cơ bản (Mức 1 loại trừ)</td></tr>
+            <tr><td>C1</td><td>Chọn nhiều</td><td>MT2, MT7</td><td>Các vấn đề từng gặp (Đối chiếu 6 loại lỗi)</td></tr>
+            <tr><td>C2</td><td>Thứ bậc (1–5)</td><td>MT7</td><td>Nhu cầu trợ giúp khi dùng app mới</td></tr>
+            <tr><td>S1–S10</td><td>Likert 5 mức</td><td>MT4</td><td>Điểm SUS (0–100), S3 (Dễ dùng), S9 (Tự tin)</td></tr>
+            <tr><td>E1</td><td>Likert 5 mức</td><td>MT5</td><td>Mức độ rõ ràng về bước cần làm tiếp theo</td></tr>
+            <tr><td>E2</td><td>Likert 5 mức</td><td>MT5</td><td>Mức độ hài lòng chung</td></tr>
+            <tr><td>F1, F2</td><td>Văn bản</td><td>MT2, MT6</td><td>Khó khăn, nguyên nhân và yếu tố hỗ trợ/rào cản</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- Google Forms Footer -->
+    <footer class="gf-footer">
+      <div>Biểu mẫu này được tạo trong RideFlow CRP Research Prototype.</div>
+      <div style="margin-top:4px;">
+        <a href="booking.html">Trang đặt xe</a> • <a href="research.html">Bảng điều khiển</a> • <a href="audit.html">Hồ sơ lưu vết</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Share / Gửi Modal (Google Forms Style) -->
+  <div id="gfShareModal" class="gf-modal-backdrop">
+    <div class="gf-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dadce0;padding-bottom:12px;margin-bottom:16px;">
+        <h3 style="font-family:'Google Sans',sans-serif;font-size:18px;font-weight:500;color:#202124;margin:0;">Gửi biểu mẫu khảo sát</h3>
+        <button type="button" onclick="closeShareModal()" style="border:none;background:none;font-size:22px;cursor:pointer;color:#5f6368;">✕</button>
+      </div>
+      <div style="font-size:14px;color:#3c4043;line-height:1.6;">
+        <p style="margin-bottom:12px;">Đường liên kết biểu mẫu khảo sát dành cho người tham gia thử nghiệm hoặc Hội đồng thẩm định:</p>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="shareUrlInput" class="gf-underline-input" readonly style="background:#f1f3f4;padding:8px 10px;border-radius:4px;border:1px solid #dadce0;" value="">
+          <button type="button" class="gf-top-btn" onclick="copyShareUrl()" style="white-space:nowrap;">Sao chép</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="gfDetailModal" class="gf-modal-backdrop">
+    <div class="gf-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dadce0;padding-bottom:12px;margin-bottom:16px;">
+        <h3 style="font-family:'Google Sans',sans-serif;font-size:18px;font-weight:500;color:#202124;margin:0;" id="detailModalTitle">Chi tiết câu trả lời</h3>
+        <button type="button" onclick="closeDetailModal()" style="border:none;background:none;font-size:22px;cursor:pointer;color:#5f6368;">✕</button>
+      </div>
+      <div id="detailModalBody" style="font-size:13.5px;color:#3c4043;line-height:1.6;"></div>
+    </div>
+  </div>
+
+  <!-- Snackbar Notification -->
+  <div id="gfSnackbar" class="gf-snackbar">
+    <span id="gfSnackbarText">Đã gửi biểu mẫu thành công</span>
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+    const SUS_ITEMS = [
+      { id: "S1", text: "S1. Tôi nghĩ rằng tôi muốn sử dụng ứng dụng đặt xe này thường xuyên." },
+      { id: "S2", text: "S2. Tôi thấy ứng dụng này phức tạp không cần thiết." },
+      { id: "S3", text: "S3. Tôi thấy ứng dụng này dễ sử dụng." },
+      { id: "S4", text: "S4. Tôi nghĩ rằng tôi cần sự hỗ trợ của một người có chuyên môn kỹ thuật để có thể sử dụng ứng dụng này." },
+      { id: "S5", text: "S5. Tôi thấy các chức năng trong ứng dụng này được kết hợp tốt với nhau." },
+      { id: "S6", text: "S6. Tôi thấy ứng dụng này có quá nhiều điểm không nhất quán." },
+      { id: "S7", text: "S7. Tôi nghĩ rằng hầu hết mọi người sẽ học cách dùng ứng dụng này rất nhanh." },
+      { id: "S8", text: "S8. Tôi thấy ứng dụng này rất cồng kềnh, bất tiện khi sử dụng." },
+      { id: "S9", text: "S9. Tôi cảm thấy rất tự tin khi sử dụng ứng dụng này." },
+      { id: "S10", text: "S10. Tôi cần học rất nhiều điều trước khi có thể bắt đầu sử dụng ứng dụng này." }
+    ];
+
+    const STORAGE_KEY = "rideflow_survey_responses";
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderSUSCards();
+      initFromSystemSession();
+      renderResponsesTab();
+      setupCardFocusListeners();
+      updateShareUrl();
+    });
+
+    // Render SUS items as Google Forms Linear Scale Cards
+    function renderSUSCards() {
+      const container = document.getElementById("susQuestionsContainer");
+      if (!container) return;
+
+      container.innerHTML = SUS_ITEMS.map((item, idx) => `
+        <div class="gf-card" id="card_${item.id}">
+          <div class="gf-q-title">
+            ${escapeHtml(item.text)} <span class="gf-required-star">*</span>
+          </div>
+          <div class="gf-q-help">
+            ${(idx % 2 === 0) ? 'Phát biểu tích cực (+)' : 'Phát biểu tiêu cực (-)'} — Thang đo 1 (Hoàn toàn không đồng ý) đến 5 (Hoàn toàn đồng ý).
+          </div>
+          <div class="gf-linear-scale">
+            <div class="gf-scale-wrapper">
+              <div class="gf-scale-anchor-label gf-scale-anchor-left">1 — Hoàn toàn không đồng ý</div>
+              <label class="gf-scale-col">
+                <span class="gf-scale-num">1</span>
+                <input type="radio" name="${item.id}" value="1" required onchange="calculateLiveSUS()">
+              </label>
+              <label class="gf-scale-col">
+                <span class="gf-scale-num">2</span>
+                <input type="radio" name="${item.id}" value="2" onchange="calculateLiveSUS()">
+              </label>
+              <label class="gf-scale-col">
+                <span class="gf-scale-num">3</span>
+                <input type="radio" name="${item.id}" value="3" onchange="calculateLiveSUS()">
+              </label>
+              <label class="gf-scale-col">
+                <span class="gf-scale-num">4</span>
+                <input type="radio" name="${item.id}" value="4" onchange="calculateLiveSUS()">
+              </label>
+              <label class="gf-scale-col">
+                <span class="gf-scale-num">5</span>
+                <input type="radio" name="${item.id}" value="5" onchange="calculateLiveSUS()">
+              </label>
+              <div class="gf-scale-anchor-label gf-scale-anchor-right">5 — Hoàn toàn đồng ý</div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Google Forms Card Focus Stripe Effect
+    function setupCardFocusListeners() {
+      document.querySelectorAll(".gf-card").forEach(card => {
+        card.addEventListener("click", () => {
+          document.querySelectorAll(".gf-card").forEach(c => c.classList.remove("is-active"));
+          card.classList.add("is-active");
+        });
+      });
+    }
+
+    // Live Calculate SUS Score
+    function calculateLiveSUS() {
+      const form = document.getElementById("googleSurveyForm");
+      if (!form) return;
+
+      let oddSum = 0;
+      let evenSum = 0;
+      let answeredCount = 0;
+
+      for (let i = 1; i <= 10; i++) {
+        const val = form[`S${i}`]?.value;
+        if (val) {
+          answeredCount++;
+          const num = parseInt(val, 10);
+          if (i % 2 === 1) {
+            oddSum += (num - 1);
+          } else {
+            evenSum += (5 - num);
+          }
+        }
+      }
+
+      const score = Math.round((oddSum + evenSum) * 2.5);
+      const scoreElem = document.getElementById("gfLiveScore");
+      const gradeElem = document.getElementById("gfLiveGrade");
+      const descElem = document.getElementById("gfLiveDesc");
+      const s3Elem = document.getElementById("gfS3Val");
+      const s9Elem = document.getElementById("gfS9Val");
+
+      if (form.S3?.value) s3Elem.innerText = form.S3.value;
+      if (form.S9?.value) s9Elem.innerText = form.S9.value;
+
+      scoreElem.innerText = score;
+
+      if (answeredCount < 10) {
+        gradeElem.innerText = `Đã chọn ${answeredCount}/10 câu`;
+        gradeElem.style.background = "#ede7f6";
+        gradeElem.style.color = "#5e35b1";
+        descElem.innerText = "Tiếp tục chọn các phát biểu còn lại để chuẩn hóa điểm số.";
+        return score;
+      }
+
+      if (score >= 85) {
+        gradeElem.innerText = "Xuất sắc (Grade A)";
+        gradeElem.style.background = "#e6f4ea";
+        gradeElem.style.color = "#137333";
+        descElem.innerText = "Hệ thống có độ khả dụng vượt trội, người dùng rất dễ học và tự tin sử dụng.";
+      } else if (score >= 73) {
+        gradeElem.innerText = "Tốt (Grade B)";
+        gradeElem.style.background = "#e8f0fe";
+        gradeElem.style.color = "#1a73e8";
+        descElem.innerText = "Độ khả dụng vượt mốc trung bình chuẩn (68.0), thao tác thuận tiện.";
+      } else if (score >= 68) {
+        gradeElem.innerText = "Khá (Grade C - Mốc 68)";
+        gradeElem.style.background = "#fef7e0";
+        gradeElem.style.color = "#b06000";
+        descElem.innerText = "Đạt ngưỡng trung bình tiêu chuẩn ngành Usability, có một số điểm cần tối ưu.";
+      } else if (score >= 50) {
+        gradeElem.innerText = "Dưới TB (Grade D)";
+        gradeElem.style.background = "#fce8e6";
+        gradeElem.style.color = "#c5221f";
+        descElem.innerText = "Người dùng gặp khó khăn đáng kể, cần hướng dẫn rõ ràng hơn.";
+      } else {
+        gradeElem.innerText = "Rất kém (Grade F)";
+        gradeElem.style.background = "#fce8e6";
+        gradeElem.style.color = "#c5221f";
+        descElem.innerText = "Giao diện gây nhiều nhầm lẫn và lỗi nhiệm vụ cho người dùng lần đầu.";
+      }
+
+      return score;
+    }
+
+    // Sync from Session Config
+    function initFromSystemSession() {
+      let cfg = {};
+      try {
+        cfg = JSON.parse(localStorage.getItem("rideflow_experiment_session")) || {};
+      } catch (e) {}
+
+      const pSelect = document.getElementById("cfgParticipantId");
+      const gSelect = document.getElementById("cfgOrderGroup");
+
+      if (cfg.participantId && pSelect) pSelect.value = cfg.participantId;
+      if (cfg.orderGroup && gSelect) {
+        gSelect.value = cfg.orderGroup.includes("B") ? "GROUP_B" : "GROUP_A";
+      }
+
+      syncMetaHeader();
+    }
+
+    function syncMetaHeader() {
+      const existingList = getSurveyResponses();
+      let sessionCfg = {};
+      try {
+        sessionCfg = JSON.parse(localStorage.getItem("rideflow_experiment_session")) || {};
+      } catch (err) {}
+      const pId = sessionCfg.participantId || ("P" + String(existingList.length + 1).padStart(2, "0"));
+      const gVal = sessionCfg.orderGroup ? (sessionCfg.orderGroup.includes("B") ? "GROUP_B" : "GROUP_A") : (document.getElementById("cfgOrderGroup")?.value || "GROUP_A");
+      const isV1 = gVal === "GROUP_A";
+
+      const headerLabel = document.getElementById("txtCurrentTrialHeader");
+      const versionLabel = document.getElementById("txtTrialVersionLabel");
+
+      if (headerLabel) headerLabel.innerText = isV1 ? "Lần thử 1 (V1)" : "Lần thử 1 (V2)";
+      if (versionLabel) {
+        versionLabel.innerText = isV1 ? "Lần thử 1 (V1 — Tiêu chuẩn)" : "Lần thử 1 (V2 — Hướng dẫn thích ứng)";
+        versionLabel.style.color = isV1 ? "#1e40af" : "#059669";
+      }
+    }
+
+    // Google Forms Tab Switcher
+    function switchGFTab(tabId) {
+      document.querySelectorAll(".gf-tab-pane").forEach(el => el.style.display = "none");
+      document.querySelectorAll(".gf-tab-item").forEach(item => item.classList.remove("active"));
+
+      const target = document.getElementById(tabId);
+      if (target) target.style.display = "block";
+
+      if (tabId === "tabQuestions") document.getElementById("tabNavQuestions").classList.add("active");
+      if (tabId === "tabResponses") {
+        document.getElementById("tabNavResponses").classList.add("active");
+        renderResponsesTab();
+      }
+      if (tabId === "tabProtocol") document.getElementById("tabNavProtocol").classList.add("active");
+    }
+
+    // Screening Checks
+    function toggleConsentNotice(show) {
+      const notice = document.getElementById("consentNotice");
+      if (notice) notice.style.display = show ? "block" : "none";
+    }
+
+    function checkB1Screening(val) {
+      const warn = document.getElementById("b1Warning");
+      if (warn) warn.style.display = (val !== "never") ? "block" : "none";
+    }
+
+    function checkB3Screening(val) {
+      const warn = document.getElementById("b3Warning");
+      if (warn) warn.style.display = (val === "1") ? "block" : "none";
+    }
+
+    // Submit Google Form
+    function handleGoogleFormSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+
+      const consent = form.A1?.value;
+      if (consent === "disagree") {
+        alert("Người tham gia chọn KHÔNG ĐỒNG Ý. Theo đạo đức nghiên cứu, biểu mẫu không được lưu lại.");
+        return;
+      }
+
+      const pId = document.getElementById("cfgParticipantId")?.value || "P01";
+      const gVal = document.getElementById("cfgOrderGroup")?.value || "GROUP_A";
+      const isV1 = gVal === "GROUP_A";
+
+      // Collect C1 checkboxes
+      const c1Checked = [];
+      form.querySelectorAll('input[name="C1"]:checked').forEach(cb => c1Checked.push(cb.value));
+
+      // Calculate SUS
+      let oddSum = 0;
+      let evenSum = 0;
+      const susAnswers = {};
+      for (let i = 1; i <= 10; i++) {
+        const val = parseInt(form[`S${i}`]?.value || "3", 10);
+        susAnswers[`S${i}`] = val;
+        if (i % 2 === 1) oddSum += (val - 1);
+        else evenSum += (5 - val);
+      }
+      const susScore = Math.round((oddSum + evenSum) * 2.5);
+
+      const fullname = form.user_fullname?.value?.trim() || "Người tham gia";
+      const email = form.user_email?.value?.trim() || "";
+
+      const record = {
+        id: "RESP_" + Date.now() + "_" + Math.floor(Math.random()*1000),
+        participant_id: pId,
+        fullname: fullname,
+        email: email,
+        order_group: gVal,
+        trial_stage: "TRIAL_1",
+        interface_version: isV1 ? "V1" : "V2",
+        A1_consent: consent,
+        B1_prior_exp: form.B1?.value || "never",
+        B2_freq: form.B2?.value || "3",
+        B3_english: form.B3?.value || "4",
+        C1_problems: c1Checked,
+        C1_other: document.getElementById("C1_other")?.value || "",
+        C2_help_need: form.C2?.value || "3",
+        sus_score: susScore,
+        sus_answers: susAnswers,
+        S3_ease_of_use: susAnswers.S3,
+        S9_confidence: susAnswers.S9,
+        E1_next_step_clarity: parseInt(form.E1?.value || "4", 10),
+        E2_satisfaction: parseInt(form.E2?.value || "4", 10),
+        F1_rating: form.F1_rating?.value || "",
+        F1_difficulty: form.F1?.value?.trim() || (form.F1_rating?.value ? `[Mức độ khó khăn: ${form.F1_rating.value}/5]` : "Không có"),
+        F2_rating: form.F2_rating?.value || "",
+        F2_factors: form.F2?.value?.trim() || (form.F2_rating?.value ? `[Mức độ hỗ trợ: ${form.F2_rating.value}/5]` : "Giao diện rõ ràng"),
+        timestamp: new Date().toISOString()
+      };
+
+      const list = getSurveyResponses();
+      list.push(record);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+
+      showSnackbar("✓ Câu trả lời của bạn đã được ghi lại thành công.");
+
+      setTimeout(() => {
+        switchGFTab("tabResponses");
+      }, 700);
+    }
+
+    function getSurveyResponses() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    // Render Responses Tab
+    function renderResponsesTab() {
+      const list = getSurveyResponses();
+      const badge = document.getElementById("tabResponsesBadge");
+      const titleCount = document.getElementById("gfRespCountTitle");
+      if (badge) badge.innerText = list.length;
+      if (titleCount) titleCount.innerText = list.length;
+
+      const v1List = list.filter(r => r.interface_version === "V1");
+      const v2List = list.filter(r => r.interface_version === "V2");
+
+      const avgV1 = v1List.length ? Math.round(v1List.reduce((acc, r) => acc + r.sus_score, 0) / v1List.length * 10) / 10 : 0;
+      const avgV2 = v2List.length ? Math.round(v2List.reduce((acc, r) => acc + r.sus_score, 0) / v2List.length * 10) / 10 : 0;
+
+      const elemV1 = document.getElementById("respAvgV1");
+      const elemV2 = document.getElementById("respAvgV2");
+      const elemDiff = document.getElementById("respSusDiff");
+      const elemE1 = document.getElementById("respAvgE1");
+      const elemE1Comp = document.getElementById("respE1Comp");
+      const elemE2 = document.getElementById("respAvgE2");
+      const elemE2Comp = document.getElementById("respE2Comp");
+
+      if (elemV1) elemV1.innerText = avgV1 ? `${avgV1}` : "--";
+      if (elemV2) elemV2.innerText = avgV2 ? `${avgV2}` : "--";
+
+      if (elemDiff && avgV1 && avgV2) {
+        const diff = Math.round((avgV2 - avgV1) * 10) / 10;
+        elemDiff.innerText = `Chênh lệch: +${diff} đ (+${Math.round(diff/avgV1*100)}%)`;
+      }
+
+      const avgE1_v1 = v1List.length ? Math.round(v1List.reduce((acc, r) => acc + r.E1_next_step_clarity, 0) / v1List.length * 10) / 10 : 0;
+      const avgE1_v2 = v2List.length ? Math.round(v2List.reduce((acc, r) => acc + r.E1_next_step_clarity, 0) / v2List.length * 10) / 10 : 0;
+      const avgE2_v1 = v1List.length ? Math.round(v1List.reduce((acc, r) => acc + r.E2_satisfaction, 0) / v1List.length * 10) / 10 : 0;
+      const avgE2_v2 = v2List.length ? Math.round(v2List.reduce((acc, r) => acc + r.E2_satisfaction, 0) / v2List.length * 10) / 10 : 0;
+
+      if (elemE1) elemE1.innerText = list.length ? (Math.round(list.reduce((acc, r) => acc + r.E1_next_step_clarity, 0) / list.length * 10) / 10) + "/5" : "--/5";
+      if (elemE1Comp) elemE1Comp.innerText = `V1: ${avgE1_v1 || '--'} | V2: ${avgE1_v2 || '--'}`;
+
+      if (elemE2) elemE2.innerText = list.length ? (Math.round(list.reduce((acc, r) => acc + r.E2_satisfaction, 0) / list.length * 10) / 10) + "/5" : "--/5";
+      if (elemE2Comp) elemE2Comp.innerText = `V1: ${avgE2_v1 || '--'} | V2: ${avgE2_v2 || '--'}`;
+
+      // Table Render
+      const tbody = document.getElementById("gfResponsesTbody");
+      if (!tbody) return;
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="11" style="text-align:center;padding:36px;color:#70757a;">Chưa có phản hồi nào. Hãy bấm "⚡ Nạp 20 phản hồi mẫu" hoặc hoàn thành câu hỏi ở tab bên cạnh.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(r => `
+        <tr>
+          <td><strong>${escapeHtml(r.fullname || r.participant_id)}</strong></td>
+          <td style="color:#5f6368;font-size:12px;">${escapeHtml(r.email || '--')}</td>
+          <td><strong style="color:${r.interface_version === 'V2' ? '#059669' : '#1d4ed8'};">${r.interface_version}</strong></td>
+          <td class="col-center"><strong style="color:${r.sus_score >= 68 ? '#059669' : '#d97706'};font-size:15px;">${r.sus_score}</strong></td>
+          <td class="col-center">${r.S3_ease_of_use || '--'}</td>
+          <td class="col-center">${r.S9_confidence || '--'}</td>
+          <td class="col-center">${r.E1_next_step_clarity || '--'}</td>
+          <td class="col-center">${r.E2_satisfaction || '--'}</td>
+          <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escapeHtml(r.F1_difficulty)}">
+            ${escapeHtml(r.F1_difficulty)}
+          </td>
+          <td class="col-center">
+            <button type="button" class="gf-btn-clear" onclick="viewDetail('${r.id}')" style="padding:4px 8px;font-size:12px;">Xem</button>
+            <button type="button" class="gf-btn-clear" onclick="deleteResponse('${r.id}')" style="padding:4px 8px;font-size:12px;color:var(--gf-danger);">✕</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    // Autofill Demo Responses
+    function quickFillDemo(version) {
+      const form = document.getElementById("googleSurveyForm");
+      if (!form) return;
+
+      if (form.user_fullname) form.user_fullname.value = version === "V1" ? "Nguyễn Văn An" : "Trần Thị Bình";
+      if (form.user_email) form.user_email.value = version === "V1" ? "an.nguyen@example.com" : "binh.tran@example.com";
+      setRadioVal(form.A1, "agree");
+      setRadioVal(form.B1, "never");
+      setRadioVal(form.B2, "3");
+      setRadioVal(form.B3, "4");
+
+      // C1 checkboxes
+      form.querySelectorAll('input[name="C1"]').forEach(cb => cb.checked = false);
+      if (version === "V1") {
+        checkCheckboxVal(form, "C1", "dest_before_pickup");
+        checkCheckboxVal(form, "C1", "next_step_unclear");
+        setRadioVal(form.C2, "4");
+        // S1 to S10 (lower SUS ~55-60)
+        setRadioVal(form.S1, "3");
+        setRadioVal(form.S2, "3");
+        setRadioVal(form.S3, "3");
+        setRadioVal(form.S4, "3");
+        setRadioVal(form.S5, "3");
+        setRadioVal(form.S6, "3");
+        setRadioVal(form.S7, "3");
+        setRadioVal(form.S8, "4");
+        setRadioVal(form.S9, "2");
+        setRadioVal(form.S10, "3");
+        setRadioVal(form.E1, "2");
+        setRadioVal(form.E2, "3");
+        setRadioVal(form.F1_rating, "4");
+        setRadioVal(form.F2_rating, "2");
+        // Để trống F1 và F2 để người dùng tự đánh giá theo ý mình
+        form.F1.value = "";
+        form.F2.value = "";
+      } else {
+        checkCheckboxVal(form, "C1", "no_problem");
+        setRadioVal(form.C2, "2");
+        // S1 to S10 (higher SUS ~85-90)
+        setRadioVal(form.S1, "5");
+        setRadioVal(form.S2, "1");
+        setRadioVal(form.S3, "5");
+        setRadioVal(form.S4, "1");
+        setRadioVal(form.S5, "5");
+        setRadioVal(form.S6, "1");
+        setRadioVal(form.S7, "5");
+        setRadioVal(form.S8, "1");
+        setRadioVal(form.S9, "5");
+        setRadioVal(form.S10, "1");
+        setRadioVal(form.E1, "5");
+        setRadioVal(form.E2, "5");
+        setRadioVal(form.F1_rating, "1");
+        setRadioVal(form.F2_rating, "5");
+        // Để trống F1 và F2 để người dùng tự đánh giá theo ý mình
+        form.F1.value = "";
+        form.F2.value = "";
+      }
+
+      calculateLiveSUS();
+      showSnackbar(`⚡ Đã tự động điền mẫu câu trả lời cho ${version}!`);
+    }
+
+    function setRadioVal(radioList, val) {
+      if (!radioList) return;
+      if (radioList.length) {
+        for (let r of radioList) {
+          if (r.value === val) {
+            r.checked = true;
+            r.dispatchEvent(new Event('change'));
+            break;
+          }
+        }
+      } else {
+        radioList.checked = (radioList.value === val);
+      }
+    }
+
+    function checkCheckboxVal(form, name, val) {
+      const cb = form.querySelector(`input[name="${name}"][value="${val}"]`);
+      if (cb) cb.checked = true;
+    }
+
+    function clearFormConfirm() {
+      if (!confirm("Bạn có chắc chắn muốn xóa hết các câu trả lời hiện tại trong biểu mẫu?")) return;
+      document.getElementById("googleSurveyForm").reset();
+      calculateLiveSUS();
+      showSnackbar("Đã xóa hết câu trả lời.");
+    }
+
+    function clearAllSurveyData() {
+      if (!confirm("CẢNH BÁO: Thao tác này sẽ xóa sạch toàn bộ lịch sử câu trả lời đã lưu!\nBạn có chắc chắn muốn xóa?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      renderResponsesTab();
+      showSnackbar("Đã xóa sạch toàn bộ dữ liệu khảo sát.");
+    }
+
+    function deleteResponse(id) {
+      let list = getSurveyResponses();
+      list = list.filter(r => r.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      renderResponsesTab();
+      showSnackbar("Đã xóa phản hồi.");
+    }
+
+    // View Detail Modal
+    function viewDetail(id) {
+      const list = getSurveyResponses();
+      const item = list.find(r => r.id === id);
+      if (!item) return;
+
+      const modal = document.getElementById("gfDetailModal");
+      const title = document.getElementById("detailModalTitle");
+      const body = document.getElementById("detailModalBody");
+
+      title.innerText = `Câu trả lời: ${item.participant_id} — ${item.interface_version} (SUS: ${item.sus_score}/100)`;
+
+      body.innerHTML = `
+        <div style="background:#f8f9fa;padding:12px;border-radius:4px;margin-bottom:14px;">
+          <div><strong>Họ và tên:</strong> ${escapeHtml(item.fullname || item.participant_id)} | <strong>Email:</strong> ${escapeHtml(item.email || '--')}</div>
+          <div><strong>Mã NTG:</strong> ${item.participant_id} | <strong>Nhóm:</strong> ${item.order_group}</div>
+          <div><strong>Phiên bản:</strong> ${item.interface_version} | <strong>Thời gian:</strong> ${new Date(item.timestamp).toLocaleString()}</div>
+          <div><strong>Tần suất dùng app (B2):</strong> Mức ${item.B2_freq}/5 | <strong>Tiếng Anh (B3):</strong> Mức ${item.B3_english}/5</div>
+        </div>
+
+        <h4 style="color:var(--gf-purple);margin:10px 0 4px;">Vấn đề từng gặp (C1):</h4>
+        <div style="background:#fff;border:1px solid #dadce0;padding:8px 12px;border-radius:4px;margin-bottom:12px;">
+          ${item.C1_problems?.length ? item.C1_problems.map(p => `• <code>${p}</code>`).join('<br>') : 'Không có'}
+        </div>
+
+        <h4 style="color:var(--gf-purple);margin:10px 0 4px;">Điểm SUS chi tiết (Brooke 1996):</h4>
+        <div style="display:grid;grid-template-columns:repeat(5, 1fr);gap:6px;text-align:center;margin-bottom:12px;">
+          ${[1,2,3,4,5,6,7,8,9,10].map(i => `
+            <div style="background:#ede7f6;padding:6px;border-radius:4px;">
+              <small style="color:#5e35b1;">S${i}</small><br>
+              <strong>${item.sus_answers ? item.sus_answers[`S${i}`] : '--'}</strong>
+            </div>
+          `).join('')}
+        </div>
+
+        <h4 style="color:var(--gf-purple);margin:10px 0 4px;">Đánh giá tổng thể & Nhận xét mở:</h4>
+        <p>• <strong>Mức độ rõ ràng bước tiếp theo (E1):</strong> ${item.E1_next_step_clarity}/5</p>
+        <p>• <strong>Mức độ hài lòng chung (E2):</strong> ${item.E2_satisfaction}/5</p>
+        <p>• <strong>Khó khăn & nguyên nhân (F1):</strong> ${escapeHtml(item.F1_difficulty)}</p>
+        <p>• <strong>Yếu tố hỗ trợ & cản trở (F2):</strong> ${escapeHtml(item.F2_factors)}</p>
+      `;
+
+      modal.style.display = "flex";
+    }
+
+    function closeDetailModal() {
+      document.getElementById("gfDetailModal").style.display = "none";
+    }
+
+    // Load 20 Sample Responses for Group A & Group B
+    function loadSample20Responses() {
+      const samples = [];
+      const now = Date.now();
+
+      for (let i = 1; i <= 10; i++) {
+        const pId = "P" + (i < 10 ? "0" + i : i);
+
+        // V1 evaluation (Standard Interface, lower SUS ~52-62)
+        samples.push({
+          id: "SMP_" + pId + "_V1",
+          participant_id: pId,
+          fullname: "Người tham gia " + pId,
+          email: "participant_" + pId.toLowerCase() + "@gmail.com",
+          order_group: "GROUP_A",
+          trial_stage: "TRIAL_1",
+          interface_version: "V1",
+          A1_consent: "agree",
+          B1_prior_exp: "never",
+          B2_freq: Math.floor(Math.random() * 3) + 2,
+          B3_english: 4,
+          C1_problems: ["pickup_missing", "dest_before_pickup", "next_step_unclear"],
+          C1_other: "",
+          C2_help_need: 4,
+          sus_score: 55 + (i % 4) * 2.5,
+          sus_answers: { S1: 3, S2: 3, S3: 3, S4: 3, S5: 3, S6: 3, S7: 3, S8: 4, S9: 2, S10: 3 },
+          S3_ease_of_use: 3,
+          S9_confidence: 2,
+          E1_next_step_clarity: 2,
+          E2_satisfaction: 3,
+          F1_difficulty: "Tôi nhầm lẫn chọn điểm đến trước điểm đón, giao diện không có gợi ý bước kế tiếp.",
+          F2_factors: "Không có hướng dẫn ngữ cảnh làm tôi lúng túng khi nhập giờ.",
+          timestamp: new Date(now - (20 - i) * 60000).toISOString()
+        });
+
+        // V2 evaluation (Adaptive Interface, higher SUS ~82.5-92.5)
+        samples.push({
+          id: "SMP_" + pId + "_V2",
+          participant_id: pId,
+          fullname: "Người tham gia " + pId,
+          email: "participant_" + pId.toLowerCase() + "@gmail.com",
+          order_group: "GROUP_A",
+          trial_stage: "TRIAL_2",
+          interface_version: "V2",
+          A1_consent: "agree",
+          B1_prior_exp: "never",
+          B2_freq: Math.floor(Math.random() * 3) + 2,
+          B3_english: 4,
+          C1_problems: ["no_problem"],
+          C1_other: "",
+          C2_help_need: 2,
+          sus_score: 85 + (i % 3) * 2.5,
+          sus_answers: { S1: 5, S2: 1, S3: 5, S4: 1, S5: 5, S6: 1, S7: 5, S8: 1, S9: 5, S10: 1 },
+          S3_ease_of_use: 5,
+          S9_confidence: 5,
+          E1_next_step_clarity: 5,
+          E2_satisfaction: 5,
+          F1_difficulty: "Không có khó khăn nào. Giao diện đổi màu viền xanh chỉ ngay bước tiếp theo.",
+          F2_factors: "Cảnh báo nhắc nhở trước khi bấm xác nhận giúp tôi tránh quên chọn giờ.",
+          timestamp: new Date(now - (10 - i) * 60000).toISOString()
+        });
+      }
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(samples));
+      renderResponsesTab();
+      showSnackbar("⚡ Đã nạp thành công 20 phiếu khảo sát mẫu (Nhóm A & B)!");
+    }
+
+    // Export to Google Sheets / CSV
+    function exportToGoogleSheetsCSV() {
+      const list = getSurveyResponses();
+      if (!list.length) {
+        alert("Chưa có dữ liệu để xuất.");
+        return;
+      }
+
+      let csv = "\uFEFFDấu thời gian,Họ và tên,Email,Mã người tham gia,Nhóm,Lần thử,Phiên bản,A1_Đồng thuận,B1_Từng dùng,B2_Tần suất,B3_Tiếng Anh,"
+              + "C1_pickup_missing,C1_dest_before_pickup,C1_required_field_skipped,C1_wrong_vehicle,C1_invalid_time,C1_invalid_confirmation,C1_no_problem,"
+              + "C2_Nhu cầu trợ giúp,S1,S2,S3,S4,S5,S6,S7,S8,S9,S10,Điểm SUS (0-100),E1_Rõ bước tiếp theo,E2_Hài lòng,F1_Khó khăn,F2_Yếu tố hỗ trợ\n";
+
+      list.forEach(r => {
+        const probs = r.C1_problems || [];
+        const f1 = (r.F1_difficulty || "").replace(/"/g, '""');
+        const f2 = (r.F2_factors || "").replace(/"/g, '""');
+        const ans = r.sus_answers || {};
+
+        const fn = (r.fullname || "").replace(/"/g, '""');
+        const em = (r.email || "").replace(/"/g, '""');
+        csv += `"${r.timestamp}","${fn}","${em}","${r.participant_id}","${r.order_group}","${r.trial_stage}","${r.interface_version}","${r.A1_consent}","${r.B1_prior_exp}",${r.B2_freq},${r.B3_english},`
+            + `${probs.includes("pickup_missing")?1:0},${probs.includes("dest_before_pickup")?1:0},${probs.includes("required_field_skipped")?1:0},${probs.includes("wrong_vehicle")?1:0},`
+            + `${probs.includes("invalid_time")?1:0},${probs.includes("invalid_confirmation")?1:0},${probs.includes("no_problem")?1:0},`
+            + `${r.C2_help_need},${ans.S1||3},${ans.S2||3},${ans.S3||3},${ans.S4||3},${ans.S5||3},${ans.S6||3},${ans.S7||3},${ans.S8||3},${ans.S9||3},${ans.S10||3},`
+            + `${r.sus_score},${r.E1_next_step_clarity},${r.E2_satisfaction},"${f1}","${f2}"\n`;
+      });
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `RideFlow_Google_Forms_Responses_${Date.now()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showSnackbar("✓ Đã tải xuống tệp CSV (tương thích Google Sheets / Excel / SPSS)");
+    }
+
+    // Share Modal
+    function openShareModal() {
+      document.getElementById("shareUrlInput").value = window.location.href;
+      document.getElementById("gfShareModal").style.display = "flex";
+    }
+
+    function closeShareModal() {
+      document.getElementById("gfShareModal").style.display = "none";
+    }
+
+    function updateShareUrl() {
+      const input = document.getElementById("shareUrlInput");
+      if (input) input.value = window.location.href;
+    }
+
+    function copyShareUrl() {
+      const input = document.getElementById("shareUrlInput");
+      if (!input) return;
+      input.select();
+      navigator.clipboard.writeText(input.value);
+      showSnackbar("Đã sao chép đường liên kết vào khay nhớ tạm");
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showSnackbar(msg) {
+      const bar = document.getElementById("gfSnackbar");
+      const txt = document.getElementById("gfSnackbarText");
+      if (!bar || !txt) return;
+
+      txt.innerText = msg;
+      bar.style.display = "flex";
+      setTimeout(() => {
+        bar.style.display = "none";
+      }, 3500);
+    }
+
+        // Helper functions for user self-assessment in Section F
+    function appendTagToInput(fieldId, text) {
+      const el = document.getElementById(fieldId);
+      if (!el) return;
+      if (!el.value.trim()) {
+        el.value = text;
+      } else if (!el.value.includes(text)) {
+        el.value = el.value.trim() + " " + text;
+      }
+      el.focus();
+    }
+
+    function clearInput(fieldId) {
+      const el = document.getElementById(fieldId);
+      if (el) {
+        el.value = "";
+        el.focus();
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>

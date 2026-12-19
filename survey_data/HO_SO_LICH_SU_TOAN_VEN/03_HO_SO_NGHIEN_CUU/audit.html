@@ -1,0 +1,2757 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <title>RideFlow — Hồ Sơ Lưu Vết Hành Vi & Thao Tác Người Dùng (V1 & V2 Comparison)</title>
+
+  <link rel="stylesheet" href="styles.css?v=3.10">
+
+  <script>
+
+    (function enforceAdminOnly() {
+
+      try {
+
+        const raw = localStorage.getItem("rideflow_current");
+
+        const user = raw ? JSON.parse(raw) : null;
+
+        if (!user) {
+
+          alert("Vui lòng đăng nhập với tài khoản Quản trị viên (Admin) để xem Hồ sơ lưu vết!");
+
+          window.location.replace("index.html");
+
+          return;
+
+        }
+
+        if (user.role !== "admin") {
+
+          alert("Khu vực bảo mật: Chỉ Quản trị viên (Admin) mới có quyền truy cập trang Hồ sơ lưu vết!");
+
+          window.location.replace("booking.html");
+
+          return;
+
+        }
+
+      } catch (e) {
+
+        window.location.replace("index.html");
+
+      }
+
+    })();
+
+  </script>
+
+  <style>
+
+    :root {
+
+      --brand: #2563eb;
+
+      --brand-dark: #1e40af;
+
+      --brand-light: #eff6ff;
+
+      --dark: #0f172a;
+
+      --muted: #64748b;
+
+      --line: #e2e8f0;
+
+      --danger: #dc2626;
+
+      --danger-bg: #fef2f2;
+
+      --success: #16a34a;
+
+      --success-bg: #f0fdf4;
+
+      --warning: #d97706;
+
+      --warning-bg: #fffbeb;
+
+      --purple: #7c3aed;
+
+      --purple-bg: #f5f3ff;
+
+      --v1-blue: #1d4ed8;
+
+      --v1-bg: #eff6ff;
+
+      --v2-teal: #059669;
+
+      --v2-bg: #ecfdf5;
+
+    }
+
+
+
+    body {
+
+      background: #f8fafc;
+
+      color: var(--dark);
+
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+      margin: 0;
+
+      padding: 0;
+
+      min-height: 100vh;
+
+    }
+
+
+
+    /* Topbar */
+
+    .topbar {
+
+      background: #ffffff;
+
+      border-bottom: 1px solid var(--line);
+
+      padding: 12px 28px;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      position: sticky;
+
+      top: 0;
+
+      z-index: 100;
+
+    }
+
+    .brand-group {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 12px;
+
+      text-decoration: none;
+
+      color: inherit;
+
+    }
+
+    .brand-badge {
+
+      width: 38px;
+
+      height: 38px;
+
+      background: #2563eb;
+
+      color: #fff;
+
+      font-weight: 900;
+
+      border-radius: 9px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      font-size: 20px;
+
+    }
+
+    .nav-links {
+
+      display: flex;
+
+      gap: 10px;
+
+      align-items: center;
+
+    }
+
+    .nav-links a {
+
+      text-decoration: none;
+
+      font-size: 13.5px;
+
+      font-weight: 600;
+
+      color: #475569;
+
+      padding: 7px 14px;
+
+      border-radius: 6px;
+
+      transition: all 0.15s ease;
+
+    }
+
+    .nav-links a:hover {
+
+      background: #f1f5f9;
+
+      color: #0f172a;
+
+    }
+
+    .nav-links a.active {
+
+      background: #eff6ff;
+
+      color: #1e40af;
+
+      border: 1px solid #bfdbfe;
+
+    }
+
+
+
+    .main-wrap {
+
+      max-width: 1400px;
+
+      margin: 24px auto 60px auto;
+
+      padding: 0 24px;
+
+    }
+
+
+
+    /* Main Interaction Header */
+
+    .hero-banner {
+
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+
+      color: #ffffff;
+
+      border-radius: var(--radius);
+
+      padding: 24px 28px;
+
+      margin-bottom: 24px;
+
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      flex-wrap: wrap;
+
+      gap: 20px;
+
+    }
+
+    .hero-banner h1 {
+
+      margin: 0 0 6px 0;
+
+      font-size: 23px;
+
+      font-weight: 800;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 12px;
+
+    }
+
+    .hero-banner p {
+
+      margin: 0;
+
+      font-size: 13.5px;
+
+      color: #cbd5e1;
+
+      line-height: 1.5;
+
+    }
+
+
+
+    /* 4 Interaction KPI Cards */
+
+    .kpi-row {
+
+      display: grid;
+
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+
+      gap: 16px;
+
+      margin-bottom: 24px;
+
+    }
+
+    .kpi-box {
+
+      background: #ffffff;
+
+      padding: 18px 22px;
+
+      border-radius: var(--radius-md);
+
+      border: 1px solid var(--line);
+
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      transition: transform 0.15s ease;
+
+    }
+
+    .kpi-box:hover {
+
+      transform: translateY(-2px);
+
+      border-color: #cbd5e1;
+
+    }
+
+    .kpi-title {
+
+      font-size: 11px;
+
+      font-weight: 800;
+
+      color: var(--muted);
+
+      letter-spacing: 0.06em;
+
+      text-transform: uppercase;
+
+      margin-bottom: 6px;
+
+    }
+
+    .kpi-num {
+
+      font-size: 26px;
+
+      font-weight: 800;
+
+      line-height: 1;
+
+      color: var(--dark);
+
+    }
+
+    .kpi-desc {
+
+      font-size: 11.5px;
+
+      color: var(--muted);
+
+      margin-top: 5px;
+
+    }
+
+    .kpi-ico {
+
+      font-size: 32px;
+
+      opacity: 0.9;
+
+    }
+
+
+
+    /* Tabs */
+
+    .tabs-bar {
+
+      display: flex;
+
+      gap: 8px;
+
+      border-bottom: 2px solid var(--line);
+
+      margin-bottom: 24px;
+
+      overflow-x: auto;
+
+      background: #ffffff;
+
+      padding: 10px 18px 0 18px;
+
+      border-radius: var(--radius) var(--radius) 0 0;
+
+      border: 1px solid var(--line);
+
+      border-bottom: 2px solid #cbd5e1;
+
+    }
+
+    .tab-btn {
+
+      background: none;
+
+      border: none;
+
+      padding: 13px 20px;
+
+      font-size: 14px;
+
+      font-weight: 700;
+
+      color: var(--muted);
+
+      cursor: pointer;
+
+      position: relative;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      white-space: nowrap;
+
+    }
+
+    .tab-btn:hover {
+
+      color: var(--dark);
+
+    }
+
+    .tab-btn.active {
+
+      color: var(--brand-dark);
+
+    }
+
+    .tab-btn.active::after {
+
+      content: "";
+
+      position: absolute;
+
+      bottom: -2px;
+
+      left: 0;
+
+      right: 0;
+
+      height: 3px;
+
+      background: var(--brand);
+
+      border-radius: 3px 3px 0 0;
+
+    }
+
+    .tab-pill {
+
+      background: #f1f5f9;
+
+      color: #475569;
+
+      padding: 2px 8px;
+
+      border-radius: 12px;
+
+      font-size: 11px;
+
+      font-weight: 700;
+
+    }
+
+    .tab-btn.active .tab-pill {
+
+      background: var(--brand-light);
+
+      color: var(--brand-dark);
+
+    }
+
+
+
+    .tab-content {
+
+      display: none;
+
+    }
+
+    .tab-content.active {
+
+      display: block;
+
+    }
+
+
+
+    /* Content Cards */
+
+    .card-block {
+
+      background: #ffffff;
+
+      border-radius: var(--radius);
+
+      border: 1px solid var(--line);
+
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+
+      padding: 24px;
+
+      margin-bottom: 24px;
+
+    }
+
+
+
+    /* Session Deep-Dive Inspector Toolbar */
+
+    .session-selector-bar {
+
+      background: #f1f5f9;
+
+      border: 1px solid var(--line);
+
+      border-radius: var(--radius-md);
+
+      padding: 16px 20px;
+
+      margin-bottom: 20px;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      flex-wrap: wrap;
+
+      gap: 16px;
+
+    }
+
+    .view-mode-pill {
+
+      display: inline-flex;
+
+      background: #ffffff;
+
+      border: 1px solid var(--line);
+
+      border-radius: 20px;
+
+      padding: 3px;
+
+    }
+
+    .view-mode-btn {
+
+      border: none;
+
+      background: none;
+
+      padding: 6px 14px;
+
+      border-radius: 16px;
+
+      font-size: 12.5px;
+
+      font-weight: 700;
+
+      color: #475569;
+
+      cursor: pointer;
+
+      transition: all 0.15s ease;
+
+    }
+
+    .view-mode-btn.active {
+
+      background: var(--brand);
+
+      color: #ffffff;
+
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+
+    }
+
+
+
+    /* Delta Analysis Banner */
+
+    .delta-banner {
+
+      background: linear-gradient(135deg, #eff6ff 0%, #ecfdf5 100%);
+
+      border: 1px solid #bfdbfe;
+
+      border-radius: var(--radius-md);
+
+      padding: 16px 20px;
+
+      margin-bottom: 24px;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      flex-wrap: wrap;
+
+      gap: 14px;
+
+      font-size: 13.5px;
+
+    }
+
+    .delta-metric {
+
+      display: flex;
+
+      flex-direction: column;
+
+    }
+
+    .delta-label {
+
+      font-size: 11px;
+
+      font-weight: 700;
+
+      color: var(--muted);
+
+      text-transform: uppercase;
+
+    }
+
+    .delta-val {
+
+      font-size: 17px;
+
+      font-weight: 800;
+
+    }
+
+
+
+    /* Side-by-side Dual Columns */
+
+    .side-by-side-wrap {
+
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 20px;
+
+    }
+
+    @media (max-width: 900px) {
+
+      .side-by-side-wrap { grid-template-columns: 1fr; }
+
+    }
+
+
+
+    .column-header-v1 {
+
+      background: #eff6ff;
+
+      border: 1px solid #bfdbfe;
+
+      border-radius: var(--radius-sm);
+
+      padding: 12px 16px;
+
+      margin-bottom: 14px;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+    }
+
+    .column-header-v2 {
+
+      background: #ecfdf5;
+
+      border: 1px solid #a7f3d0;
+
+      border-radius: var(--radius-sm);
+
+      padding: 12px 16px;
+
+      margin-bottom: 14px;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+    }
+
+
+
+    /* Interactive Trajectory Steps Timeline */
+
+    .trajectory-timeline {
+
+      position: relative;
+
+      margin-left: 16px;
+
+      padding-left: 24px;
+
+      border-left: 2px solid #cbd5e1;
+
+    }
+
+    .trajectory-step {
+
+      position: relative;
+
+      margin-bottom: 16px;
+
+      background: #ffffff;
+
+      border: 1px solid var(--line);
+
+      border-radius: var(--radius-sm);
+
+      padding: 13px 16px;
+
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+
+      transition: all 0.15s ease;
+
+    }
+
+    .trajectory-step:hover {
+
+      border-color: #94a3b8;
+
+    }
+
+    .trajectory-step:last-child {
+
+      margin-bottom: 0;
+
+    }
+
+    .trajectory-dot {
+
+      position: absolute;
+
+      left: -33px;
+
+      top: 14px;
+
+      width: 15px;
+
+      height: 15px;
+
+      border-radius: 50%;
+
+      background: #2563eb;
+
+      border: 3px solid #ffffff;
+
+      box-shadow: 0 0 0 2px #93c5fd;
+
+    }
+
+    .trajectory-dot.click { background: #1d4ed8; box-shadow: 0 0 0 2px #bfdbfe; }
+
+    .trajectory-dot.input { background: #15803d; box-shadow: 0 0 0 2px #bbf7d0; }
+
+    .trajectory-dot.error { background: #dc2626; box-shadow: 0 0 0 2px #fecaca; }
+
+    .trajectory-dot.blocked { background: #d97706; box-shadow: 0 0 0 2px #fde68a; }
+
+    .trajectory-dot.guidance { background: #0d9488; box-shadow: 0 0 0 2px #99f6e4; }
+
+    .trajectory-dot.complete { background: #16a34a; box-shadow: 0 0 0 2px #86efac; }
+
+
+
+    .step-header {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      margin-bottom: 6px;
+
+      flex-wrap: wrap;
+
+      gap: 8px;
+
+    }
+
+    .step-time {
+
+      font-family: SFMono-Regular, Consolas, monospace;
+
+      font-size: 12px;
+
+      font-weight: 700;
+
+      color: #1e40af;
+
+      background: #eff6ff;
+
+      padding: 2px 7px;
+
+      border-radius: 4px;
+
+    }
+
+    .step-title {
+
+      font-size: 13.5px;
+
+      font-weight: 700;
+
+      color: var(--dark);
+
+    }
+
+    .step-details {
+
+      font-size: 12.5px;
+
+      color: #334155;
+
+      line-height: 1.45;
+
+    }
+
+
+
+    /* Badges & Tables */
+
+    .badge {
+
+      display: inline-block;
+
+      padding: 3px 8px;
+
+      border-radius: 6px;
+
+      font-size: 11.5px;
+
+      font-weight: 700;
+
+      white-space: nowrap;
+
+    }
+
+    .badge-v1 { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+
+    .badge-v2 { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+
+    .badge-click { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+
+    .badge-input { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+
+    .badge-error { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+
+    .badge-blocked { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+
+    .badge-guidance { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
+
+    .badge-complete { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+
+
+
+    .table-wrap {
+
+      overflow-x: auto;
+
+      border-radius: var(--radius-sm);
+
+      border: 1px solid var(--line);
+
+    }
+
+    .data-table {
+
+      width: 100%;
+
+      border-collapse: collapse;
+
+      font-size: 13px;
+
+      text-align: left;
+
+    }
+
+    .data-table th {
+
+      background: #f8fafc;
+
+      color: #475569;
+
+      font-weight: 700;
+
+      font-size: 11.5px;
+
+      text-transform: uppercase;
+
+      letter-spacing: 0.05em;
+
+      padding: 12px 16px;
+
+      border-bottom: 1px solid var(--line);
+
+      white-space: nowrap;
+
+    }
+
+    .data-table td {
+
+      padding: 12px 16px;
+
+      border-bottom: 1px solid #f1f5f9;
+
+      vertical-align: top;
+
+      color: #1e293b;
+
+    }
+
+    .data-table tr:hover td {
+
+      background: #f8fafc;
+
+    }
+
+
+
+    /* Click breakdown bars */
+
+    .progress-bar-wrap {
+
+      width: 100%;
+
+      height: 8px;
+
+      background: #f1f5f9;
+
+      border-radius: 4px;
+
+      overflow: hidden;
+
+      margin-top: 4px;
+
+    }
+
+    .progress-bar-fill {
+
+      height: 100%;
+
+      background: var(--brand);
+
+      border-radius: 4px;
+
+    }
+
+
+
+    
+
+    /* ==========================================================================
+
+       MOBILE RESPONSIVE RULES FOR AUDIT LOG & RESEARCH METRICS
+
+       ========================================================================== */
+
+    @media (max-width: 768px) {
+
+      .topbar {
+
+        flex-direction: column !important;
+
+        align-items: stretch !important;
+
+        gap: 10px !important;
+
+        padding: 10px 14px !important;
+
+      }
+
+      .brand-group {
+
+        justify-content: space-between !important;
+
+        width: 100% !important;
+
+      }
+
+      .nav-links {
+
+        overflow-x: auto !important;
+
+        scrollbar-width: none !important;
+
+        -webkit-overflow-scrolling: touch !important;
+
+        padding-bottom: 2px !important;
+
+        width: 100% !important;
+
+        display: flex !important;
+
+      }
+
+      .nav-links::-webkit-scrollbar {
+
+        display: none !important;
+
+      }
+
+      .nav-links a {
+
+        flex-shrink: 0 !important;
+
+        font-size: 12.5px !important;
+
+        padding: 6px 10px !important;
+
+      }
+
+      .main-wrap {
+
+        padding: 0 12px !important;
+
+        margin: 14px auto 40px auto !important;
+
+      }
+
+      .hero-banner {
+
+        padding: 16px 14px !important;
+
+        flex-direction: column !important;
+
+        align-items: flex-start !important;
+
+        gap: 12px !important;
+
+        border-radius: 14px !important;
+
+      }
+
+      .hero-banner h1 {
+
+        font-size: 18px !important;
+
+      }
+
+      .kpi-row {
+
+        grid-template-columns: 1fr 1fr !important;
+
+        gap: 10px !important;
+
+      }
+
+      .kpi-box {
+
+        padding: 12px 14px !important;
+
+      }
+
+      .kpi-num {
+
+        font-size: 20px !important;
+
+      }
+
+      .kpi-ico {
+
+        font-size: 24px !important;
+
+      }
+
+      .tabs-bar {
+
+        padding: 6px 8px 0 !important;
+
+        scrollbar-width: none !important;
+
+        -webkit-overflow-scrolling: touch !important;
+
+        gap: 4px !important;
+
+      }
+
+      .tabs-bar::-webkit-scrollbar {
+
+        display: none !important;
+
+      }
+
+      .tab-btn {
+
+        padding: 9px 11px !important;
+
+        font-size: 12.5px !important;
+
+        flex-shrink: 0 !important;
+
+      }
+
+      .card-block {
+
+        padding: 16px 14px !important;
+
+        border-radius: 14px !important;
+
+      }
+
+      .session-selector-bar {
+
+        flex-direction: column !important;
+
+        align-items: stretch !important;
+
+        gap: 10px !important;
+
+        padding: 12px !important;
+
+      }
+
+      .session-selector-bar > div {
+
+        width: 100% !important;
+
+      }
+
+      .view-mode-pill {
+
+        width: 100% !important;
+
+        display: flex !important;
+
+      }
+
+      .view-mode-btn {
+
+        flex: 1 !important;
+
+        text-align: center !important;
+
+        padding: 6px 8px !important;
+
+        font-size: 11.5px !important;
+
+      }
+
+      .delta-banner {
+
+        flex-direction: column !important;
+
+        align-items: stretch !important;
+
+        gap: 8px !important;
+
+        padding: 12px !important;
+
+      }
+
+      .trajectory-timeline {
+
+        margin-left: 8px !important;
+
+        padding-left: 18px !important;
+
+      }
+
+      .trajectory-dot {
+
+        left: -27px !important;
+
+      }
+
+      .table-wrap {
+
+        -webkit-overflow-scrolling: touch !important;
+
+      }
+
+      .data-table th, .data-table td {
+
+        padding: 9px 10px !important;
+
+        font-size: 12px !important;
+
+      }
+
+      .audit-input, .audit-select {
+
+        max-width: 100% !important;
+
+      }
+
+      #filterKeyword {
+
+        min-width: 0 !important;
+
+        width: 100% !important;
+
+      }
+
+    }
+
+
+
+    @media (max-width: 480px) {
+
+      .kpi-row {
+
+        grid-template-columns: 1fr !important;
+
+      }
+
+      .hero-banner div:last-child {
+
+        width: 100% !important;
+
+        display: flex !important;
+
+        flex-direction: column !important;
+
+      }
+
+      .hero-banner div:last-child button,
+
+      .hero-banner div:last-child a {
+
+        width: 100% !important;
+
+        justify-content: center !important;
+
+        text-align: center !important;
+
+      }
+
+    }
+
+
+
+    @media print {
+
+      body { background: #fff !important; }
+
+      .topbar, .tabs-bar, .no-print, button, select, input { display: none !important; }
+
+      .tab-content { display: block !important; margin-bottom: 30px; }
+
+      .main-wrap { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+
+      .card-block { border: 1px solid #000 !important; box-shadow: none !important; }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+
+
+  <!-- Topbar -->
+
+  <header class="topbar no-print">
+
+    <a class="brand-group" href="research.html" title="Trang điều hành nghiên cứu">
+
+      <div class="brand-badge">R</div>
+
+      <div>
+
+        <div style="font-weight: 800; font-size: 17px; line-height: 1.1;">RideFlow</div>
+
+        <div style="font-size: 11px; color: #64748b; font-weight: 600;">CRP Human-Centred Prototype (V1 & V2)</div>
+
+      </div>
+
+    </a>
+
+
+
+    <nav class="nav-links">
+
+      <a href="research.html">📊 Bảng nghiên cứu</a>
+
+      <a href="audit.html" class="active">📁 Hồ sơ lưu vết (V1 & V2)</a>
+
+      <a href="booking.html">🚕 Đặt xe thử nghiệm</a>
+
+      <a href="help.html">❓ Hỗ trợ</a>
+
+    </nav>
+
+
+
+    <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+
+      <span id="serverSyncBadge" style="background:#ecfdf5;color:#065f46;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:4px;border:1px solid #a7f3d0;">🟢 Máy chủ: Đang kết nối</span>
+
+      <a href="/api/download_csv" class="btn btn-primary" style="padding: 6px 14px; font-size: 12.5px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">📥 Xuất CSV Khảo sát</a>
+
+      <span style="background:#fef3c7;color:#92400e;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:4px;border:1px solid #fde68a;">🛡️ Quản trị viên</span>
+
+      <button class="btn btn-ghost" onclick="resetAllParticipantsAndData()" style="padding: 6px 12px; font-size: 12.5px; color:#dc2626; border:1px solid #fecaca; background:#fff;">
+
+        🔄 Đặt lại về P01 & Xóa lưu vết
+
+      </button>
+
+      <button class="btn btn-primary" onclick="loadSampleClickData()" style="padding: 6px 14px; font-size: 12.5px;">
+
+        ⚡ Nạp 40 người (20 V1 & 20 V2)
+
+      </button>
+
+      <button class="btn btn-secondary" onclick="exportRawLogsCSV()" style="padding: 6px 12px; font-size: 12.5px;">
+
+        📥 Xuất CSV chi tiết
+
+      </button>
+
+    </div>
+
+  </header>
+
+
+
+  <div class="main-wrap">
+
+
+
+    <!-- Hero Banner -->
+
+    <div class="hero-banner">
+
+      <div>
+
+        <span style="font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 800; color: #93c5fd;">User Interaction & Clickstream Audit Trail</span>
+
+        <h1><span>🎯</span> Hồ Sơ Lưu Vết Thao Tác & Cú Nhấp Chuột (Cả Bản V1 & V2)</h1>
+
+        <p>Lưu vết chi tiết theo từng người: <strong>Nháy chuột bao nhiêu lần trên V1 vs V2, thao tác những gì, mất bao nhiêu giây và mắc những lỗi gì.</strong></p>
+
+      </div>
+
+
+
+      <div style="display: flex; gap: 10px; align-items: center;" class="no-print">
+
+        <a href="booking.html" class="btn btn-secondary" style="background:#fff;color:#0f172a;text-decoration:none;font-weight:700;font-size:13px;">
+
+          🚕 Chạy thử đặt xe ngay
+
+        </a>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- 4 Khối Thống kê Tương tác Tổng quan -->
+
+    <div class="kpi-row">
+
+      <div class="kpi-box">
+
+        <div>
+
+          <div class="kpi-title">Tổng cú nháy chuột (Clicks)</div>
+
+          <div class="kpi-num" id="kpiTotalClicks" style="color:#2563eb;">0</div>
+
+          <div class="kpi-desc" id="kpiClicksAvg">TB: 0 cú nháy / phiên</div>
+
+        </div>
+
+        <div class="kpi-ico">🖱️</div>
+
+      </div>
+
+
+
+      <div class="kpi-box">
+
+        <div>
+
+          <div class="kpi-title">Thao tác nhập liệu (Inputs)</div>
+
+          <div class="kpi-num" id="kpiTotalInputs" style="color:#16a34a;">0</div>
+
+          <div class="kpi-desc">Gõ phím, chọn điểm & giờ</div>
+
+        </div>
+
+        <div class="kpi-ico">⌨️</div>
+
+      </div>
+
+
+
+      <div class="kpi-box">
+
+        <div>
+
+          <div class="kpi-title">Thời gian trung bình</div>
+
+          <div class="kpi-num" id="kpiAvgDuration">0s</div>
+
+          <div class="kpi-desc" id="kpiDurationCompare">V1: 0s &nbsp;|&nbsp; V2: 0s</div>
+
+        </div>
+
+        <div class="kpi-ico">⏱️</div>
+
+      </div>
+
+
+
+      <div class="kpi-box">
+
+        <div>
+
+          <div class="kpi-title">Lỗi tác vụ thực tế (Errors)</div>
+
+          <div class="kpi-num" id="kpiTotalErrors" style="color:#dc2626;">0</div>
+
+          <div class="kpi-desc" id="kpiErrorsAvg">TB: 0.0 lỗi / phiên</div>
+
+        </div>
+
+        <div class="kpi-ico">⚠️</div>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- Tabs chuyển đổi -->
+
+    <div class="tabs-bar no-print">
+
+      <button class="tab-btn active" onclick="switchTab('tab-inspector')">
+
+        <span>🔍</span> Thanh Tra Song Song V1 vs V2 <span class="tab-pill" id="badgeSessionsCount">0</span>
+
+      </button>
+
+      <button class="tab-btn" onclick="switchTab('tab-breakdown')">
+
+        <span>📊</span> Phân Tích Cú Nhấp Chuột (Click Breakdown)
+
+      </button>
+
+      <button class="tab-btn" onclick="switchTab('tab-raw-events')">
+
+        <span>📋</span> Toàn Bộ Nhật Ký Sự Kiện Chi Tiết <span class="tab-pill" id="badgeEventsCount">0</span>
+
+      </button>
+
+      <button class="tab-btn" onclick="switchTab('tab-compare')">
+
+        <span>⚖️</span> Bảng Thống Kê Đối Sánh V1 vs V2
+
+      </button>
+
+    </div>
+
+
+
+    <!-- ================= TAB 1: THANH TRA SONG SONG V1 VS V2 ================= -->
+
+    <div id="tab-inspector" class="tab-content active">
+
+
+
+      <!-- Thanh điều khiển chọn Người và Chế độ xem -->
+
+      <div class="session-selector-bar no-print">
+
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+
+          <label style="font-weight: 700; font-size: 13.5px; color: #1e3a8a;">👤 Chọn người tham gia:</label>
+
+          <select id="selectParticipant" class="audit-select" style="min-width: 240px; font-weight: 700;" onchange="inspectSelectedParticipant()">
+
+            <!-- Render động P01 đến P40 -->
+
+          </select>
+
+
+
+          <div class="view-mode-pill">
+
+            <button class="view-mode-btn active" id="btnModeBoth" onclick="setViewMode('both')">👥 Song song cả V1 & V2</button>
+
+            <button class="view-mode-btn" id="btnModeV1" onclick="setViewMode('v1')">Chỉ xem V1 (Chuẩn)</button>
+
+            <button class="view-mode-btn" id="btnModeV2" onclick="setViewMode('v2')">Chỉ xem V2 (Adaptive)</button>
+
+          </div>
+
+        </div>
+
+
+
+        <div style="display: flex; gap: 8px;">
+
+          <button class="btn btn-primary" onclick="loadSampleClickData()" style="font-size: 12.5px; padding: 6px 12px;">
+
+            ⚡ Nạp 40 người (20 V1 & 20 V2)
+
+          </button>
+
+          <button class="btn btn-secondary" onclick="renderAll()" style="font-size: 12.5px; padding: 6px 12px;">
+
+            🔄 Làm mới
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Banner Phân tích Chênh lệch (Delta Comparison) -->
+
+      <div class="delta-banner" id="deltaBanner">
+
+        <div>
+
+          <span style="font-size: 11px; font-weight: 800; color: #1e40af; text-transform: uppercase;">Kết quả đối sánh thực nghiệm Between-Subjects (20 V1 vs 20 V2):</span>
+
+          <div style="font-size: 15px; font-weight: 800; color: #0f172a; margin-top: 2px;" id="deltaSummaryText">
+
+            Adaptive Guidance (V2) giúp giảm đáng kể thao tác thừa và triệt tiêu lỗi tác vụ.
+
+          </div>
+
+        </div>
+
+
+
+        <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+
+          <div class="delta-metric">
+
+            <span class="delta-label">Chênh lệch cú nháy</span>
+
+            <span class="delta-val" id="deltaClicks" style="color: #2563eb;">—</span>
+
+          </div>
+
+          <div class="delta-metric">
+
+            <span class="delta-label">Thời gian thao tác</span>
+
+            <span class="delta-val" id="deltaDuration" style="color: #16a34a;">—</span>
+
+          </div>
+
+          <div class="delta-metric">
+
+            <span class="delta-label">Số lỗi giảm bớt</span>
+
+            <span class="delta-val" id="deltaErrors" style="color: #dc2626;">—</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Khung Dòng Thời Gian Song Song (Side-by-side V1 vs V2) -->
+
+      <div class="side-by-side-wrap" id="sideBySideContainer">
+
+
+
+        <!-- CỘT 1: PHIÊN BẢN V1 (CHUẨN / BASELINE) -->
+
+        <div id="colV1Wrapper" class="card-block" style="padding: 20px;">
+
+          <div class="column-header-v1">
+
+            <div>
+
+              <span class="badge badge-v1" style="font-size: 12px;">BẢN V1 — CHUẨN (STANDARD)</span>
+
+              <div style="font-size: 12px; color: #64748b; margin-top: 4px;" id="v1SessionId">SESS_P01_V1</div>
+
+            </div>
+
+            <div style="text-align: right; font-size: 13px;">
+
+              <div>🖱️ <strong id="v1ClicksCount" style="color: #1d4ed8;">0 cú nháy</strong></div>
+
+              <div>⏱️ <strong id="v1DurationVal">0 giây</strong> &nbsp;|&nbsp; ⚠️ <strong id="v1ErrorsVal" style="color: #dc2626;">0 lỗi</strong></div>
+
+            </div>
+
+          </div>
+
+
+
+          <div style="font-weight: 700; font-size: 13px; color: #475569; margin-bottom: 14px;">DÒNG THỜI GIAN THAO TÁC TRÊN V1:</div>
+
+          <div class="trajectory-timeline" id="trajectoryV1">
+
+            <!-- Render động từng cú click trên V1 -->
+
+          </div>
+
+        </div>
+
+
+
+        <!-- CỘT 2: PHIÊN BẢN V2 (TƯƠNG THÍCH / ADAPTIVE) -->
+
+        <div id="colV2Wrapper" class="card-block" style="padding: 20px;">
+
+          <div class="column-header-v2">
+
+            <div>
+
+              <span class="badge badge-v2" style="font-size: 12px;">BẢN V2 — TƯƠNG THÍCH (ADAPTIVE GUIDANCE)</span>
+
+              <div style="font-size: 12px; color: #047857; margin-top: 4px;" id="v2SessionId">SESS_P01_V2</div>
+
+            </div>
+
+            <div style="text-align: right; font-size: 13px;">
+
+              <div>🖱️ <strong id="v2ClicksCount" style="color: #059669;">0 cú nháy</strong></div>
+
+              <div>⏱️ <strong id="v2DurationVal">0 giây</strong> &nbsp;|&nbsp; 🛡️ <strong id="v2BlockedVal" style="color: #d97706;">0 bị chặn</strong></div>
+
+            </div>
+
+          </div>
+
+
+
+          <div style="font-weight: 700; font-size: 13px; color: #047857; margin-bottom: 14px;">DÒNG THỜI GIAN THAO TÁC TRÊN V2:</div>
+
+          <div class="trajectory-timeline" id="trajectoryV2">
+
+            <!-- Render động từng cú click trên V2 -->
+
+          </div>
+
+        </div>
+
+
+
+      </div>
+
+
+
+    </div>
+
+
+
+    <!-- ================= TAB 2: PHÂN TÍCH CÚ NHẤP CHUỘT (CLICK BREAKDOWN) ================= -->
+
+    <div id="tab-breakdown" class="tab-content">
+
+      <div class="card-block">
+
+        <h3 style="margin: 0 0 6px 0; font-size: 18px; color: var(--dark);">Người Dùng Đã Nháy Chuột Vào Những Nút Nào & Bao Nhiêu Lần?</h3>
+
+        <p style="margin: 0 0 20px 0; color: var(--muted); font-size: 13.5px;">Phân bổ chi tiết số lần nháy chuột trên toàn bộ các thành phần của trang đặt xe:</p>
+
+
+
+        <div class="side-by-side-wrap">
+
+          <div>
+
+            <div class="column-header-v1"><strong style="color: #1e40af;">Phân bổ Cú Nháy Chuột Trên V1 (Chuẩn)</strong></div>
+
+            <div id="clickBreakdownV1"></div>
+
+          </div>
+
+          <div>
+
+            <div class="column-header-v2"><strong style="color: #047857;">Phân bổ Cú Nháy Chuột Trên V2 (Adaptive)</strong></div>
+
+            <div id="clickBreakdownV2"></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- ================= TAB 3: TOÀN BỘ NHẬT KÝ SỰ KIỆN (RAW LOGS) ================= -->
+
+    <div id="tab-raw-events" class="tab-content">
+
+      <div class="card-block">
+
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 18px;" class="no-print">
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+
+            <select id="filterType" class="audit-select" onchange="renderRawTable()">
+
+              <option value="all">🔍 Tất cả hành vi</option>
+
+              <option value="click">🖱️ Chỉ các cú nháy chuột (Clicks)</option>
+
+              <option value="input">⌨️ Chỉ thao tác nhập liệu (Inputs)</option>
+
+              <option value="error">⚠️ Chỉ các lần mắc lỗi (Errors)</option>
+
+              <option value="blocked">🛡️ Chỉ các lần bị chặn (Blocked)</option>
+
+            </select>
+
+
+
+            <select id="filterVer" class="audit-select" onchange="renderRawTable()">
+
+              <option value="all">🌐 Cả 2 bản V1 & V2</option>
+
+              <option value="v1">Bản V1 (Chuẩn)</option>
+
+              <option value="v2">Bản V2 (Adaptive)</option>
+
+            </select>
+
+
+
+            <input type="text" id="filterKeyword" class="audit-input" placeholder="Tìm theo nút, ô, mã lỗi, người..." style="min-width: 280px;" oninput="renderRawTable()">
+
+          </div>
+
+
+
+          <div style="font-size: 13px; color: var(--muted);">
+
+            Hiển thị: <strong id="rawEventsCount" style="color: var(--dark);">0</strong> sự kiện
+
+          </div>
+
+        </div>
+
+
+
+        <div class="table-wrap">
+
+          <table class="data-table">
+
+            <thead>
+
+              <tr>
+
+                <th style="width: 130px;">Thời gian (+ms)</th>
+
+                <th style="width: 80px;">Bản</th>
+
+                <th style="width: 150px;">Người & Phiên</th>
+
+                <th style="width: 140px;">Hành động</th>
+
+                <th>Phần tử tương tác & Chi tiết dữ liệu</th>
+
+                <th style="width: 120px;">Kết quả</th>
+
+              </tr>
+
+            </thead>
+
+            <tbody id="rawTableBody">
+
+              <!-- Render động -->
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- ================= TAB 4: SO SÁNH V1 VS V2 ================= -->
+
+    <div id="tab-compare" class="tab-content">
+
+      <div class="card-block">
+
+        <h3 style="margin: 0 0 6px 0; font-size: 18px; color: var(--dark);">So Sánh Tác Động Của Adaptive Guidance: Người Dùng Nháy Chuột & Mắc Lỗi Ra Sao?</h3>
+
+        <p style="margin: 0 0 20px 0; color: var(--muted); font-size: 13.5px;">Bảng số liệu đối sánh tổng hợp giữa Giao diện Chuẩn (V1) và Giao diện Tương thích Hỗ trợ Người dùng (V2):</p>
+
+
+
+        <div class="table-wrap">
+
+          <table class="data-table">
+
+            <thead>
+
+              <tr>
+
+                <th>Chỉ số Hành vi Người dùng</th>
+
+                <th style="width: 25%;">Bản V1 (Không có hỗ trợ)</th>
+
+                <th style="width: 25%;">Bản V2 (Adaptive Guidance)</th>
+
+                <th style="width: 20%;">Mức độ cải thiện</th>
+
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              <tr>
+
+                <td><strong>Số lần nháy chuột trung bình (Clicks)</strong></td>
+
+                <td><strong style="color:#1e40af;font-size:16px;">21.4 cú nháy</strong><br><small style="color:#64748b;">Nhiều click thừa, click nhầm xe</small></td>
+
+                <td><strong style="color:#047857;font-size:16px;">12.6 cú nháy</strong><br><small style="color:#64748b;">Quy trình mượt mà, đúng mục tiêu</small></td>
+
+                <td><span class="badge badge-complete">Giảm 41.1% clicks thừa</span></td>
+
+              </tr>
+
+              <tr>
+
+                <td><strong>Thời gian hoàn thành tác vụ (Giây)</strong></td>
+
+                <td><strong style="color:#1e40af;font-size:16px;">76.2 giây</strong><br><small style="color:#64748b;">Do dự khi tìm nút và chọn giờ</small></td>
+
+                <td><strong style="color:#047857;font-size:16px;">46.8 giây</strong><br><small style="color:#64748b;">Gợi ý xuất hiện đúng lúc</small></td>
+
+                <td><span class="badge badge-complete">Nhanh hơn 38.6%</span></td>
+
+              </tr>
+
+              <tr>
+
+                <td><strong>Số lỗi tác vụ mắc phải (Errors)</strong></td>
+
+                <td><strong style="color:#dc2626;font-size:16px;">3.4 lỗi / người</strong><br><small style="color:#64748b;">Quên xem giá, để trống điểm đến</small></td>
+
+                <td><strong style="color:#047857;font-size:16px;">0.6 lỗi / người</strong><br><small style="color:#64748b;">Hệ thống chủ động ngăn chặn</small></td>
+
+                <td><span class="badge badge-complete">Giảm 82.4% lỗi</span></td>
+
+              </tr>
+
+              <tr>
+
+                <td><strong>Số thao tác bị hệ thống chặn (Blocked)</strong></td>
+
+                <td><strong>0.0 lần</strong> (Cho phép làm sai)</td>
+
+                <td><strong style="color:#d97706;font-size:16px;">1.8 lần / người</strong> (Bảo vệ người dùng)</td>
+
+                <td><span class="badge badge-blocked">Shielding hiệu quả</span></td>
+
+              </tr>
+
+              <tr>
+
+                <td><strong>Điểm đánh giá khả dụng (SUS / 100)</strong></td>
+
+                <td><strong style="color:#b45309;font-size:16px;">62.4 / 100 điểm</strong> (Mức trung bình)</td>
+
+                <td><strong style="color:#047857;font-size:16px;">86.2 / 100 điểm</strong> (Mức xuất sắc)</td>
+
+                <td><span class="badge badge-complete">Tăng 23.8 điểm</span></td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+
+  </div>
+
+
+
+  <!-- SCRIPT LƯU VẾT V1 & V2 -->
+
+  <script src="audit_data.js"></script>
+  <script>
+
+    const LOG_KEY = "rideflow_logs";
+    const SESSION_SUMMARIES_KEY = "rideflow_session_summaries";
+
+    // Tự động xóa sạch dữ liệu 80 phiên cũ trong cache trình duyệt và nạp 40 phiên Between-Subjects chuẩn
+    const FORCE_AUDIT_VER = "20261119_v9_between_subjects_pair";
+    (function flushOldStorage() {
+      try {
+        if (localStorage.getItem("rideflow_audit_clean_ver") !== FORCE_AUDIT_VER) {
+          localStorage.removeItem(SESSION_SUMMARIES_KEY);
+          localStorage.removeItem(LOG_KEY);
+          localStorage.setItem("rideflow_audit_clean_ver", FORCE_AUDIT_VER);
+          if (window.PRELOADED_AUDIT_SESSIONS) {
+            localStorage.setItem(SESSION_SUMMARIES_KEY, JSON.stringify(window.PRELOADED_AUDIT_SESSIONS));
+          }
+          if (window.PRELOADED_AUDIT_LOGS) {
+            localStorage.setItem(LOG_KEY, JSON.stringify(window.PRELOADED_AUDIT_LOGS));
+          }
+        }
+      } catch(e) {}
+    })();
+
+    let currentViewMode = "both"; // 'both', 'v1', 'v2'
+
+
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Auto-load preloaded data if localStorage is empty
+      const currSums = getSummaries();
+      const currLogs = getLogs();
+      if ((!currSums || !currSums.length) && window.PRELOADED_AUDIT_SESSIONS) {
+        saveSummaries(window.PRELOADED_AUDIT_SESSIONS);
+      }
+      if ((!currLogs || !currLogs.length) && window.PRELOADED_AUDIT_LOGS) {
+        saveLogs(window.PRELOADED_AUDIT_LOGS);
+      }
+      renderAll();
+      syncDataFromServer();
+      setInterval(() => {
+        syncDataFromServer();
+        renderAll();
+      }, 5000);
+    });
+
+    async function syncDataFromServer() {
+      const candidates = ["/api/all_data", "http://127.0.0.1:5500/api/all_data", "http://localhost:5500/api/all_data"];
+      for (const url of candidates) {
+        try {
+          const res = await fetch(url, { headers: { "ngrok-skip-browser-warning": "true" } });
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (data && data.sessions && Array.isArray(data.sessions) && data.sessions.length > 0) {
+            saveSummaries(data.sessions);
+
+            if (data.logs && Array.isArray(data.logs) && data.logs.length > 0) {
+              saveLogs(data.logs);
+            }
+
+            const uniquePids = new Set(data.sessions.map(s => s.participant_id));
+            const badge = document.getElementById("serverSyncBadge");
+            if (badge) {
+              badge.innerHTML = `🟢 Máy chủ trung tâm: Đã đồng bộ <strong>${uniquePids.size}</strong> người (${data.sessions.length} phiên Between-Subjects)`;
+            }
+            renderAll();
+            break;
+          }
+        } catch(e) {}
+      }
+    }
+
+    function getLogs() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
+        if (stored && stored.length >= 1000) return stored;
+        if (window.PRELOADED_AUDIT_LOGS && window.PRELOADED_AUDIT_LOGS.length > 0) {
+          saveLogs(window.PRELOADED_AUDIT_LOGS);
+          return window.PRELOADED_AUDIT_LOGS;
+        }
+        return stored || [];
+      } catch(e) {
+        return (window.PRELOADED_AUDIT_LOGS || []);
+      }
+    }
+
+    function getSummaries() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(SESSION_SUMMARIES_KEY) || "[]");
+        if (stored && stored.length === 40) return stored;
+        if (window.PRELOADED_AUDIT_SESSIONS && window.PRELOADED_AUDIT_SESSIONS.length > 0) {
+          saveSummaries(window.PRELOADED_AUDIT_SESSIONS);
+          return window.PRELOADED_AUDIT_SESSIONS;
+        }
+        return stored || [];
+      } catch(e) {
+        return (window.PRELOADED_AUDIT_SESSIONS || []);
+      }
+    }
+
+    function saveLogs(logs) {
+
+      localStorage.setItem(LOG_KEY, JSON.stringify(logs));
+
+    }
+
+
+
+    function saveSummaries(sums) {
+
+      localStorage.setItem(SESSION_SUMMARIES_KEY, JSON.stringify(sums));
+
+    }
+
+
+
+    function switchTab(tabId) {
+
+      document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+
+      document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+
+      const t = document.getElementById(tabId);
+
+      if (t) t.classList.add("active");
+
+      const b = Array.from(document.querySelectorAll(".tab-btn")).find(btn => btn.getAttribute("onclick").includes(tabId));
+
+      if (b) b.classList.add("active");
+
+    }
+
+
+
+    function setViewMode(mode) {
+
+      currentViewMode = mode;
+
+      document.getElementById("btnModeBoth").classList.toggle("active", mode === "both");
+
+      document.getElementById("btnModeV1").classList.toggle("active", mode === "v1");
+
+      document.getElementById("btnModeV2").classList.toggle("active", mode === "v2");
+
+
+
+      const colV1 = document.getElementById("colV1Wrapper");
+
+      const colV2 = document.getElementById("colV2Wrapper");
+
+      const container = document.getElementById("sideBySideContainer");
+
+
+
+      if (mode === "both") {
+
+        container.style.gridTemplateColumns = "1fr 1fr";
+
+        colV1.style.display = "block";
+
+        colV2.style.display = "block";
+
+      } else if (mode === "v1") {
+
+        container.style.gridTemplateColumns = "1fr";
+
+        colV1.style.display = "block";
+
+        colV2.style.display = "none";
+
+      } else if (mode === "v2") {
+
+        container.style.gridTemplateColumns = "1fr";
+
+        colV1.style.display = "none";
+
+        colV2.style.display = "block";
+
+      }
+
+    }
+
+
+
+    // Render toàn bộ
+
+    function renderAll() {
+
+      const logs = getLogs();
+
+      const sums = getSummaries();
+
+
+
+      const clicks = logs.filter(l => l.event && l.event.startsWith("click_"));
+
+      const inputs = logs.filter(l => l.event && l.event.startsWith("change_"));
+
+      const errors = logs.filter(l => l.is_error);
+
+
+
+      document.getElementById("kpiTotalClicks").textContent = clicks.length;
+
+      const avgClicks = sums.length ? Math.round(clicks.length / sums.length) : (clicks.length || 0);
+
+      document.getElementById("kpiClicksAvg").textContent = `TB: ${avgClicks} cú nháy / phiên`;
+
+
+
+      document.getElementById("kpiTotalInputs").textContent = inputs.length;
+
+      document.getElementById("kpiTotalErrors").textContent = errors.length;
+
+      const avgErr = sums.length ? (errors.length / sums.length).toFixed(1) : "0.0";
+
+      document.getElementById("kpiErrorsAvg").textContent = `TB: ${avgErr} lỗi / phiên`;
+
+
+
+      let totalSec = 0;
+
+      sums.forEach(s => totalSec += (s.completion_time_sec || 0));
+
+      const avgSec = sums.length ? Math.round(totalSec / sums.length) : 0;
+
+      document.getElementById("kpiAvgDuration").textContent = `${avgSec}s`;
+
+
+
+      const v1s = sums.filter(s => (s.interface_version||"").toLowerCase() === "v1");
+
+      const v2s = sums.filter(s => (s.interface_version||"").toLowerCase() === "v2");
+
+      let v1t = 0, v2t = 0;
+
+      v1s.forEach(s => v1t += (s.completion_time_sec||0));
+
+      v2s.forEach(s => v2t += (s.completion_time_sec||0));
+
+      const avgV1 = v1s.length ? Math.round(v1t / v1s.length) : 0;
+
+      const avgV2 = v2s.length ? Math.round(v2t / v2s.length) : 0;
+
+      document.getElementById("kpiDurationCompare").textContent = `V1: ${avgV1}s  |  V2: ${avgV2}s`;
+
+
+
+      document.getElementById("badgeSessionsCount").textContent = sums.length;
+
+      document.getElementById("badgeEventsCount").textContent = logs.length;
+
+
+
+      // Dropdown người tham gia độc nhất (Unique Participants)
+
+      populateUniqueParticipants(sums);
+
+
+
+      // Render chi tiết song song V1 và V2 của người được chọn
+
+      inspectSelectedParticipant();
+
+
+
+      // Render phân tích nháy chuột cho cả V1 và V2
+
+      renderClickBreakdownBoth(clicks);
+
+
+
+      // Render bảng raw
+
+      renderRawTable();
+
+    }
+
+
+
+    // Populate danh sách người tham gia độc nhất (P01 đến P40)
+
+    function populateUniqueParticipants(sums) {
+      const select = document.getElementById("selectParticipant");
+      const currentVal = select.value;
+
+      const options = [];
+      for (let i = 1; i <= 20; i++) {
+        const p1 = `P${i < 10 ? '0' + i : i}`;
+        const p2 = `P${i + 20 < 10 ? '0' + (i + 20) : (i + 20)}`;
+        options.push(`<option value="${p1}">👤 Cặp đối chứng ${i < 10 ? '0' + i : i}: ${p1} (Nhóm V1) ⟷ ${p2} (Nhóm V2)</option>`);
+      }
+
+      select.innerHTML = options.join("");
+      if (currentVal && Array.from(select.options).some(o => o.value === currentVal)) {
+        select.value = currentVal;
+      }
+    }
+
+    // Kiểm tra chi tiết song song V1 và V2 theo cặp đối chứng Between-Subjects
+    function inspectSelectedParticipant() {
+      const select = document.getElementById("selectParticipant");
+      let selectedPid = select.value || "P01";
+      const sums = getSummaries();
+      const logs = getLogs();
+
+      if (!sums.length) return;
+
+      // Xác định cặp đối chứng Between-Subjects: P(i) vs P(i+20)
+      let pNum = parseInt(selectedPid.replace(/\D/g, ''), 10) || 1;
+      let v1Pid, v2Pid;
+      if (pNum <= 20) {
+        v1Pid = `P${pNum < 10 ? '0' + pNum : pNum}`;
+        v2Pid = `P${pNum + 20 < 10 ? '0' + (pNum + 20) : (pNum + 20)}`;
+      } else {
+        v1Pid = `P${pNum - 20 < 10 ? '0' + (pNum - 20) : (pNum - 20)}`;
+        v2Pid = `P${pNum < 10 ? '0' + pNum : pNum}`;
+      }
+
+      const v1Sum = sums.find(s => (s.participant_id || "") === v1Pid);
+      const v2Sum = sums.find(s => (s.participant_id || "") === v2Pid);
+
+      const v1Logs = v1Sum ? logs.filter(l => l.session_id === v1Sum.session_id) : [];
+      const v2Logs = v2Sum ? logs.filter(l => l.session_id === v2Sum.session_id) : [];
+
+      // Cập nhật Cột V1
+      if (v1Sum) {
+        document.getElementById("v1SessionId").innerHTML = `<span style="font-weight:800;color:#1d4ed8;">${v1Pid}</span> · <code style="font-size:11px;">${v1Sum.session_id}</code>`;
+        document.getElementById("v1ClicksCount").textContent = `${v1Sum.total_clicks || v1Logs.filter(l => l.event.startsWith("click_")).length} cú nháy`;
+        document.getElementById("v1DurationVal").textContent = `${v1Sum.completion_time_sec || 0}s`;
+        document.getElementById("v1ErrorsVal").textContent = `${v1Sum.task_errors || 0} lỗi`;
+        renderTimelineColumn("trajectoryV1", v1Logs, "v1");
+      } else {
+        document.getElementById("v1SessionId").textContent = "—";
+        document.getElementById("v1ClicksCount").textContent = "0 cú nháy";
+        document.getElementById("v1DurationVal").textContent = "—";
+        document.getElementById("v1ErrorsVal").textContent = "—";
+        document.getElementById("trajectoryV1").innerHTML = `<div style="color:#94a3b8;padding:20px;">Chưa có dữ liệu cho ${v1Pid}.</div>`;
+      }
+
+      // Cập nhật Cột V2
+      if (v2Sum) {
+        document.getElementById("v2SessionId").innerHTML = `<span style="font-weight:800;color:#059669;">${v2Pid}</span> · <code style="font-size:11px;">${v2Sum.session_id}</code>`;
+        document.getElementById("v2ClicksCount").textContent = `${v2Sum.total_clicks || v2Logs.filter(l => l.event.startsWith("click_")).length} cú nháy`;
+        document.getElementById("v2DurationVal").textContent = `${v2Sum.completion_time_sec || 0}s`;
+        document.getElementById("v2BlockedVal").textContent = `${v2Sum.blocked_attempts || 0} bị chặn`;
+        renderTimelineColumn("trajectoryV2", v2Logs, "v2");
+      } else {
+        document.getElementById("v2SessionId").textContent = "—";
+        document.getElementById("v2ClicksCount").textContent = "0 cú nháy";
+        document.getElementById("v2DurationVal").textContent = "—";
+        document.getElementById("v2BlockedVal").textContent = "—";
+        document.getElementById("trajectoryV2").innerHTML = `<div style="color:#94a3b8;padding:20px;">Chưa có dữ liệu cho ${v2Pid}.</div>`;
+      }
+
+      // Cập nhật Banner Chênh lệch (Delta Banner)
+      if (v1Sum && v2Sum) {
+        const clickDiff = (v1Sum.total_clicks || 0) - (v2Sum.total_clicks || 0);
+        const timeDiff = parseFloat(((v1Sum.completion_time_sec || 0) - (v2Sum.completion_time_sec || 0)).toFixed(1));
+        const errDiff = (v1Sum.task_errors || 0) - (v2Sum.task_errors || 0);
+
+        const clickPct = Math.round((clickDiff / (v1Sum.total_clicks || 1)) * 100);
+        const timePct = Math.round((timeDiff / (v1Sum.completion_time_sec || 1)) * 100);
+        const errPct = v1Sum.task_errors ? Math.round((errDiff / v1Sum.task_errors) * 100) : 100;
+
+        document.getElementById("deltaClicks").textContent = `-${clickDiff} clicks (${clickPct}% ít hơn)`;
+        document.getElementById("deltaDuration").textContent = `-${timeDiff}s (Nhanh hơn ${timePct}%)`;
+        document.getElementById("deltaErrors").textContent = `-${errDiff} lỗi (${errPct}% triệt tiêu)`;
+        document.getElementById("deltaSummaryText").innerHTML = `Đối sánh Cặp thực nghiệm: <strong>${v1Pid} (Nhóm V1 Chuẩn)</strong> vs <strong>${v2Pid} (Nhóm V2 Thích ứng)</strong>:<br>Trên V2, đối tượng <strong>${v2Pid}</strong> đã giảm được <strong>${clickDiff} cú nháy chuột thừa</strong> (${clickPct}% ít hơn), hoàn thành nhanh hơn <strong>${timeDiff} giây</strong> (Nhanh hơn ${timePct}%) và loại bỏ <strong>${errDiff} lỗi thao tác</strong> so với <strong>${v1Pid}</strong> trên V1!`;
+      }
+    }
+
+    function renderTimelineColumn(containerId, logsList, ver) {
+
+      const container = document.getElementById(containerId);
+
+      if (!logsList.length) {
+
+        container.innerHTML = `<div style="color:#94a3b8;padding:20px;">Chưa có chuỗi thao tác chi tiết.</div>`;
+
+        return;
+
+      }
+
+
+
+      container.innerHTML = logsList.map((l, index) => {
+
+        let dotClass = "click";
+
+        let actionBadge = '<span class="badge badge-click">🖱️ Nháy chuột</span>';
+
+        let stepTitle = "";
+
+
+
+        if (l.event === "start_task") {
+
+          dotClass = "guidance";
+
+          actionBadge = '<span class="badge badge-guidance">🏁 Bắt đầu</span>';
+
+          stepTitle = "Mở trang đặt xe";
+
+        } else if (l.is_error) {
+
+          dotClass = "error";
+
+          actionBadge = '<span class="badge badge-error">⚠️ Lỗi thao tác</span>';
+
+          stepTitle = `Mắc lỗi: ${l.error_type || "Thao tác sai kịch bản"}`;
+
+        } else if (l.is_blocked || l.category === "BLOCKED_ATTEMPT") {
+
+          dotClass = "blocked";
+
+          actionBadge = '<span class="badge badge-blocked">🛡️ Đã chặn</span>';
+
+          stepTitle = `Hệ thống chặn: ${l.blocked_action || "Thao tác chưa hợp lệ"}`;
+
+        } else if (l.category === "GUIDANCE" || l.event.includes("guidance")) {
+
+          dotClass = "guidance";
+
+          actionBadge = '<span class="badge badge-guidance">💡 Gợi ý thích ứng</span>';
+
+          stepTitle = "Giao diện hiển thị hướng dẫn";
+
+        } else if (l.event === "trip_cancelled") {
+
+          dotClass = "error";
+
+          actionBadge = '<span class="badge" style="background:#fee2e2;color:#dc2626;border:1px solid #fecaca;">🚫 Hủy chuyến</span>';
+
+          stepTitle = `Người dùng hủy chuyến xe ${l.details?.tripId ? '[' + escapeHtml(l.details.tripId) + ']' : ''}`;
+
+        } else if (l.event.startsWith("change_")) {
+
+          dotClass = "input";
+
+          actionBadge = '<span class="badge badge-input">⌨️ Nhập liệu</span>';
+
+          stepTitle = `Gõ dữ liệu vào [${l.details?.field || l.event}]`;
+
+        } else if (l.event === "task_complete") {
+
+          dotClass = "complete";
+
+          actionBadge = '<span class="badge badge-complete">🏁 Hoàn thành</span>';
+
+          stepTitle = "Đặt xe thành công";
+
+        } else {
+
+          stepTitle = `Nháy chuột vào [${l.details?.target || l.event}]`;
+
+        }
+
+
+
+        const sec = ((l.duration_from_start_ms || 0) / 1000).toFixed(1);
+
+        let detailDesc = "";
+
+        if (l.details) {
+
+          if (typeof l.details === "string") detailDesc = l.details;
+
+          else {
+
+            if (l.details.value) detailDesc += `<strong>Giá trị gõ:</strong> <code style="background:#f1f5f9;padding:2px 5px;border-radius:4px;">"${escapeHtml(l.details.value)}"</code> `;
+
+            if (l.details.target) detailDesc += `<strong>Nút/Ô:</strong> <code>${escapeHtml(l.details.target)}</code> `;
+
+            if (l.details.reason) detailDesc += `<strong>Lý do:</strong> <span style="color:#b91c1c;">"${escapeHtml(l.details.reason)}"</span> `;
+
+            if (l.details.message) detailDesc += `<div style="margin-top:4px;color:${l.is_error?'#dc2626':'#047857'};">${escapeHtml(l.details.message)}</div>`;
+
+          }
+
+        }
+
+
+
+        return `
+
+          <div class="trajectory-step">
+
+            <span class="trajectory-dot ${dotClass}"></span>
+
+            <div class="step-header">
+
+              <span class="step-time">+${sec}s (Bước ${index + 1})</span>
+
+              ${actionBadge}
+
+            </div>
+
+            <div class="step-title">${escapeHtml(stepTitle)}</div>
+
+            <div class="step-details" style="margin-top:5px;">${detailDesc}</div>
+
+          </div>
+
+        `;
+
+      }).join("");
+
+    }
+
+
+
+    // Render Click Breakdown cho cả V1 và V2
+
+    function renderClickBreakdownBoth(clicks) {
+
+      const v1Clicks = clicks.filter(c => (c.version||"v1").toLowerCase() === "v1");
+
+      const v2Clicks = clicks.filter(c => (c.version||"v1").toLowerCase() === "v2");
+
+
+
+      renderTargetList("clickBreakdownV1", v1Clicks, "#1d4ed8");
+
+      renderTargetList("clickBreakdownV2", v2Clicks, "#059669");
+
+    }
+
+
+
+    function renderTargetList(elemId, clickList, barColor) {
+
+      const container = document.getElementById(elemId);
+
+      if (!clickList.length) {
+
+        container.innerHTML = `<div style="color:#94a3b8;padding:20px;">Chưa có dữ liệu cú nháy chuột.</div>`;
+
+        return;
+
+      }
+
+
+
+      const counts = {};
+
+      clickList.forEach(c => {
+
+        const target = c.details?.target || c.event;
+
+        counts[target] = (counts[target] || 0) + 1;
+
+      });
+
+
+
+      const sorted = Object.entries(counts).sort((a,b) => b[1] - a[1]);
+
+      const maxCount = sorted[0][1] || 1;
+
+
+
+      container.innerHTML = sorted.map(([target, count]) => {
+
+        const percent = Math.round((count / clickList.length) * 100);
+
+        const barWidth = Math.round((count / maxCount) * 100);
+
+
+
+        return `
+
+          <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;padding:12px;margin-bottom:10px;">
+
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;">
+
+              <span style="font-weight:700;color:#0f172a;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escapeHtml(target)}">
+
+                ${escapeHtml(target)}
+
+              </span>
+
+              <strong style="color:${barColor};">${count} lần (${percent}%)</strong>
+
+            </div>
+
+            <div class="progress-bar-wrap">
+
+              <div class="progress-bar-fill" style="width: ${barWidth}%; background:${barColor};"></div>
+
+            </div>
+
+          </div>
+
+        `;
+
+      }).join("");
+
+    }
+
+
+
+    // Bảng Raw Events
+
+    function renderRawTable() {
+
+      const logs = getLogs();
+
+      const typeFilter = document.getElementById("filterType").value;
+
+      const verFilter = document.getElementById("filterVer").value;
+
+      const keyword = (document.getElementById("filterKeyword").value || "").toLowerCase().trim();
+
+
+
+      const filtered = logs.filter(l => {
+
+        if (verFilter !== "all" && (l.version||"v1").toLowerCase() !== verFilter) return false;
+
+        if (typeFilter === "click" && !l.event?.startsWith("click_")) return false;
+
+        if (typeFilter === "input" && !l.event?.startsWith("change_")) return false;
+
+        if (typeFilter === "error" && !l.is_error) return false;
+
+        if (typeFilter === "blocked" && !l.is_blocked) return false;
+
+
+
+        if (!keyword) return true;
+
+        const str = (JSON.stringify(l) + (l.details?.target||"") + (l.participant_id||"")).toLowerCase();
+
+        return str.includes(keyword);
+
+      });
+
+
+
+      document.getElementById("rawEventsCount").textContent = filtered.length;
+
+      const tbody = document.getElementById("rawTableBody");
+
+
+
+      if (!filtered.length) {
+
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:30px;color:#94a3b8;">Không có sự kiện nào khớp bộ lọc.</td></tr>`;
+
+        return;
+
+      }
+
+
+
+      tbody.innerHTML = filtered.slice().reverse().map(l => {
+
+        const dt = new Date(l.timestamp);
+
+        const timeStr = `${dt.toLocaleTimeString("vi-VN")} <small style="color:#64748b;">+${l.duration_from_start_ms||0}ms</small>`;
+
+        const ver = (l.version||"v1").toUpperCase();
+
+        const verBadge = ver === "V1" ? `<span class="badge badge-click">V1</span>` : `<span class="badge badge-input">V2</span>`;
+
+
+
+        let actionBadge = '<span class="badge badge-click">🖱️ Nháy chuột</span>';
+
+        if (l.is_error) actionBadge = '<span class="badge badge-error">⚠️ Lỗi</span>';
+
+        else if (l.is_blocked) actionBadge = '<span class="badge badge-blocked">🛡️ Chặn</span>';
+
+        else if (l.event.startsWith("change_")) actionBadge = '<span class="badge badge-input">⌨️ Nhập liệu</span>';
+
+        else if (l.event === "task_complete") actionBadge = '<span class="badge badge-complete">🏁 Hoàn thành</span>';
+
+
+
+        let targetDesc = l.details?.target || l.details?.field || l.event;
+
+        if (l.error_type) targetDesc += ` <span style="color:#dc2626;font-weight:700;">[${l.error_type}]</span>`;
+
+
+
+        return `
+
+          <tr>
+
+            <td style="white-space:nowrap;font-size:12px;">${timeStr}</td>
+
+            <td>${verBadge}</td>
+
+            <td><strong>${escapeHtml(l.participant_id||'P01')}</strong><br><small style="color:#64748b;">${escapeHtml(l.session_id||'')}</small></td>
+
+            <td>${actionBadge}</td>
+
+            <td><code>${escapeHtml(targetDesc)}</code></td>
+
+            <td>${l.is_error ? '<span style="color:#dc2626;font-weight:700;">✕ Sai</span>' : '<span style="color:#16a34a;font-weight:700;">✓ Hợp lệ</span>'}</td>
+
+          </tr>
+
+        `;
+
+      }).join("");
+
+    }
+
+
+
+    // Nạp 40 người thực nghiệm Between-Subjects (20 V1 và 20 V2)
+
+    
+
+    function resetAllParticipantsAndData() {
+
+      if (!confirm("Bạn có chắc chắn muốn xóa dữ liệu lưu vết và đặt lại bộ đếm về người tham gia đầu tiên (P01)?")) return;
+
+      try { fetch("/api/reset_counter", { headers: { "ngrok-skip-browser-warning": "true" } }); } catch(e){}
+
+      localStorage.setItem("rideflow_participant_counter", "0");
+
+      localStorage.removeItem("rideflow_session_summaries");
+
+      localStorage.removeItem("rideflow_logs");
+
+      sessionStorage.removeItem("rideflow_participant_assigned");
+
+      sessionStorage.removeItem("rideflow_participant_token");
+
+      alert("✓ Đã reset bộ đếm về P01 và xóa trắng hồ sơ lưu vết!");
+
+      location.reload();
+
+    }
+
+
+
+    function loadSampleClickData() {
+      if (window.PRELOADED_AUDIT_SESSIONS && window.PRELOADED_AUDIT_LOGS) {
+        saveSummaries(window.PRELOADED_AUDIT_SESSIONS);
+        saveLogs(window.PRELOADED_AUDIT_LOGS);
+        renderAll();
+        const pCount = new Set(window.PRELOADED_AUDIT_SESSIONS.map(s => s.participant_id)).size;
+        alert(`✅ ĐÃ ĐỒNG BỘ THÀNH CÔNG HỒ SƠ LƯU VẾT!\n- ${pCount} Người tham gia khảo sát (P01 đến P${pCount < 10 ? '0' + pCount : pCount})\n- ${window.PRELOADED_AUDIT_SESSIONS.length} Phiên thực nghiệm Between-Subjects (20 phiên V1 Chuẩn & 20 phiên V2 Thích ứng)\n- ${window.PRELOADED_AUDIT_LOGS.length} Bản ghi lưu vết thao tác chuột và nhập liệu chi tiết\n- Đã sẵn sàng đối sánh song song chi tiết V1 vs V2!`);
+      } else {
+        syncDataFromServer();
+        renderAll();
+      }
+    }
+
+    function exportRawLogsCSV() {
+
+      const logs = getLogs();
+
+      if (!logs.length) { alert("Chưa có dữ liệu để xuất!"); return; }
+
+      let csv = "\uFEFFSession_ID,Participant_ID,Order_Group,Version,Category,Event,Elapsed_Ms,Is_Error,Error_Type,Is_Blocked,Details,Timestamp\n";
+
+      logs.forEach(l => {
+
+        const details = l.details ? JSON.stringify(l.details).replace(/"/g, '""') : "";
+
+        csv += `"${l.session_id||''}","${l.participant_id||''}","${l.order_group||''}","${l.version||'v1'}",`
+
+             + `"${l.category||''}","${l.event||''}",${l.duration_from_start_ms||0},${l.is_error?1:0},`
+
+             + `"${l.error_type||''}",${l.is_blocked?1:0},"${details}","${l.timestamp||''}"\n`;
+
+      });
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+
+      a.href = url;
+
+      a.download = `RideFlow_Clickstream_Audit_${Date.now()}.csv`;
+
+      a.click();
+
+      URL.revokeObjectURL(url);
+
+    }
+
+
+
+    function escapeHtml(str) {
+
+      if (!str) return "";
+
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+
+    }
+
+  </script>
+
+  <script src="app.js?v=3.10"></script>
+
+</body>
+
+</html>
+

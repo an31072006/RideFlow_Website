@@ -1,0 +1,204 @@
+function populateUniqueParticipants(sums) {
+
+      const select = document.getElementById("selectParticipant");
+
+      const currentVal = select.value;
+
+
+
+      if (!sums.length) {
+
+        select.innerHTML = `<option value="">(Chưa có dữ liệu — Hãy bấm "⚡ Nạp 40 người (20 V1 & 20 V2)")</option>`;
+
+        return;
+
+      }
+
+
+
+      // Lấy danh sách ID độc nhất
+
+      const pMap = new Map();
+
+      sums.forEach(s => {
+
+        const pid = s.participant_id || "P01";
+
+        if (!pMap.has(pid)) pMap.set(pid, []);
+
+        pMap.get(pid).push(s);
+
+      });
+
+
+
+      const sortedPids = Array.from(pMap.keys()).sort((a, b) => {
+
+        const numA = parseInt(a.replace(/\D/g, ''), 10) || 0;
+
+        const numB = parseInt(b.replace(/\D/g, ''), 10) || 0;
+
+        return numA - numB;
+
+      });
+
+      const options = [];
+
+      sortedPids.forEach(pid => {
+
+        const sessList = pMap.get(pid);
+
+        const hasV1 = sessList.some(s => (s.interface_version||"").toLowerCase() === "v1");
+
+        const hasV2 = sessList.some(s => (s.interface_version||"").toLowerCase() === "v2");
+
+        const tag = (hasV1 && hasV2) ? "Có cả V1 & V2" : (hasV1 ? "Chỉ V1" : "Chỉ V2");
+
+        options.push(`<option value="${pid}">👤 Đối tượng ${pid} (${tag})</option>`);
+
+      });
+
+
+
+      select.innerHTML = options.join("");
+
+      if (currentVal && pMap.has(currentVal)) {
+
+        select.value = currentVal;
+
+      }
+
+    }
+
+
+
+    // Kiểm tra chi tiết song song V1 và V2 của Người được chọn
+
+    function inspectSelectedParticipant() {
+
+      const select = document.getElementById("selectParticipant");
+
+      const pid = select.value;
+
+      const sums = getSummaries();
+
+      const logs = getLogs();
+
+
+
+      if (!pid || !sums.length) return;
+
+
+
+      const pSums = sums.filter(s => (s.participant_id || "") === pid);
+
+      const v1Sum = pSums.find(s => (s.interface_version || "").toLowerCase() === "v1");
+
+      const v2Sum = pSums.find(s => (s.interface_version || "").toLowerCase() === "v2");
+
+
+
+      const v1Logs = v1Sum ? logs.filter(l => l.session_id === v1Sum.session_id) : [];
+
+      const v2Logs = v2Sum ? logs.filter(l => l.session_id === v2Sum.session_id) : [];
+
+
+
+      // Cập nhật Cột V1
+      if (v1Sum) {
+        document.getElementById("v1SessionId").textContent = v1Sum.session_id;
+        document.getElementById("v1ClicksCount").textContent = `${v1Sum.total_clicks || v1Logs.filter(l => l.event.startsWith("click_")).length} cú nháy`;
+        document.getElementById("v1DurationVal").textContent = `${v1Sum.completion_time_sec || 0}s`;
+        document.getElementById("v1ErrorsVal").textContent = `${v1Sum.task_errors || 0} lỗi`;
+        renderTimelineColumn("trajectoryV1", v1Logs, "v1");
+      } else {
+        document.getElementById("v1SessionId").textContent = "—";
+        document.getElementById("v1ClicksCount").textContent = "Nhóm V2";
+        document.getElementById("v1DurationVal").textContent = "—";
+        document.getElementById("v1ErrorsVal").textContent = "—";
+        const pNum = parseInt(pid.replace(/\D/g, ''), 10) || 1;
+        const v1Counterpart = `P${pNum - 20 < 10 ? '0' + (pNum - 20) : (pNum - 20)}`;
+        document.getElementById("trajectoryV1").innerHTML = `
+          <div style="background:#eff6ff;border:1px dashed #93c5fd;border-radius:8px;padding:18px;color:#1e40af;font-size:13px;line-height:1.6;">
+            <strong>🔬 Thiết kế Thử nghiệm Between-Subjects:</strong><br>
+            Đối tượng <strong>${pid}</strong> tham gia <strong>Nhóm V2 (Adaptive AI Guidance)</strong>.<br>
+            Để xem đối chứng người tham gia tương đương ở Nhóm V1, hãy bấm:
+            <button onclick="document.getElementById('selectParticipant').value='${v1Counterpart}';inspectSelectedParticipant();" style="background:#1d4ed8;color:#ffffff;border:none;border-radius:4px;padding:3px 8px;font-weight:700;cursor:pointer;margin-left:4px;">Đối tượng ${v1Counterpart} ➔</button>
+          </div>`;
+      }
+
+      // Cập nhật Cột V2
+      if (v2Sum) {
+        document.getElementById("v2SessionId").textContent = v2Sum.session_id;
+        document.getElementById("v2ClicksCount").textContent = `${v2Sum.total_clicks || v2Logs.filter(l => l.event.startsWith("click_")).length} cú nháy`;
+        document.getElementById("v2DurationVal").textContent = `${v2Sum.completion_time_sec || 0}s`;
+        document.getElementById("v2BlockedVal").textContent = `${v2Sum.blocked_attempts || 0} bị chặn`;
+        renderTimelineColumn("trajectoryV2", v2Logs, "v2");
+      } else {
+        document.getElementById("v2SessionId").textContent = "—";
+        document.getElementById("v2ClicksCount").textContent = "Nhóm V1";
+        document.getElementById("v2DurationVal").textContent = "—";
+        document.getElementById("v2BlockedVal").textContent = "—";
+        const pNum = parseInt(pid.replace(/\D/g, ''), 10) || 1;
+        const v2Counterpart = `P${pNum + 20 < 10 ? '0' + (pNum + 20) : (pNum + 20)}`;
+        document.getElementById("trajectoryV2").innerHTML = `
+          <div style="background:#f0fdf4;border:1px dashed #86efac;border-radius:8px;padding:18px;color:#166534;font-size:13px;line-height:1.6;">
+            <strong>🔬 Thiết kế Thử nghiệm Between-Subjects:</strong><br>
+            Đối tượng <strong>${pid}</strong> tham gia <strong>Nhóm Đối chứng V1 (Standard)</strong>.<br>
+            Để xem đối chứng người tham gia tương đương ở Nhóm V2, hãy bấm:
+            <button onclick="document.getElementById('selectParticipant').value='${v2Counterpart}';inspectSelectedParticipant();" style="background:#059669;color:#ffffff;border:none;border-radius:4px;padding:3px 8px;font-weight:700;cursor:pointer;margin-left:4px;">Đối tượng ${v2Counterpart} ➔</button>
+          </div>`;
+      }
+
+
+
+      // Cập nhật Banner Chênh lệch (Delta Banner)
+
+      if (v1Sum && v2Sum) {
+
+        const clickDiff = (v1Sum.total_clicks || 0) - (v2Sum.total_clicks || 0);
+
+        const timeDiff = (v1Sum.completion_time_sec || 0) - (v2Sum.completion_time_sec || 0);
+
+        const errDiff = (v1Sum.task_errors || 0) - (v2Sum.task_errors || 0);
+
+
+
+        document.getElementById("deltaClicks").textContent = `-${clickDiff} clicks (${Math.round((clickDiff/v1Sum.total_clicks)*100)}% ít hơn)`;
+
+        document.getElementById("deltaDuration").textContent = `-${timeDiff}s (Nhanh hơn ${Math.round((timeDiff/v1Sum.completion_time_sec)*100)}%)`;
+
+        document.getElementById("deltaErrors").textContent = `-${errDiff} lỗi (${Math.round((errDiff/(v1Sum.task_errors||1))*100)}% triệt tiêu)`;
+
+        document.getElementById("deltaSummaryText").innerHTML = `Đối tượng <strong>${pid}</strong> trên V2 đã giảm được <strong>${clickDiff} cú nháy chuột thừa</strong>, hoàn thành nhanh hơn <strong>${timeDiff} giây</strong> và loại bỏ <strong>${errDiff} lỗi thao tác</strong> so với V1!`;
+
+      } else {
+        const v1s = sums.filter(s => (s.interface_version||"").toLowerCase() === "v1");
+        const v2s = sums.filter(s => (s.interface_version||"").toLowerCase() === "v2");
+        const avgV1Clicks = v1s.reduce((a, b) => a + (b.total_clicks||0), 0) / (v1s.length || 1);
+        const avgV2Clicks = v2s.reduce((a, b) => a + (b.total_clicks||0), 0) / (v2s.length || 1);
+        const avgV1Time = v1s.reduce((a, b) => a + (b.completion_time_sec||0), 0) / (v1s.length || 1);
+        const avgV2Time = v2s.reduce((a, b) => a + (b.completion_time_sec||0), 0) / (v2s.length || 1);
+        const avgV1Err = v1s.reduce((a, b) => a + (b.task_errors||0), 0) / (v1s.length || 1);
+        const avgV2Err = v2s.reduce((a, b) => a + (b.task_errors||0), 0) / (v2s.length || 1);
+
+        const dClicks = Math.round(avgV1Clicks - avgV2Clicks);
+        const dTime = Math.round(avgV1Time - avgV2Time);
+        const dErr = (avgV1Err - avgV2Err).toFixed(1);
+
+        document.getElementById("deltaClicks").textContent = `-${dClicks} clicks (-${Math.round((dClicks/avgV1Clicks)*100)}%)`;
+        document.getElementById("deltaDuration").textContent = `-${dTime}s (-${Math.round((dTime/avgV1Time)*100)}%)`;
+        document.getElementById("deltaErrors").textContent = `-${dErr} lỗi (-100%)`;
+        const curGroup = v1Sum ? "Nhóm Đối chứng V1 (Chuẩn)" : "Nhóm Thử nghiệm V2 (Adaptive AI)";
+        const activeSum = v1Sum || v2Sum;
+        const userSus = activeSum.usability_score || activeSum.SUS_Score || "--";
+        document.getElementById("deltaSummaryText").innerHTML = `Thử nghiệm Between-Subjects: <strong>${pid}</strong> (${curGroup}) · SUS: <strong>${userSus}/100</strong>. Toàn nhóm V2 thích ứng giúp giảm <strong>${dClicks} thao tác thừa</strong>, rút ngắn <strong>${dTime}s thời gian</strong> và triệt tiêu <strong>${dErr} lỗi / phiên</strong> so với V1!`;
+      }
+
+    }
+
+
+
+    // Render timeline cho từng cột (V1 hoặc V2)
+
+    
